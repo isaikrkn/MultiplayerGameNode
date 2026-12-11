@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Arena Relanzamiento — Prototipo móvil</title>
+<title>Arena Nova — Mobile Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -223,105 +223,105 @@
 </head>
 <body>
 <div id="stage">
-  <canvas id="game" aria-label="Arena de combate"></canvas>
+  <canvas id="game" aria-label="Combat arena"></canvas>
   <div id="dmg-flash"></div>
 
   <div id="hud">
     <div class="hud-box" id="hp-wrap">
-      <div class="hud-label"><span>INTEGRIDAD</span><b id="hp-num">100</b></div>
+      <div class="hud-label"><span>INTEGRITY</span><b id="hp-num">100</b></div>
       <div id="hp-bar"><div id="hp-fill"></div></div>
-      <div id="shield-row">⬢ ESCUDO ACTIVO</div>
+      <div id="shield-row">⬢ SHIELD ACTIVE</div>
     </div>
     <div class="hud-box" id="hud-center">
-      <div id="wave-label">OLEADA 1</div>
-      <div id="enemies-label">ENEMIGOS: 0</div>
+      <div id="wave-label">WAVE 1</div>
+      <div id="enemies-label">ENEMIES: 0</div>
     </div>
     <div class="hud-box" id="score-wrap">
       <div id="score">0</div>
       <div id="combo"></div>
-      <div id="weapon-label">ARMA <b>Nv. 1</b></div>
+      <div id="weapon-label">WEAPON <b>Lv. 1</b></div>
     </div>
     <div class="hud-btns">
-      <button class="icon-btn" id="mute-btn" aria-label="Silenciar sonido" title="Sonido (M)">🔊</button>
-      <button class="icon-btn" id="pause-btn" aria-label="Pausar partida" title="Pausa (Esc)">⏸</button>
+      <button class="icon-btn" id="mute-btn" aria-label="Mute sound" title="Sound (M)">🔊</button>
+      <button class="icon-btn" id="pause-btn" aria-label="Pause game" title="Pause (Esc)">⏸</button>
     </div>
   </div>
 
-  <div id="banner"><h2 id="banner-title">OLEADA 1</h2><p id="banner-sub">Prepárate</p></div>
-  <div id="hint">WASD moverse · Ratón apuntar y disparar · Shift impulso · Esc pausa</div>
+  <div id="banner"><h2 id="banner-title">WAVE 1</h2><p id="banner-sub">Get ready</p></div>
+  <div id="hint">WASD move · Mouse aim and shoot · Shift dash · Esc pause</div>
 
-  <div class="stick" id="stick-left"><div class="nub"></div><span class="tag">MOVER</span></div>
-  <div class="stick" id="stick-right"><div class="nub"></div><span class="tag">DISPARAR</span></div>
-  <button id="dash-btn" aria-label="Impulso">⚡<br>IMPULSO</button>
+  <div class="stick" id="stick-left"><div class="nub"></div><span class="tag">MOVE</span></div>
+  <div class="stick" id="stick-right"><div class="nub"></div><span class="tag">FIRE</span></div>
+  <button id="dash-btn" aria-label="Dash">⚡<br>DASH</button>
 
-  <!-- MENÚ -->
+  <!-- MENU -->
   <section class="overlay show" id="menu">
     <div class="panel">
-      <p class="kicker">PROTOTIPO DE RELANZAMIENTO · MÓVIL</p>
+      <p class="kicker">RELAUNCH PROTOTYPE · MOBILE</p>
       <h1 class="title">ARENA <span class="accent">NOVA</span></h1>
-      <p class="subtitle">Tu shooter de arena, reconstruido desde cero: doble joystick, oleadas,
-        enemigos nuevos y mejoras de arma. Sobrevive todo lo que puedas.</p>
+      <p class="subtitle">Your arena shooter, rebuilt from scratch: twin sticks, waves,
+        new enemies and weapon upgrades. Survive as long as you can.</p>
 
       <div class="menu-grid">
         <div class="card">
-          <h3>CONTROLES</h3>
+          <h3>CONTROLS</h3>
           <ul>
-            <li><span class="dot cyan">◉</span><span><b>Joystick izquierdo</b> para moverte. En PC: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></li>
-            <li><span class="dot amber">◎</span><span><b>Joystick derecho</b> para apuntar y disparar. En PC: ratón + clic</span></li>
-            <li><span class="dot green">⚡</span><span><b>Impulso</b> para esquivar: botón ⚡ o <kbd>Shift</kbd> / <kbd>Espacio</kbd></span></li>
+            <li><span class="dot cyan">◉</span><span><b>Left stick</b> to move. On PC: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></li>
+            <li><span class="dot amber">◎</span><span><b>Right stick</b> to aim and shoot. On PC: mouse + click</span></li>
+            <li><span class="dot green">⚡</span><span><b>Dash</b> to dodge: ⚡ button or <kbd>Shift</kbd> / <kbd>Space</kbd></span></li>
           </ul>
         </div>
         <div class="card">
-          <h3>EN LA ARENA</h3>
+          <h3>IN THE ARENA</h3>
           <ul>
-            <li><span class="dot purple">🦇</span><span><b>Alado veloz</b>: rápido, zigzaguea y ataca en grupo</span></li>
-            <li><span class="dot red">🐝</span><span><b>Avispón acorazado</b>: lento y duro; embiste y lanza aguijones</span></li>
-            <li><span class="dot amber">⬆</span><span>Recoge <b>mejoras</b>: arma más potente, reparación y escudo</span></li>
+            <li><span class="dot purple">🦇</span><span><b>Swift flyer</b>: fast, zigzags and attacks in swarms</span></li>
+            <li><span class="dot red">🐝</span><span><b>Armored hornet</b>: slow and tough; charges and fires stingers</span></li>
+            <li><span class="dot amber">⬆</span><span>Grab <b>power-ups</b>: stronger weapon, repair and shield</span></li>
           </ul>
         </div>
       </div>
 
-      <div class="diff-row" role="group" aria-label="Dificultad">
-        <span>DIFICULTAD</span>
+      <div class="diff-row" role="group" aria-label="Difficulty">
+        <span>DIFFICULTY</span>
         <button class="seg sel" id="diff-normal">Normal</button>
-        <button class="seg" id="diff-hard">Veterano · ×1.5 puntos</button>
+        <button class="seg" id="diff-hard">Veteran · ×1.5 points</button>
       </div>
 
       <div class="actions">
-        <button class="btn-primary" id="play-btn">▶ &nbsp;JUGAR</button>
+        <button class="btn-primary" id="play-btn">▶ &nbsp;PLAY</button>
       </div>
-      <p class="rotate-tip">📱 Consejo: gira el teléfono a horizontal para la mejor experiencia twin-stick.</p>
+      <p class="rotate-tip">📱 Tip: rotate your phone to landscape for the best twin-stick experience.</p>
     </div>
   </section>
 
-  <!-- PAUSA -->
+  <!-- PAUSE -->
   <section class="overlay" id="pause-menu">
     <div class="panel small-panel">
-      <h2>PAUSA</h2>
-      <p id="pause-stats">Oleada 1 · 0 puntos</p>
+      <h2>PAUSED</h2>
+      <p id="pause-stats">Wave 1 · 0 points</p>
       <div class="pause-actions">
-        <button class="btn-primary" id="resume-btn">▶ &nbsp;SEGUIR</button>
-        <button class="btn-ghost" id="restart-btn">↻ &nbsp;Reiniciar partida</button>
-        <button class="btn-ghost" id="quit-btn">⌂ &nbsp;Volver al menú</button>
+        <button class="btn-primary" id="resume-btn">▶ &nbsp;RESUME</button>
+        <button class="btn-ghost" id="restart-btn">↻ &nbsp;Restart run</button>
+        <button class="btn-ghost" id="quit-btn">⌂ &nbsp;Back to menu</button>
       </div>
     </div>
   </section>
 
-  <!-- FIN -->
+  <!-- GAME OVER -->
   <section class="overlay" id="gameover-menu">
     <div class="panel small-panel">
-      <h2 class="danger">FIN DE LA PARTIDA</h2>
-      <p>La arena te ha vencido… esta vez.</p>
+      <h2 class="danger">GAME OVER</h2>
+      <p>The arena got you… this time.</p>
       <div class="stats">
-        <div class="stat"><div class="v" id="final-score">0</div><div class="l">PUNTOS</div></div>
-        <div class="stat"><div class="v" id="final-wave">1</div><div class="l">OLEADA</div></div>
-        <div class="stat"><div class="v" id="final-kills">0</div><div class="l">ELIMINACIONES</div></div>
-        <div class="stat"><div class="v" id="final-time">0:00</div><div class="l">TIEMPO</div></div>
+        <div class="stat"><div class="v" id="final-score">0</div><div class="l">POINTS</div></div>
+        <div class="stat"><div class="v" id="final-wave">1</div><div class="l">WAVE</div></div>
+        <div class="stat"><div class="v" id="final-kills">0</div><div class="l">KILLS</div></div>
+        <div class="stat"><div class="v" id="final-time">0:00</div><div class="l">TIME</div></div>
       </div>
       <div id="best-line"></div>
       <div class="actions">
-        <button class="btn-primary" id="retry-btn">↻ &nbsp;OTRA VEZ</button>
-        <button class="btn-ghost" id="menu-btn">⌂ &nbsp;Menú</button>
+        <button class="btn-primary" id="retry-btn">↻ &nbsp;PLAY AGAIN</button>
+        <button class="btn-ghost" id="menu-btn">⌂ &nbsp;Menu</button>
       </div>
     </div>
   </section>
@@ -335,7 +335,7 @@
   var ctx = canvas.getContext("2d");
   var $ = function (id) { return document.getElementById(id); };
 
-  /* ================= Estado ================= */
+  /* ================= State ================= */
   var state = "menu"; // menu | playing | paused | gameover
   var difficulty = "normal";
   var W = 960, H = 540, scale = 1, viewW = 960, viewH = 540;
@@ -352,13 +352,13 @@
 
   function resetWorld() {
     player = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 19, hp: 100, maxHp: 100, aim: -Math.PI / 2,
-               fireCd: 0, weapon: 1, invuln: 0, shield: 0, dashCd: 0, dashT: 0, thrust: 0 };
+               fireCd: 0, weapon: 1, invuln: 0, shield: 0, dashCd: 0, dashT: 0, thrust: 0, muzzle: 0, walkPhase: 0 };
     bullets = []; ebullets = []; enemies = []; portals = []; pickups = []; particles = []; texts = [];
     score = 0; kills = 0; wave = 1; elapsed = 0; combo = 0; comboTimer = 0; shake = 0; flashA = 0;
   }
   resetWorld();
 
-  /* ================= Tamaño / arena adaptable ================= */
+  /* ================= Sizing / adaptive arena ================= */
   function resize() {
     viewW = stage.clientWidth; viewH = stage.clientHeight;
     var shortSide = Math.min(viewW, viewH);
@@ -399,7 +399,7 @@
   function dist2(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return dx * dx + dy * dy; }
   function rand(a, b) { return a + Math.random() * (b - a); }
 
-  /* ================= Audio sintetizado ================= */
+  /* ================= Synthesized audio ================= */
   var AC = null, master = null, muted = false, lastShotSnd = 0;
   function initAudio() {
     if (AC) { if (AC.state === "suspended") AC.resume(); return; }
@@ -438,7 +438,7 @@
     sting: function () { tone(1200, .1, "sawtooth", .04, 500); }
   };
 
-  /* ================= Entrada ================= */
+  /* ================= Input ================= */
   var keys = {};
   var mouse = { x: W / 2, y: H / 3, down: false, active: false };
   var sticks = {
@@ -484,7 +484,7 @@
     var s = sticks[side];
     if (s.id !== null) return;
     s.id = e.pointerId; s.ox = p.x; s.oy = p.y; s.dx = 0; s.dy = 0; s.mag = 0;
-    // El joystick nace donde cae el pulgar (con límites para no salirse)
+    // The stick spawns where the thumb lands (clamped to stay on screen)
     var half = 62;
     s.el.style.left = clamp(p.x - half, 4, viewW - half * 2 - 4) + "px";
     s.el.style.right = "auto";
@@ -542,7 +542,7 @@
     if (document.hidden && state === "playing") pauseGame();
   });
 
-  /* ================= Flujo de partida ================= */
+  /* ================= Game flow ================= */
   function showOverlay(id) {
     ["menu", "pause-menu", "gameover-menu"].forEach(function (o) {
       $(o).classList.toggle("show", o === id);
@@ -565,7 +565,7 @@
     state = "paused";
     mouse.down = false;
     resetStick(sticks.left); resetStick(sticks.right);
-    $("pause-stats").textContent = "Oleada " + wave + " · " + score.toLocaleString("es") + " puntos · " + kills + " eliminaciones";
+    $("pause-stats").textContent = "Wave " + wave + " · " + score.toLocaleString("en-US") + " points · " + kills + " kills";
     showOverlay("pause-menu");
   }
   function resumeGame() {
@@ -590,12 +590,12 @@
     shake = Math.max(shake, 14);
     var isBest = score > best;
     if (isBest) best = score;
-    $("final-score").textContent = score.toLocaleString("es");
+    $("final-score").textContent = score.toLocaleString("en-US");
     $("final-wave").textContent = wave;
     $("final-kills").textContent = kills;
     $("final-time").textContent = fmtTime(elapsed);
-    $("best-line").textContent = isBest && score > 0 ? "★ ¡Nuevo récord de la sesión!" :
-      (best > 0 ? "Récord de la sesión: " + best.toLocaleString("es") + " puntos" : "");
+    $("best-line").textContent = isBest && score > 0 ? "★ New session best!" :
+      (best > 0 ? "Session best: " + best.toLocaleString("en-US") + " points" : "");
     showSticks(false);
     setTimeout(function () { if (state === "gameover") showOverlay("gameover-menu"); }, 900);
   }
@@ -610,13 +610,13 @@
     bannerTimer = 2.1;
   }
 
-  /* ================= Oleadas y enemigos ================= */
+  /* ================= Waves and enemies ================= */
   function startWave(n) {
     wave = n;
     waveState = "fight";
     spawnQueue = 5 + n * 3;
     spawnTimer = .6;
-    banner("OLEADA " + n, n === 1 ? "Sobrevive" : (n % 5 === 0 ? "¡Se acercan en masa!" : "Siguen viniendo"));
+    banner("WAVE " + n, n === 1 ? "Survive" : (n % 5 === 0 ? "They're coming in force!" : "They keep coming"));
     sfx.wave();
     updateHud();
   }
@@ -625,8 +625,8 @@
     waveTimer = 3.2;
     var bonus = 200 + wave * 50;
     addScore(bonus, player.x, player.y - 44, "BONUS +" + bonus);
-    banner("¡OLEADA SUPERADA!", "Bonus +" + bonus + " · Siguiente en 3 s");
-    // Recompensa garantizada alternando arma / reparación
+    banner("WAVE CLEARED!", "Bonus +" + bonus + " · Next wave in 3 s");
+    // Guaranteed reward, alternating weapon / repair
     dropPickup(player.x + rand(-70, 70), player.y + rand(-70, 70),
                (wave % 2 === 1 && player.weapon < 5) ? "weapon" : "health", true);
     sfx.pickup();
@@ -659,14 +659,14 @@
     explode(x, y, type === "bat" ? "#a78bfa" : "#fbbf24", 10, 130);
   }
 
-  /* ================= Combate ================= */
+  /* ================= Combat ================= */
   var WEAPONS = [
     null,
-    { rate: .21, pellets: 1, spread: 0,     dmg: 15, speed: 640, name: "Pulso" },
-    { rate: .19, pellets: 2, spread: .07,   dmg: 14, speed: 660, name: "Doble pulso" },
-    { rate: .17, pellets: 3, spread: .13,   dmg: 14, speed: 680, name: "Triple abanico" },
-    { rate: .14, pellets: 3, spread: .11,   dmg: 17, speed: 720, name: "Tormenta" },
-    { rate: .11, pellets: 5, spread: .19,   dmg: 17, speed: 760, name: "Nova total" }
+    { rate: .21, pellets: 1, spread: 0,     dmg: 15, speed: 640, name: "Pulse" },
+    { rate: .19, pellets: 2, spread: .07,   dmg: 14, speed: 660, name: "Twin Pulse" },
+    { rate: .17, pellets: 3, spread: .13,   dmg: 14, speed: 680, name: "Triple Fan" },
+    { rate: .14, pellets: 3, spread: .11,   dmg: 17, speed: 720, name: "Storm" },
+    { rate: .11, pellets: 5, spread: .19,   dmg: 17, speed: 760, name: "Full Nova" }
   ];
   function tryDash() {
     if (player.dashCd > 0 || state !== "playing") return;
@@ -693,7 +693,9 @@
   function fire() {
     var wp = WEAPONS[player.weapon];
     player.fireCd = wp.rate;
-    var gx = player.x + Math.cos(player.aim) * 30, gy = player.y + Math.sin(player.aim) * 30;
+    var gx = player.x + Math.cos(player.aim) * 48 - Math.sin(player.aim) * 6,
+        gy = player.y + Math.sin(player.aim) * 48 + Math.cos(player.aim) * 6;
+    player.muzzle = .07;
     for (var i = 0; i < wp.pellets; i++) {
       var off = wp.pellets === 1 ? 0 : (i / (wp.pellets - 1) - .5) * 2 * wp.spread;
       var a = player.aim + off + rand(-.012, .012);
@@ -711,7 +713,7 @@
     if (player.invuln > 0 || state !== "playing") return;
     if (player.shield > 0) {
       player.shield = 0; player.invuln = .8;
-      addText(player.x, player.y - 36, "¡ESCUDO!", "#7dd3fc", 17);
+      addText(player.x, player.y - 36, "SHIELD!", "#7dd3fc", 17);
       explode(player.x, player.y, "#38bdf8", 18, 200);
       sfx.pickup(); updateHud(); return;
     }
@@ -757,23 +759,23 @@
     if (p.kind === "health") {
       var healed = Math.min(38, player.maxHp - player.hp);
       player.hp += healed;
-      addText(player.x, player.y - 38, healed > 0 ? "+" + Math.round(healed) + " VIDA" : "VIDA LLENA", "#34d399", 17);
+      addText(player.x, player.y - 38, healed > 0 ? "+" + Math.round(healed) + " HP" : "HP FULL", "#34d399", 17);
       if (healed <= 0) addScore(150, player.x, player.y - 58);
     } else if (p.kind === "weapon") {
       if (player.weapon < 5) {
         player.weapon++;
-        addText(player.x, player.y - 38, "ARMA Nv." + player.weapon + " · " + WEAPONS[player.weapon].name.toUpperCase(), "#67e8f9", 17);
-      } else { addScore(300, player.x, player.y - 38, "ARMA AL MÁXIMO +300"); }
+        addText(player.x, player.y - 38, "WEAPON Lv. " + player.weapon + " · " + WEAPONS[player.weapon].name.toUpperCase(), "#67e8f9", 17);
+      } else { addScore(300, player.x, player.y - 38, "WEAPON MAXED +300"); }
     } else {
       player.shield = 1;
-      addText(player.x, player.y - 38, "ESCUDO ACTIVADO", "#7dd3fc", 17);
+      addText(player.x, player.y - 38, "SHIELD ONLINE", "#7dd3fc", 17);
     }
     explode(player.x, player.y, p.kind === "health" ? "#34d399" : (p.kind === "weapon" ? "#22d3ee" : "#38bdf8"), 16, 170);
     sfx.pickup();
     updateHud();
   }
 
-  /* ================= Partículas y textos ================= */
+  /* ================= Particles and texts ================= */
   function spawnParticle(x, y, vx, vy, life, color, r) {
     if (particles.length > 420) return;
     particles.push({ x: x, y: y, vx: vx, vy: vy, life: life, maxLife: life, color: color, r: r });
@@ -788,7 +790,7 @@
     texts.push({ x: x, y: y, str: str, color: color, size: size || 15, life: 1.15 });
   }
 
-  /* ================= Colisiones ================= */
+  /* ================= Collisions ================= */
   function collideObstacles(o) {
     for (var i = 0; i < obstacles.length; i++) {
       var b = obstacles[i];
@@ -809,7 +811,7 @@
     return false;
   }
 
-  /* ================= Actualización ================= */
+  /* ================= Update ================= */
   function update(dt) {
     time += dt;
     if (bannerTimer > 0) { bannerTimer -= dt; if (bannerTimer <= 0) $("banner").classList.remove("show"); }
@@ -817,7 +819,7 @@
     flashA = Math.max(0, flashA - dt * 2.2);
     $("dmg-flash").style.opacity = flashA.toFixed(2);
 
-    // Partículas y textos siempre (también en menú/fin)
+    // Particles and texts always run (also in menu/game over)
     particles = particles.filter(function (p) {
       p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt;
       p.vx *= Math.pow(.12, dt); p.vy *= Math.pow(.12, dt);
@@ -826,8 +828,8 @@
     texts = texts.filter(function (t) { t.life -= dt; t.y -= 42 * dt; return t.life > 0; });
 
     if (state === "menu") {
-      // Ambiente: el héroe flota en el centro
-      player.x = W / 2; player.y = H / 2 + Math.sin(time * 1.6) * 8;
+      // Ambience: the soldier stands ready in the center, rifle raised
+      player.x = W / 2; player.y = H / 2 + Math.sin(time * 1.6) * 3;
       player.aim = -Math.PI / 2 + Math.sin(time * .7) * .5;
       if (Math.random() < dt * 8) spawnParticle(rand(0, W), H + 6, rand(-14, 14), rand(-46, -22), rand(2, 4), "#155e75", rand(1.5, 3));
       return;
@@ -838,7 +840,7 @@
     if (hintTimer > 0) { hintTimer -= dt; if (hintTimer <= 0) $("hint").classList.remove("on"); }
     if (comboTimer > 0) { comboTimer -= dt; if (comboTimer <= 0) { combo = 0; updateHud(); } }
 
-    /* --- Jugador --- */
+    /* --- Player --- */
     var mv = moveVec();
     var ACC = player.dashT > 0 ? 0 : 2600;
     player.vx += mv.x * ACC * dt; player.vy += mv.y * ACC * dt;
@@ -852,11 +854,12 @@
     player.y = clamp(player.y, player.r + 8, H - player.r - 8);
     collideObstacles(player);
     player.thrust = Math.min(1, sp / 240);
+    player.walkPhase += sp * dt * .058;
     if (sp > 60 && Math.random() < dt * 40)
       spawnParticle(player.x - player.vx * .05, player.y - player.vy * .05 + 8,
         -player.vx * .35 + rand(-26, 26), -player.vy * .35 + rand(-10, 40), .32, "#0e7490", rand(2, 3.6));
 
-    player.fireCd -= dt; player.invuln -= dt; player.dashCd -= dt; player.dashT -= dt;
+    player.fireCd -= dt; player.invuln -= dt; player.dashCd -= dt; player.dashT -= dt; player.muzzle -= dt;
     $("dash-btn").classList.toggle("cooling", player.dashCd > 0);
 
     var firing = false;
@@ -867,7 +870,7 @@
       player.aim = Math.atan2(mouse.y - player.y, mouse.x - player.x);
       firing = true;
     } else if (mouse.active && !("ontouchstart" in window && sticks.left.id !== null)) {
-      // En escritorio el cañón sigue al ratón aunque no dispare
+      // On desktop the cannon follows the mouse even when not firing
       if (Math.hypot(mouse.x - player.x, mouse.y - player.y) > 24)
         player.aim = Math.atan2(mouse.y - player.y, mouse.x - player.x);
     } else if (mv.mag > .1) {
@@ -875,7 +878,7 @@
     }
     if (firing && player.fireCd <= 0) fire();
 
-    /* --- Oleada / aparición --- */
+    /* --- Wave / spawning --- */
     if (waveState === "fight") {
       spawnTimer -= dt;
       var cap = Math.min(14, 5 + wave);
@@ -895,7 +898,7 @@
       return true;
     });
 
-    /* --- Enemigos --- */
+    /* --- Enemies --- */
     enemies.forEach(function (e) {
       e.flash -= dt; e.touchCd -= dt; e.phase += dt * (e.type === "bat" ? 13 : 22);
       var dx = player.x - e.x, dy = player.y - e.y;
@@ -927,7 +930,7 @@
           if (e.modeT <= 0) { e.mode = "chase"; e.modeT = rand(1.8, 2.8); }
         }
       }
-      // Separación entre enemigos
+      // Separation between enemies
       enemies.forEach(function (o) {
         if (o === e) return;
         var sx = e.x - o.x, sy = e.y - o.y, sd = Math.hypot(sx, sy);
@@ -947,7 +950,7 @@
       }
     });
 
-    /* --- Balas del jugador --- */
+    /* --- Player bullets --- */
     bullets = bullets.filter(function (b) {
       b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt;
       if (b.life <= 0 || b.x < 6 || b.x > W - 6 || b.y < 6 || b.y > H - 6 || pointInObstacle(b.x, b.y, 2)) {
@@ -968,7 +971,7 @@
       return true;
     });
 
-    /* --- Aguijones enemigos --- */
+    /* --- Enemy stingers --- */
     ebullets = ebullets.filter(function (b) {
       b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt;
       if (b.life <= 0 || b.x < 6 || b.x > W - 6 || b.y < 6 || b.y > H - 6 || pointInObstacle(b.x, b.y, 2)) return false;
@@ -979,7 +982,7 @@
       return true;
     });
 
-    /* --- Mejoras --- */
+    /* --- Power-ups --- */
     pickups = pickups.filter(function (p) {
       p.t += dt; p.life -= dt;
       var d = Math.hypot(player.x - p.x, player.y - p.y);
@@ -990,7 +993,7 @@
     });
   }
 
-  /* ================= Dibujo ================= */
+  /* ================= Drawing ================= */
   function rr(x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -1003,18 +1006,18 @@
     g.addColorStop(0, "#0c1d33"); g.addColorStop(.6, "#081426"); g.addColorStop(1, "#050d1a");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
-    // Rejilla
+    // Grid
     ctx.strokeStyle = "rgba(56,150,190,.13)"; ctx.lineWidth = 1;
     ctx.beginPath();
     for (var x = 60; x < W; x += 60) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
     for (var y = 60; y < H; y += 60) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
     ctx.stroke();
-    // Puntos decorativos
+    // Decorative dots
     decor.forEach(function (d) {
       ctx.fillStyle = "rgba(125,211,252," + d.a + ")";
       ctx.beginPath(); ctx.arc(d.x * W, d.y * H, d.r, 0, 6.283); ctx.fill();
     });
-    // Emblema central
+    // Center emblem
     ctx.save(); ctx.translate(W / 2, H / 2);
     ctx.strokeStyle = "rgba(34,211,238,.20)"; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(0, 0, 86, 0, 6.283); ctx.stroke();
@@ -1032,14 +1035,14 @@
     }
     ctx.stroke(); ctx.restore();
 
-    // Muros con franja de peligro
+    // Walls with hazard stripe
     ctx.lineWidth = 10; ctx.strokeStyle = "#12324f";
     ctx.strokeRect(5, 5, W - 10, H - 10);
     ctx.lineWidth = 3; ctx.strokeStyle = "rgba(251,191,36,.55)";
     ctx.setLineDash([26, 18]); ctx.lineDashOffset = time * 30;
     ctx.strokeRect(13, 13, W - 26, H - 26);
     ctx.setLineDash([]);
-    // Luces de esquina
+    // Corner lights
     [[16,16],[W-16,16],[16,H-16],[W-16,H-16]].forEach(function (c) {
       var pulse = .55 + Math.sin(time * 3) * .3;
       var rg = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], 46);
@@ -1058,7 +1061,7 @@
       rr(b.x, b.y, b.w, b.h, 12); ctx.stroke();
       ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 1.5;
       rr(b.x + 7, b.y + 7, b.w - 14, b.h - 14, 8); ctx.stroke();
-      // Núcleo luminoso
+      // Glowing core
       var cx = b.x + b.w / 2, cy = b.y + b.h / 2;
       var pulse = .5 + Math.sin(time * 2.4 + cx) * .25;
       ctx.fillStyle = "rgba(34,211,238," + pulse + ")";
@@ -1080,7 +1083,7 @@
     ctx.restore();
   }
   function drawPickup(p) {
-    if (p.life < 2.5 && Math.floor(time * 8) % 2 === 0) return; // parpadeo al expirar
+    if (p.life < 2.5 && Math.floor(time * 8) % 2 === 0) return; // blink before expiring
     var bob = Math.sin(p.t * 4) * 4;
     var colors = { health: "#34d399", weapon: "#22d3ee", shield: "#38bdf8" };
     var c = colors[p.kind];
@@ -1089,7 +1092,7 @@
     rg.addColorStop(0, c + "55"); rg.addColorStop(1, c + "00");
     ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, 42, 0, 6.283); ctx.fill();
     ctx.rotate(Math.sin(p.t * 2.2) * .14);
-    // Caja hexagonal
+    // Hexagonal crate
     ctx.beginPath();
     for (var i = 0; i < 6; i++) {
       var a = i * Math.PI / 3 + Math.PI / 6;
@@ -1119,50 +1122,159 @@
     if (state === "gameover") return;
     var p = player;
     ctx.save(); ctx.translate(p.x, p.y);
-    // Sombra
-    ctx.fillStyle = "rgba(0,0,0,.4)";
-    ctx.beginPath(); ctx.ellipse(0, 16, 22, 8, 0, 0, 6.283); ctx.fill();
+    // Shadow
+    ctx.fillStyle = "rgba(0,0,0,.42)";
+    ctx.beginPath(); ctx.ellipse(0, 17, 23, 8.5, 0, 0, 6.283); ctx.fill();
     var blink = p.invuln > 0 && Math.floor(time * 18) % 2 === 0 && state === "playing";
     ctx.globalAlpha = blink ? .35 : 1;
-    // Escudo
+    // Shield
     if (p.shield > 0) {
       ctx.strokeStyle = "rgba(56,189,248," + (.55 + Math.sin(time * 5) * .25) + ")";
       ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]); ctx.lineDashOffset = -time * 40;
-      ctx.beginPath(); ctx.arc(0, 0, 32, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(2, 0, 36, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
     }
-    ctx.rotate(p.aim);
-    // Propulsor
-    if (p.thrust > .08 || state === "menu") {
-      var fl = 12 + Math.sin(time * 34) * 5 + p.thrust * 14;
-      var fg = ctx.createLinearGradient(-16, 0, -16 - fl, 0);
-      fg.addColorStop(0, "rgba(165,243,252,.95)"); fg.addColorStop(.5, "rgba(34,211,238,.6)"); fg.addColorStop(1, "rgba(34,211,238,0)");
-      ctx.fillStyle = fg;
-      ctx.beginPath(); ctx.moveTo(-15, -6); ctx.lineTo(-16 - fl, 0); ctx.lineTo(-15, 6); ctx.closePath(); ctx.fill();
+    ctx.rotate(p.aim); // local +x = aim direction; the soldier and rifle face the aim
+    var moving = p.thrust > .08 && state === "playing";
+    var step = moving ? Math.sin(p.walkPhase || 0) * 7 : 0;
+    var bob = moving ? Math.abs(Math.sin(p.walkPhase || 0)) * 1.6 : Math.sin(time * 2.2) * .7;
+    ctx.translate(0, bob * .35);
+
+    // Legs and boots (animated stride under the torso)
+    ctx.lineCap = "round";
+    [[-13, step], [13, -step]].forEach(function (leg) {
+      var hipY = leg[0] * .55, bootX = -8 + leg[1], bootY = leg[0];
+      ctx.strokeStyle = "#1e3a4c"; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(-3, hipY); ctx.lineTo(bootX - 3, bootY); ctx.stroke();
+      ctx.fillStyle = "#0b1622";
+      rr(bootX - 6, bootY - 4.2, 15, 8.4, 3.5); ctx.fill();
+      ctx.strokeStyle = "rgba(103,232,249,.45)"; ctx.lineWidth = 1.4;
+      rr(bootX - 6, bootY - 4.2, 15, 8.4, 3.5); ctx.stroke();
+      ctx.fillStyle = "#f59e0b"; ctx.fillRect(bootX + 6, bootY - 4.2, 3, 8.4); // boot toe cap
+    });
+
+    // Backpack
+    var bp = ctx.createLinearGradient(-21, 0, -9, 0);
+    bp.addColorStop(0, "#0c2438"); bp.addColorStop(1, "#16405e");
+    ctx.fillStyle = bp; rr(-21, -11, 13, 22, 5); ctx.fill();
+    ctx.strokeStyle = "rgba(103,232,249,.5)"; ctx.lineWidth = 1.6;
+    rr(-21, -11, 13, 22, 5); ctx.stroke();
+    ctx.fillStyle = "rgba(52,211,153," + (.55 + Math.sin(time * 4) * .35) + ")";
+    ctx.fillRect(-18.5, -7, 3, 14); // backpack power strip
+
+    // Torso: armored vest
+    var tg2 = ctx.createRadialGradient(-4, -6, 3, 0, 0, 22);
+    tg2.addColorStop(0, "#2b6f8e"); tg2.addColorStop(.55, "#17536e"); tg2.addColorStop(1, "#0c3247");
+    ctx.fillStyle = tg2;
+    ctx.beginPath(); ctx.ellipse(0, 0, 16.5, 15.5, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(165,243,252,.65)"; ctx.lineWidth = 1.8; ctx.stroke();
+    // Chest plate
+    var cp = ctx.createLinearGradient(-6, -12, 12, 12);
+    cp.addColorStop(0, "#3d8cae"); cp.addColorStop(1, "#1b5a78");
+    ctx.fillStyle = cp;
+    ctx.beginPath(); ctx.ellipse(4, 0, 11, 12, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(8,47,73,.8)"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = "rgba(8,47,73,.55)"; ctx.lineWidth = 2.4; // vest straps
+    ctx.beginPath(); ctx.moveTo(-2, -11); ctx.lineTo(6, 11); ctx.moveTo(-2, 11); ctx.lineTo(6, -11); ctx.stroke();
+    ctx.fillStyle = "#fbbf24"; // chest light
+    ctx.beginPath(); ctx.arc(9, 0, 2.6, 0, 6.283); ctx.fill();
+
+    // Shoulder pauldrons
+    [-14.5, 14.5].forEach(function (sy) {
+      var sg = ctx.createRadialGradient(3, sy - 3, 2, 6, sy, 9);
+      sg.addColorStop(0, "#7dd3fc"); sg.addColorStop(.5, "#1d6d8f"); sg.addColorStop(1, "#0e3d55");
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(6, sy, 8, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(251,191,36,.8)"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(6, sy, 8, sy < 0 ? 2.6 : -2.6, sy < 0 ? 4.4 : -4.4, sy > 0); ctx.stroke();
+    });
+
+    // Arms reaching to the rifle (rifle axis sits at y = 6, on the right shoulder line)
+    ctx.strokeStyle = "#17536e"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(6, -14); ctx.lineTo(17, -13); ctx.lineTo(30, 3); ctx.stroke(); // left arm to foregrip
+    ctx.beginPath(); ctx.moveTo(6, 14); ctx.lineTo(12, 18); ctx.lineTo(17, 9); ctx.stroke();   // right arm to grip
+    ctx.strokeStyle = "rgba(125,211,252,.5)"; ctx.lineWidth = 2; // sleeve trim
+    ctx.beginPath(); ctx.moveTo(24, -5); ctx.lineTo(30, 3); ctx.stroke();
+
+    // Rifle (kicks back briefly on each shot)
+    var kick = p.muzzle > 0 ? -Math.min(3.2, p.muzzle * 46) : 0;
+    ctx.save(); ctx.translate(kick, 0);
+    ctx.fillStyle = "#31465c"; rr(-4, 2.2, 13, 7.6, 3); ctx.fill();            // stock
+    var rg2 = ctx.createLinearGradient(0, 1, 0, 11);
+    rg2.addColorStop(0, "#5d7d99"); rg2.addColorStop(.5, "#38536e"); rg2.addColorStop(1, "#22394f");
+    ctx.fillStyle = rg2; rr(7, 1.2, 21, 9.8, 2.5); ctx.fill();                // receiver
+    ctx.strokeStyle = "rgba(165,243,252,.55)"; ctx.lineWidth = 1.3;
+    rr(7, 1.2, 21, 9.8, 2.5); ctx.stroke();
+    ctx.fillStyle = "#f59e0b"; ctx.fillRect(10, 8.8, 15, 2.2);                 // amber stripe
+    ctx.fillStyle = "#1d3049";                                                 // magazine
+    ctx.beginPath(); ctx.moveTo(17, 10); ctx.lineTo(22.5, 10); ctx.lineTo(24.5, 19); ctx.lineTo(19.5, 19.5); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(103,232,249,.4)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = "#1d3049";                                                 // pistol grip
+    ctx.beginPath(); ctx.moveTo(12, 10); ctx.lineTo(16, 10); ctx.lineTo(14.5, 16.5); ctx.lineTo(11, 15.5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#0d1826"; rr(18, -1.6, 7, 3.4, 1.6); ctx.fill();          // sight housing
+    ctx.fillStyle = "#67e8f9"; ctx.beginPath(); ctx.arc(23.5, .1, 1.5, 0, 6.283); ctx.fill(); // sight dot
+    ctx.fillStyle = "#46637f"; rr(27, 3.5, 16, 5, 2.2); ctx.fill();            // barrel
+    // Energy coils along the barrel (more of them as the weapon levels up)
+    ctx.strokeStyle = p.weapon >= 4 ? "rgba(251,191,36,.95)" : "rgba(34,211,238,.9)";
+    ctx.lineWidth = 2.8;
+    for (var ci = 0; ci < 1 + p.weapon; ci++) {
+      var cxp = 29.5 + ci * 2.9;
+      ctx.beginPath(); ctx.moveTo(cxp, 2.8); ctx.lineTo(cxp, 9.2); ctx.stroke();
     }
-    // Cañón
-    ctx.fillStyle = "#334155"; rr(10, -5, 24, 10, 4); ctx.fill();
-    ctx.fillStyle = "#f59e0b"; rr(28, -5, 7, 10, 3); ctx.fill();
-    if (player.weapon >= 3) { ctx.fillStyle = "#475569"; rr(8, -13, 18, 6, 3); ctx.fill(); rr(8, 7, 18, 6, 3); ctx.fill(); }
-    // Casco
-    var hg = ctx.createRadialGradient(-5, -7, 3, 0, 0, 24);
-    hg.addColorStop(0, "#e2e8f0"); hg.addColorStop(.45, "#38bdf8"); hg.addColorStop(1, "#075985");
+    ctx.fillStyle = "#22394f"; rr(42, 2.4, 6.5, 7.2, 2); ctx.fill();           // muzzle brake
+    ctx.strokeStyle = "rgba(251,191,36,.75)"; ctx.lineWidth = 1.3;
+    rr(42, 2.4, 6.5, 7.2, 2); ctx.stroke();
+    ctx.fillStyle = "#050b14"; ctx.fillRect(46.8, 4.6, 1.8, 2.8);              // muzzle opening
+
+    // Muzzle flash
+    if (p.muzzle > 0) {
+      var fl = 13 + Math.random() * 11, mx = 49, my = 6;
+      var glow = ctx.createRadialGradient(mx, my, 0, mx, my, fl + 12);
+      glow.addColorStop(0, "rgba(255,240,180,.85)"); glow.addColorStop(.45, "rgba(251,146,60,.5)"); glow.addColorStop(1, "rgba(251,146,60,0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(mx, my, fl + 12, 0, 6.283); ctx.fill();
+      ctx.fillStyle = "#fbbf24";
+      ctx.beginPath(); // star-shaped flash pointing down-range
+      ctx.moveTo(mx - 2, my - 3.4);
+      ctx.lineTo(mx + fl * .45, my - 7.5 - Math.random() * 3);
+      ctx.lineTo(mx + fl * .55, my - 2.2);
+      ctx.lineTo(mx + fl, my);
+      ctx.lineTo(mx + fl * .55, my + 2.2);
+      ctx.lineTo(mx + fl * .45, my + 7.5 + Math.random() * 3);
+      ctx.lineTo(mx - 2, my + 3.4);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#fff7ed";
+      ctx.beginPath(); ctx.ellipse(mx + fl * .3, my, fl * .34, 2.6, 0, 0, 6.283); ctx.fill();
+    }
+    ctx.restore(); // rifle
+
+    // Gloved hands gripping the rifle (drawn over it)
+    [[30 + kick, 5.2], [15.5 + kick, 9.8]].forEach(function (hand) {
+      ctx.fillStyle = "#2b6f8e";
+      ctx.beginPath(); ctx.arc(hand[0], hand[1], 3.7, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(224,242,254,.75)"; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.fillStyle = "#f59e0b";
+      ctx.beginPath(); ctx.arc(hand[0], hand[1], 1.3, 0, 6.283); ctx.fill();
+    });
+
+    // Helmeted head with visor, facing the aim direction
+    var hg = ctx.createRadialGradient(-3, -5, 2, 0, 0, 13);
+    hg.addColorStop(0, "#a5f3fc"); hg.addColorStop(.4, "#2b7ea3"); hg.addColorStop(1, "#11455e");
     ctx.fillStyle = hg;
-    ctx.beginPath(); ctx.arc(0, 0, 19, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = "rgba(186,230,253,.85)"; ctx.lineWidth = 2; ctx.stroke();
-    // Aletas laterales
-    ctx.fillStyle = "#0c4a6e";
-    ctx.beginPath(); ctx.moveTo(-8, -14); ctx.lineTo(-20, -24); ctx.lineTo(-4, -22); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(-8, 14); ctx.lineTo(-20, 24); ctx.lineTo(-4, 22); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#f59e0b";
-    ctx.beginPath(); ctx.arc(-17, -22, 3, 0, 6.283); ctx.fill();
-    ctx.beginPath(); ctx.arc(-17, 22, 3, 0, 6.283); ctx.fill();
-    // Cabina / núcleo
-    var cg = ctx.createRadialGradient(4, -3, 1, 3, 0, 11);
-    cg.addColorStop(0, "#fef9c3"); cg.addColorStop(.55, "#fbbf24"); cg.addColorStop(1, "#b45309");
-    ctx.fillStyle = cg;
-    ctx.beginPath(); ctx.ellipse(4, 0, 10, 8, 0, 0, 6.283); ctx.fill();
-    ctx.fillStyle = "rgba(255,255,255,.85)";
-    ctx.beginPath(); ctx.ellipse(7, -3, 3.4, 2.2, -.5, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 10.6, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(224,242,254,.8)"; ctx.lineWidth = 1.7; ctx.stroke();
+    ctx.fillStyle = "#f59e0b"; // helmet stripe
+    ctx.beginPath(); ctx.ellipse(-1, 0, 9.4, 2.5, 0, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#0a1a29"; // visor
+    ctx.beginPath(); ctx.ellipse(6.4, 0, 4.6, 7.6, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(103,232,249,.85)"; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = "rgba(165,243,252,.9)"; // visor shine / eyes
+    ctx.beginPath(); ctx.ellipse(8.2, -3, 1.7, 2.6, .25, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(8.2, 3, 1.7, 2.6, -.25, 0, 6.283); ctx.fill();
+    [-10.2, 10.2].forEach(function (ey) { // ear covers
+      ctx.fillStyle = "#0e3d55";
+      ctx.beginPath(); ctx.arc(-1.5, ey, 3.6, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(103,232,249,.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+    });
     ctx.restore();
   }
   function drawBat(e) {
@@ -1187,17 +1299,17 @@
       ctx.strokeStyle = "rgba(196,181,253,.5)"; ctx.lineWidth = 1.4; ctx.stroke();
       ctx.restore();
     });
-    // Cuerpo
+    // Body
     var bg = ctx.createRadialGradient(-3, -5, 2, 0, 0, 17);
     bg.addColorStop(0, e.flash > 0 ? "#ffffff" : "#7c3aed");
     bg.addColorStop(1, e.flash > 0 ? "#c4b5fd" : "#3b1478");
     ctx.fillStyle = bg;
     ctx.beginPath(); ctx.ellipse(0, 0, 12, 15, 0, 0, 6.283); ctx.fill();
-    // Orejas
+    // Ears
     ctx.fillStyle = e.flash > 0 ? "#ede9fe" : "#4c1d95";
     ctx.beginPath(); ctx.moveTo(-9, -10); ctx.lineTo(-12, -21); ctx.lineTo(-3, -14); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(9, -10); ctx.lineTo(12, -21); ctx.lineTo(3, -14); ctx.closePath(); ctx.fill();
-    // Ojos y colmillos
+    // Eyes and fangs
     ctx.fillStyle = "#fda4af";
     ctx.beginPath(); ctx.arc(-4.5, -6, 2.6, 0, 6.283); ctx.fill();
     ctx.beginPath(); ctx.arc(4.5, -6, 2.6, 0, 6.283); ctx.fill();
@@ -1211,7 +1323,7 @@
     ctx.save(); ctx.translate(e.x, e.y);
     ctx.fillStyle = "rgba(0,0,0,.42)";
     ctx.beginPath(); ctx.ellipse(0, 18, 26, 9, 0, 0, 6.283); ctx.fill();
-    // Aviso de embestida
+    // Charge telegraph
     if (e.mode === "telegraph") {
       ctx.save(); ctx.rotate(Math.atan2(e.dashDy, e.dashDx));
       ctx.fillStyle = "rgba(248,113,113," + (.14 + Math.sin(time * 26) * .08) + ")";
@@ -1223,7 +1335,7 @@
       ctx.translate(sh, 0);
     }
     ctx.rotate((e.face || 0) + Math.PI / 2);
-    // Alas
+    // Wings
     var flap = Math.sin(e.phase) * .5;
     [-1, 1].forEach(function (s) {
       ctx.save(); ctx.scale(s, 1); ctx.rotate(-.5 - flap);
@@ -1232,10 +1344,10 @@
       ctx.strokeStyle = "rgba(224,242,254,.65)"; ctx.lineWidth = 1.2; ctx.stroke();
       ctx.restore();
     });
-    // Aguijón
+    // Stinger
     ctx.fillStyle = "#e7e5e4";
     ctx.beginPath(); ctx.moveTo(-4, 22); ctx.lineTo(4, 22); ctx.lineTo(0, 36); ctx.closePath(); ctx.fill();
-    // Abdomen a rayas
+    // Striped abdomen
     ctx.save();
     ctx.beginPath(); ctx.ellipse(0, 9, 15, 19, 0, 0, 6.283); ctx.clip();
     ctx.fillStyle = e.flash > 0 ? "#fef3c7" : "#f59e0b"; ctx.fillRect(-16, -12, 32, 42);
@@ -1244,21 +1356,21 @@
     ctx.restore();
     ctx.strokeStyle = "rgba(120,53,15,.8)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.ellipse(0, 9, 15, 19, 0, 0, 6.283); ctx.stroke();
-    // Tórax acorazado
+    // Armored thorax
     var tg = ctx.createRadialGradient(-4, -13, 2, 0, -8, 16);
     tg.addColorStop(0, e.flash > 0 ? "#ffffff" : "#78716c");
     tg.addColorStop(1, e.flash > 0 ? "#d6d3d1" : "#292524");
     ctx.fillStyle = tg;
     ctx.beginPath(); ctx.arc(0, -8, 13.5, 0, 6.283); ctx.fill();
     ctx.strokeStyle = "rgba(251,191,36,.75)"; ctx.lineWidth = 2; ctx.stroke();
-    // Ojos
+    // Eyes
     ctx.fillStyle = "#ef4444";
     ctx.beginPath(); ctx.ellipse(-5.5, -13, 3.6, 4.6, -.3, 0, 6.283); ctx.fill();
     ctx.beginPath(); ctx.ellipse(5.5, -13, 3.6, 4.6, .3, 0, 6.283); ctx.fill();
     ctx.fillStyle = "rgba(255,255,255,.9)";
     ctx.beginPath(); ctx.arc(-6.5, -15, 1.3, 0, 6.283); ctx.fill();
     ctx.beginPath(); ctx.arc(4.5, -15, 1.3, 0, 6.283); ctx.fill();
-    // Antenas
+    // Antennae
     ctx.strokeStyle = "#44403c"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(-5, -19); ctx.quadraticCurveTo(-13, -27, -17, -24); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(5, -19); ctx.quadraticCurveTo(13, -27, 17, -24); ctx.stroke();
@@ -1282,7 +1394,7 @@
     portals.forEach(drawPortal);
     pickups.forEach(drawPickup);
 
-    // Balas
+    // Bullets
     bullets.forEach(function (b) {
       var a = Math.atan2(b.vy, b.vx);
       ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(a);
@@ -1321,11 +1433,11 @@
     });
     ctx.globalAlpha = 1;
 
-    // Viñeta
+    // Vignette
     var vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .42, W / 2, H / 2, Math.max(W, H) * .78);
     vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.42)");
     ctx.fillStyle = vg; ctx.fillRect(-20, -20, W + 40, H + 40);
-    // Aviso de vida baja
+    // Low-health warning
     if (state === "playing" && player.hp <= 28) {
       ctx.strokeStyle = "rgba(220,38,38," + (.35 + Math.sin(time * 6) * .25) + ")";
       ctx.lineWidth = 6; ctx.strokeRect(3, 3, W - 6, H - 6);
@@ -1339,20 +1451,20 @@
     $("hp-fill").classList.toggle("low", pct <= 28);
     $("hp-num").textContent = Math.ceil(player.hp);
     $("shield-row").classList.toggle("on", player.shield > 0);
-    $("wave-label").textContent = "OLEADA " + wave;
+    $("wave-label").textContent = "WAVE " + wave;
     var left = enemies.length + portals.length + spawnQueue;
-    $("enemies-label").textContent = waveState === "intermission" ? "ZONA DESPEJADA" : "ENEMIGOS: " + left;
-    $("score").textContent = score.toLocaleString("es");
+    $("enemies-label").textContent = waveState === "intermission" ? "AREA CLEAR" : "ENEMIES: " + left;
+    $("score").textContent = score.toLocaleString("en-US");
     var mult = 1 + Math.min(4, Math.floor(combo / 6));
     $("combo").textContent = combo >= 3 ? "COMBO ×" + mult + " · " + combo : "";
-    $("weapon-label").innerHTML = "ARMA <b>Nv. " + player.weapon + "</b> · " + WEAPONS[player.weapon].name;
+    $("weapon-label").innerHTML = "WEAPON <b>Lv. " + player.weapon + "</b> · " + WEAPONS[player.weapon].name;
   }
 
-  /* ================= Botones ================= */
+  /* ================= Buttons ================= */
   function toggleMute() {
     muted = !muted;
     $("mute-btn").textContent = muted ? "🔇" : "🔊";
-    $("mute-btn").setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar sonido");
+    $("mute-btn").setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
   }
   $("play-btn").addEventListener("click", startGame);
   $("retry-btn").addEventListener("click", startGame);
@@ -1374,14 +1486,14 @@
     e.preventDefault(); e.stopPropagation(); initAudio(); tryDash();
   });
 
-  /* ================= Bucle ================= */
+  /* ================= Main loop ================= */
   function frame(ts) {
     requestAnimationFrame(frame);
     if (!lastTs) lastTs = ts;
     var dt = Math.min(.033, (ts - lastTs) / 1000);
     lastTs = ts;
     if (state !== "paused") update(dt);
-    else { // en pausa solo respira el fondo
+    else { // while paused only the background breathes
       time += dt * .25;
       if (bannerTimer > 0) { bannerTimer -= dt; if (bannerTimer <= 0) $("banner").classList.remove("show"); }
     }

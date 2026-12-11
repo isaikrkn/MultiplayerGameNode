@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Vinland Voyage — Slay the Dragon</title>
+<title>Vinland Voyage — Slay Kukulkan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@700;800;900&display=swap" rel="stylesheet">
@@ -29,6 +29,7 @@ button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 #hp-bar{height:9px;margin:4px 0 5px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
 #hp-fill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#14b8a6,#4ade80);transition:width .18s}
 #hp-fill.low{background:linear-gradient(90deg,#dc2626,#f97316)}
+#hp-fill.poison{background:linear-gradient(90deg,#65a30d,#a3e635)}
 #hud-line{font-size:11.5px;font-weight:800;color:#fde68a;letter-spacing:.03em;white-space:nowrap}
 #hud-line .gold{color:#fbbf24}
 #sword-line{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#e0f2fe;text-transform:uppercase;white-space:nowrap}
@@ -148,7 +149,7 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
   </div>
 
   <div id="boss-wrap" aria-label="Dragon health">
-    <div id="boss-label">🐉 THE DRAGON</div>
+    <div id="boss-label">🪶🐍 KUKULKAN · THE FEATHERED SERPENT</div>
     <div id="boss-track"><div id="boss-fill"></div></div>
   </div>
 
@@ -167,8 +168,8 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
   <section class="overlay show" id="menu">
     <div class="panel">
       <h1>VINLAND <span class="accent">VOYAGE</span></h1>
-      <p class="kicker" style="font-size:22px;letter-spacing:.1em;margin-top:8px">⛵ ↑ 🏝️ ↑ 👹 ↑ 🐉</p>
-      <div class="controls">👆 DRAG TOWARD ENEMIES TO MOVE &amp; FIRE ⚡ LIGHTNING ⚔<br>Release = stop · Tap = sword slash · Double-tap = dash 💨<br>⚔ CRYSTAL → 🥇 GOLDEN → 💚 EMERALD · 🐉 LEVEL 4 — SLAY THE DRAGON!<br>PC: hold mouse / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+      <p class="kicker" style="font-size:22px;letter-spacing:.1em;margin-top:8px">⛵ ↑ 🏝️ ↑ 👹 ↑ 🪶🐍</p>
+      <div class="controls">👆 DRAG TOWARD ENEMIES TO MOVE &amp; FIRE ⚡ LIGHTNING ⚔<br>Release = stop · Tap = sword slash · Double-tap = dash 💨<br>⚔ CRYSTAL → 🥇 GOLDEN → 💚 EMERALD · 🪶🐍 LEVEL 4 — KUKULKAN AWAITS!<br>🦇 BAT DRAINS YOU — TAP TO SHAKE IT OFF! · 🐝 BEE STING = POISON · 🕷️ WEB SLOWS · 🐆 JAGUAR LEAPS!<br>PC: hold mouse / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
       <div class="actions"><button class="btn-primary" id="play-btn">▶ &nbsp;PLAY</button></div>
     </div>
   </section>
@@ -204,14 +205,14 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
 
   <section class="overlay" id="victory-menu">
     <div class="panel small-panel">
-      <div style="font-size:56px;line-height:1">🐉⚔️🏆</div>
-      <h2 class="gold">DRAGON SLAIN!</h2>
-      <p>🏝️🏝️🏝️🐉 All four islands conquered.<br>The voyage is complete, Viking! ⛵</p>
+      <div style="font-size:56px;line-height:1">🪶🐍⚔️🏆</div>
+      <h2 class="gold">KUKULKAN SLAIN!</h2>
+      <p>🏝️🏝️🏝️🪶🐍 All four islands conquered.<br>The voyage is complete, Viking! ⛵</p>
       <div class="stats">
         <div class="stat"><div class="v" id="win-score">0</div><div class="l">POINTS</div></div>
         <div class="stat"><div class="v" id="win-gold">0</div><div class="l">GOLD 🪙</div></div>
         <div class="stat"><div class="v" id="win-sword" style="font-size:19px;padding-top:5px">⚔ EMERALD</div><div class="l">FINAL SWORD</div></div>
-        <div class="stat"><div class="v" id="win-kills">0</div><div class="l">BEASTS + DRAGON</div></div>
+        <div class="stat"><div class="v" id="win-kills">0</div><div class="l">BEASTS + KUKULKAN</div></div>
       </div>
       <div class="actions">
         <button class="btn-primary" id="victory-retry-btn">↻ &nbsp;PLAY AGAIN</button>
@@ -246,18 +247,20 @@ function swordFor(n){
 var ISLE_A=["Ember","Storm","Frost","Serpent","Gold","Thorn","Mist","Coral","Ash","Jade","Raven","Sun","Moon","Iron","Pearl","Viper","Wolf","Stone","Wave","Flame"];
 var ISLE_B=["Reef","Isle","Shore","Jungle","Peak","Cove","Ruins","Lagoon","Cliffs","Haven","Wilds","Atoll","Summit","Depths","Thicket"];
 function isleName(n){
- if(n===1)return "Crystal Shore";if(n===2)return "Golden Jungle";if(n===3)return "Emerald Isle";if(n===4)return "Dragon Isle";
+ if(n===1)return "Crystal Shore";if(n===2)return "Golden Jungle";if(n===3)return "Emerald Isle";if(n===4)return "Kukulkan Isle";
  var a=ISLE_A[(n*7+3)%ISLE_A.length],b=ISLE_B[(n*11+5)%ISLE_B.length];
  return a+" "+b;
 }
-var ISLE_ICONS=["🏝️","🌴","👹","🐉","❄️","🦖","🔥","💎","🌊","🏜️"];
+var ISLE_ICONS=["🏝️","🌴","👹","🐍","❄️","🦖","🔥","💎","🌊","🏜️"];
 function isleIcon(n){return ISLE_ICONS[(n-1)%ISLE_ICONS.length]}
 function getLevel(n){
  var sword=swordFor(n),t=n-1;
+ /* Difficulty comes from the MIX of behaviours, not bigger bodies:
+    bats drain, bees sting+poison, serpents weave, boars tank, monsters loom. */
  var pools=[
-  ["jaguar","parrot","jaguar","serpent","parrot"],
-  ["jaguar","serpent","boar","parrot","jaguar","serpent"],
-  ["monster","boar","serpent","monster","jaguar","monster"],
+  ["jaguar","bat","parrot","jaguar","bee","serpent","bat","parrot"],
+  ["bat","jaguar","bee","serpent","boar","parrot","bat","bee","jaguar"],
+  ["spider","jaguar","bat","bee","monster","spider","jaguar","serpent","boar","bee"],
   ["monster","boar","serpent","monster","jaguar","boar","monster"],
   ["monster","monster","boar","serpent","monster","jaguar"]
  ];
@@ -268,8 +271,9 @@ function getLevel(n){
   waves:3,perWave:Math.min(16,7+Math.floor(t*1.1)),cap:Math.min(11,7+Math.floor(t/2)),
   spawnGap:Math.max(.2,.42-t*.02),
   types:pools[Math.min(pools.length-1,t)],
-  hpMul:Math.pow(1.3,t),speedMul:Math.min(1.65,1.18+t*.045),
-  sizeMul:1+Math.min(.85,t*.07),
+  caps:{bat:2,bee:2,monster:2,boar:3,serpent:3,jaguar:2,parrot:3,spider:2},
+  hpMul:Math.pow(1.22,t),speedMul:Math.min(1.42,1.12+t*.04),
+  sizeMul:1+Math.min(.18,t*.06),
   rewardGold:Math.round(60*Math.pow(1.35,t)),rewardPts:Math.round(300*Math.pow(1.4,t))
  };
  if(n===4){cfg.waves=1;cfg.perWave=1;cfg.cap=5;cfg.rewardGold=500;cfg.rewardPts=2000}
@@ -281,14 +285,17 @@ var ENEMY={
  serpent:{hp:64,speed:96,r:22,dmg:13,pts:130,gold:11,body:"#16a34a",dark:"#14532d",label:"Jungle Serpent"},
  boar:{hp:92,speed:92,r:27,dmg:16,pts:170,gold:14,body:"#78716c",dark:"#44403c",label:"Giant Boar"},
  monster:{hp:210,speed:68,r:42,dmg:24,pts:400,gold:35,body:"#7c3aed",dark:"#4c1d95",label:"Island Monster"},
- dragon:{hp:4000,speed:200,r:64,dmg:26,pts:2000,gold:500,body:"#b91c1c",dark:"#450a0a",label:"The Dragon"}
+ bat:{hp:40,speed:178,r:17,dmg:4,pts:150,gold:10,body:"#6d28d9",dark:"#2e1065",label:"Vampire Bat"},
+ bee:{hp:24,speed:235,r:15,dmg:6,pts:140,gold:9,body:"#facc15",dark:"#1c1917",label:"Killer Bee"},
+ spider:{hp:78,speed:92,r:23,dmg:10,pts:230,gold:16,body:"#292524",dark:"#0c0a09",label:"Island Spider"},
+ dragon:{hp:4000,speed:200,r:64,dmg:26,pts:2000,gold:500,body:"#b91c1c",dark:"#450a0a",label:"Kukulkan"}
 };
 
 var W=960,H=540,viewW=960,viewH=540,time=0,lastTs=0,shake=0,flashA=0;
 var state="menu"; // menu playing sailing clear paused gameover
 var pausedFrom="playing";
 var level=1,score=0,gold=0,kills=0,elapsed=0,conqueredCount=0,reelKey="";
-var player,bullets=[],enemies=[],portals=[],pickups=[],particles=[],texts=[],slashes=[],fireballs=[],dragon=null;
+var player,bullets=[],enemies=[],portals=[],pickups=[],particles=[],texts=[],slashes=[],fireballs=[],webs=[],dragon=null;
 var spawnLeft=0,spawnTimer=0,killedThisLevel=0,wave=1,waveKills=0,combo=0,comboTimer=0,bestCombo=0,dashCd=0,clearTimer=0,clearNext=null;
 var bannerTimer=0,hintTimer=0,slashCd=0,swordPower=1,sailProgress=0,sailCoins=[],rocks=[],sailSpawn=0;
 var aimAngle=-Math.PI/2; /* last direction the finger dragged toward — firing follows the finger, not auto-aim */
@@ -298,12 +305,12 @@ var decor=[];
 for(var i=0;i<70;i++)decor.push({x:Math.random(),y:Math.random(),r:rand(1,3),a:rand(.1,.4)});
 
 function resetPlayer(){
- player={x:W/2,y:H*0.62,vx:0,vy:0,r:20,hp:100,maxHp:100,aim:-Math.PI/2,heading:-Math.PI/2,fireCd:0,invuln:0,muzzle:0,walk:0,dashT:0,dashX:0,dashY:-1};
+ player={x:W/2,y:H*0.62,vx:0,vy:0,r:20,hp:100,maxHp:100,aim:-Math.PI/2,heading:-Math.PI/2,fireCd:0,invuln:0,muzzle:0,walk:0,dashT:0,dashX:0,dashY:-1,poisonT:0,poisonTick:0,slowT:0};
  aimAngle=-Math.PI/2;
 }
 function resetRun(){
  reelKey="";level=1;score=0;gold=0;kills=0;elapsed=0;conqueredCount=0;swordPower=1;combo=0;comboTimer=0;bestCombo=0;wave=1;dashCd=0;
- bullets=[];enemies=[];portals=[];pickups=[];particles=[];texts=[];slashes=[];sailCoins=[];rocks=[];fireballs=[];dragon=null;updateBossBar();
+ bullets=[];enemies=[];portals=[];pickups=[];particles=[];texts=[];slashes=[];sailCoins=[];rocks=[];fireballs=[];webs=[];dragon=null;updateBossBar();
  resetPlayer();
 }
 resetRun();
@@ -343,7 +350,12 @@ var sfx={
  coin:function(){tone(990,.08,"sine",.1);setTimeout(function(){tone(1320,.12,"sine",.1)},60)},
  slash:function(){noise(.12,.08,2600);tone(520,.1,"sine",.05,180)},
  fanfare:function(){[440,587,880].forEach(function(f,i){setTimeout(function(){tone(f,.22,"triangle",.15)},i*130)})},
- roar:function(){tone(110,.85,"sawtooth",.22,42);tone(74,1.0,"square",.14,36);noise(.7,.2,420)}
+ roar:function(){tone(110,.85,"sawtooth",.22,42);tone(74,1.0,"square",.14,36);noise(.7,.2,420)},
+ screech:function(){tone(rand(2100,2600),.16,"sawtooth",.05,900)},
+ buzz:function(hi){tone(hi?340:190,.28,"sawtooth",.045,hi?520:240)},
+ sting:function(){tone(1500,.12,"square",.08,300);noise(.08,.06,3000)},
+ growl:function(){tone(85,.4,"sawtooth",.14,55);noise(.3,.08,300)},
+ web:function(){noise(.16,.07,2400);tone(700,.14,"sine",.05,220)}
 };
 
 /* Input */
@@ -421,9 +433,10 @@ function updateHud(){
  $("hp-num").textContent=Math.max(0,Math.ceil(player.hp));
  var fill=$("hp-fill");fill.style.width=clamp(player.hp/player.maxHp*100,0,100)+"%";
  fill.classList.toggle("low",player.hp<=30);
+ fill.classList.toggle("poison",player.poisonT>0&&player.hp>30);
  $("level-label").textContent=state==="sailing"?"⛵ ↑ LEVEL "+level:"LEVEL "+level+" ↑";
  var left=spawnLeft+portals.length+enemies.length;
- $("enemies-label").textContent=level===4?"🐉 FINAL BOSS":state==="sailing"?"⛵ NEXT ISLAND":("WAVE "+wave+" / "+L.waves+" · "+left+" LEFT");
+ $("enemies-label").textContent=level===4?"🪶🐍 KUKULKAN":state==="sailing"?"⛵ NEXT ISLAND":("WAVE "+wave+" / "+L.waves+" · "+left+" LEFT");
  $("score").textContent=score.toLocaleString("en-US")+" PTS";
  $("gold-line").textContent="🪙 "+gold;
  var sword=L.sword;
@@ -485,18 +498,18 @@ function startGame(){
 function startLevel(n){
  level=n;state="playing";wave=1;killedThisLevel=0;
  player.x=W/2;player.y=H*0.7;player.vx=0;player.vy=0;player.invuln=1;
- bullets=[];enemies=[];portals=[];pickups=[];slashes=[];
+ bullets=[];enemies=[];portals=[];pickups=[];slashes=[];webs=[];
  showControls(true);
  var L=getLevel(n);
  fireballs=[];
  if(n===4){
-  banner("🐉 THE DRAGON AWAKENS","LEVEL 4 — DRAGON ISLE · ⚔ EMERALD SWORD · SLAY IT!",2.4,"dragon");
+  banner("🪶 KUKULKAN AWAKENS","LEVEL 4 — KUKULKAN ISLE · ⚔ EMERALD SWORD · SLAY THE FEATHERED SERPENT!",2.4,"dragon");
   sfx.roar();shake=Math.max(shake,10);spawnDragon();
  }else{
   dragon=null;updateBossBar();
   var newSword=n>1&&swordFor(n).name!==swordFor(n-1).name;
   banner(isleIcon(n)+" LEVEL "+n+" — "+L.name.toUpperCase(),
-    n===1?"⚔ CRYSTAL SWORD · ⚡ WHITE LIGHTNING":newSword?"⚔ "+L.sword.toUpperCase()+" EARNED! · ⚡ "+L.bolt:"⚔ "+L.sword.toUpperCase()+" · ⚡ "+L.bolt+" · ↑ CONQUER!",1.8);
+    n===1?"⚔ CRYSTAL SWORD · 🦇 BATS DRAIN · 🐝 BEES STING":newSword?"⚔ "+L.sword.toUpperCase()+" EARNED! · ⚡ "+L.bolt:"⚔ "+L.sword.toUpperCase()+" · ⚡ "+L.bolt+" · ↑ CONQUER!",1.8);
   sfx.fanfare();
  }
  startWave();
@@ -518,7 +531,7 @@ function levelCleared(){
  explode(player.x,player.y,"#fbbf24",60,380);explode(player.x,player.y,"#5eead4",40,280);
  shake=Math.max(shake,6);sfx.fanfare();updateHud();
  var next=level+1,nextSword=swordFor(next);
- if(level===3)banner("🏝️ EMERALD ISLE CONQUERED!","🐉 ↑ LEVEL 4 — THE DRAGON AWAITS · ⚔ EMERALD SWORD!",2.0,"dragon");
+ if(level===3)banner("🏝️ EMERALD ISLE CONQUERED!","🪶🐍 ↑ LEVEL 4 — KUKULKAN AWAITS · ⚔ EMERALD SWORD!",2.0,"dragon");
  else banner("⚔ "+nextSword.name.toUpperCase()+" EARNED!","⚡ "+nextSword.bolt+" · "+L.name+" ✓ · +"+L.rewardGold+" 🪙 · ↑ LEVEL "+next,2.0);
  clearNext=function(){startLevel(next)};
 }
@@ -550,7 +563,7 @@ function toMenu(){
 }
 function gameOver(){
  state="gameover";showControls(false);fireballs=[];updateBossBar();
- $("final-flavor").textContent=level===4?"🐉 The dragon wins this time. ⚔ Go again — faster.":"The beasts win this time. ⚔ Go again — faster.";sfx.boom(true);shake=16;combo=0;$("combo").classList.remove("on");
+ $("final-flavor").textContent=level===4?"🪶🐍 Kukulkan wins this time. ⚔ Go again — faster.":"The beasts win this time. ⚔ Go again — faster.";sfx.boom(true);shake=16;combo=0;$("combo").classList.remove("on");
  explode(player.x,player.y,"#5eead4",55,360);explode(player.x,player.y,"#fbbf24",36,260);
  $("final-score").textContent=score.toLocaleString("en-US");
  $("final-level").textContent=conqueredCount+" · LV "+level;$("final-gold").textContent=gold;$("final-kills").textContent=kills;
@@ -561,9 +574,9 @@ function victory(){
  state="victory";showControls(false);fireballs=[];portals=[];enemies=[];combo=0;$("combo").classList.remove("on");
  conqueredCount=4;score+=2000;gold+=500;
  var dx=dragon?dragon.x:W/2,dy=dragon?dragon.y:H*.35;dragon=null;updateBossBar();
- explode(dx,dy,"#f97316",80,460);explode(dx,dy,"#fbbf24",60,360);explode(dx,dy,"#dc2626",50,300);
+ explode(dx,dy,"#10b981",80,460);explode(dx,dy,"#fbbf24",60,360);explode(dx,dy,"#2dd4bf",50,300);
  shake=18;sfx.boom(true);sfx.roar();setTimeout(function(){sfx.fanfare()},450);
- banner("🐉 DRAGON SLAIN!","🏆 +2000 PTS · +500 🪙",2.2,"dragon");
+ banner("🪶 KUKULKAN SLAIN!","🏆 +2000 PTS · +500 🪙",2.2,"dragon");
  $("win-score").textContent=score.toLocaleString("en-US");
  $("win-gold").textContent=gold;
  $("win-sword").textContent="⚔ "+getLevel(4).sword.replace(" Sword","").toUpperCase();
@@ -582,6 +595,7 @@ function tryDash(){
  var l=Math.hypot(dx,dy)||1;
  player.dashX=dx/l;player.dashY=dy/l;player.dashT=.16;
  player.invuln=Math.max(player.invuln,.28);dashCd=1.1;
+ shakeOffBats(false);
  explode(player.x,player.y,"#5eead4",14,200);noise(.12,.07,1800);
 }
 
@@ -590,6 +604,7 @@ function trySlash(){
  if(state!=="playing"||slashCd>0)return;
  slashCd=.42;slashes.push({a:player.aim,t:.18,color:getLevel(level).swordColor});
  sfx.slash();
+ shakeOffBats(true);
  enemies.slice().forEach(function(e){
   var d=Math.hypot(e.x-player.x,e.y-player.y);
   var ang=Math.atan2(e.y-player.y,e.x-player.x);
@@ -607,8 +622,8 @@ function damageEnemy(e,dmg,bySlash){
    var frac=e.hp/e.maxHp,stage=frac<=.33?2:(frac<=.66?1:0);
    if(stage>e.stage){
     e.stage=stage;sfx.roar();shake=Math.max(shake,12);
-    banner("🔥 THE DRAGON RAGES!","🐉 FASTER · MORE FIRE!",1.4,"dragon");
-    var minions=stage===1?["parrot","serpent"]:["serpent","boar"];
+    banner("🪶 KUKULKAN RAGES!","🐍 FASTER · MORE EMERALD FIRE!",1.4,"dragon");
+    var minions=stage===1?["bat","parrot"]:["bee","serpent"];
     minions.forEach(function(t,i){portals.push({x:i?Math.max(70,W-150):70,y:210,t:.5,type:t})});
     explode(e.x,e.y,"#f97316",36,320);
    }
@@ -640,26 +655,86 @@ function checkProgress(){
   else levelCleared();
  }
 }
+function shakeOffBats(withDamage){
+ enemies.slice().forEach(function(e){
+  if(e.type!=="bat"||e.mode!=="attached")return;
+  var a=Math.atan2(e.y-player.y,e.x-player.x);
+  e.mode="stunned";e.modeT=1.15;e.reattachCd=2.4;
+  e.vx=Math.cos(a)*460;e.vy=Math.sin(a)*460-120;
+  addText(e.x,e.y-30,"SHAKEN OFF! 🦇","#c084fc",16);
+  explode(e.x,e.y,"#a855f7",16,260);sfx.screech();
+  if(withDamage)damageEnemy(e,36,true);
+ });
+}
+/* Damage over time (bat drain / bee poison): ticks through brief invulnerability. */
+function applyDot(dmg,color,label){
+ if(state!=="playing")return;
+ player.hp-=dmg;
+ addText(player.x+rand(-16,16),player.y-46,label,color,15);
+ explode(player.x,player.y-14,color,7,150);
+ updateHud();
+ if(player.hp<=0){player.hp=0;updateHud();gameOver()}
+}
 function hurtPlayer(dmg){
  if(player.invuln>0||state!=="playing")return;
  player.hp-=dmg;player.invuln=.55;flashA=.75;shake=Math.max(shake,8);sfx.hurt();combo=0;comboTimer=0;$("combo").classList.remove("on");
  addText(player.x,player.y-42,"-"+Math.round(dmg),"#fca5a5",16);updateHud();
  if(player.hp<=0){player.hp=0;updateHud();gameOver();return}
 }
+function countType(type){
+ var n=0;
+ enemies.forEach(function(e){if(e.type===type)n++});
+ portals.forEach(function(p){if(p.type===type)n++});
+ return n;
+}
 function spawnPortal(){
- var L=getLevel(level),type=L.types[Math.floor(Math.random()*L.types.length)];
- var x,y,roll=Math.random();
- if(roll<.55){x=clamp(W/2+rand(-190,190),50,Math.max(80,W-130));y=rand(118,168)}
- else if(roll<.78){x=44;y=rand(200,H-90)}
- else{x=Math.max(60,W-128);y=rand(200,H-90)}
- if(Math.hypot(x-player.x,y-player.y)<220)y=Math.max(120,y-260);
- portals.push({x:x,y:y,t:.45,type:type});
+ var L=getLevel(level);
+ /* Respect per-type caps so no single behaviour floods the screen. */
+ var allowed=L.types.filter(function(t){return countType(t)<(L.caps[t]||3)});
+ var pool=allowed.length?allowed:L.types;
+ var type=pool[Math.floor(Math.random()*pool.length)];
+ /* Distributed entry: try spread-out zones (top-left / top / top-right /
+    left / right) and keep the candidate farthest from other foes. */
+ var rightX=Math.max(90,W-128);
+ var zones=[
+  function(){return{x:rand(50,W*.34),y:rand(148,196)}},
+  function(){return{x:rand(W*.36,W*.62),y:rand(142,186)}},
+  function(){return{x:rand(W*.64,rightX),y:rand(148,196)}},
+  function(){return{x:rand(42,76),y:rand(H*.34,H*.72)}},
+  function(){return{x:rand(rightX-34,rightX),y:rand(H*.34,H*.72)}}
+ ];
+ var best=null,bestScore=-1;
+ for(var i=0;i<12;i++){
+  var c=zones[Math.floor(Math.random()*zones.length)]();
+  c.x=clamp(c.x,42,rightX);c.y=clamp(c.y,140,H-80);
+  var minD=1e9;
+  enemies.concat(portals).forEach(function(o){minD=Math.min(minD,Math.hypot(o.x-c.x,o.y-c.y))});
+  var pd=Math.hypot(c.x-player.x,c.y-player.y);
+  var score=Math.min(minD,240)+Math.min(pd,300)*.7;
+  if(score>bestScore){bestScore=score;best=c}
+ }
+ if(type==="spider"||type==="jaguar"){
+  var bestIsle=null,bestIsleScore=-1;
+  for(var ii=0;ii<10;ii++){
+   var cand=type==="spider"
+    ?{x:clamp(W/2+rand(-190,190),60,Math.max(90,W-128)),y:rand(148,182)}
+    :{x:clamp(W/2+(Math.random()<.5?-1:1)*rand(105,240),50,Math.max(90,W-128)),y:rand(158,208)};
+   var md=1e9;
+   enemies.concat(portals).forEach(function(o){md=Math.min(md,Math.hypot(o.x-cand.x,o.y-cand.y))});
+   if(md>bestIsleScore){bestIsleScore=md;bestIsle=cand}
+  }
+  best=bestIsle;
+ }
+ portals.push({x:best.x,y:best.y,t:.45,type:type});
 }
 function spawnEnemy(p){
  var cfg=ENEMY[p.type],L=getLevel(level),hp=cfg.hp*L.hpMul;
- var sizeMul=p.type==="monster"?L.sizeMul:1+ (L.sizeMul-1)*.5;
+ var sizeMul=p.type==="monster"?L.sizeMul:1+(L.sizeMul-1)*.4;
  enemies.push({type:p.type,x:p.x,y:p.y,vx:0,vy:0,r:cfg.r*sizeMul,hp:hp,maxHp:hp,
-  speed:cfg.speed*L.speedMul*rand(.9,1.1),dmg:cfg.dmg*(1+Math.min(.8,(level-1)*.07)),phase:rand(0,6.28),touchCd:0,flash:0,seed:rand(0,100)});
+  speed:cfg.speed*L.speedMul*rand(.9,1.1),dmg:cfg.dmg*(1+Math.min(.8,(level-1)*.07)),phase:rand(0,6.28),touchCd:0,flash:0,seed:rand(0,100),
+  slot:rand(0,6.283),mode:p.type==="bee"?"orbit":(p.type==="bat"?"zigzag":(p.type==="spider"?"descend":"chase")),
+  modeT:rand(2.2,3.4),orbitDir:Math.random()<.5?-1:1,orbitAngle:rand(0,6.283),
+  diveA:0,biteCd:0,reattachCd:0,attachAngle:0,leapCd:rand(1.2,2.2),webCd:rand(1.8,2.8),tx:0,ty:0});
  updateHud();
 }
 
@@ -674,7 +749,7 @@ function dragonShoot(e,count,spread,speed,dmg,r,life){
  var base=Math.atan2(player.y-e.y,player.x-e.x);
  for(var i=0;i<count;i++){
   var a=base+(count===1?0:(i/(count-1)-.5)*spread)+rand(-.03,.03);
-  fireballs.push({x:e.x+Math.cos(base)*72,y:e.y+Math.sin(base)*72,
+  fireballs.push({x:e.x+Math.cos(base)*84,y:e.y+Math.sin(base)*84,
    vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,r:r,dmg:dmg,t:life});
  }
 }
@@ -707,7 +782,7 @@ function updateDragon(e,dt){
    if(e.breathCd<=0){e.breathT=.95;e.breathEmit=0;e.breathCd=4.6-e.stage*.7;sfx.roar()}
   }
   if(e.modeT>5.6-e.stage*.7){e.mode="dive";e.modeT=0;e.tx=player.x;e.ty=player.y;
-   banner("🐉 IT DIVES!","👆 DRAG — DODGE!",.9,"dragon");tone(160,.4,"sawtooth",.1,60)}
+   banner("🐍 IT STRIKES!","👆 DRAG — DODGE!",.9,"dragon");tone(160,.4,"sawtooth",.1,60)}
  }else if(e.mode==="dive"){
   if(steer(e.tx,e.ty,540+e.stage*60)<54||e.modeT>1.15){e.mode="return";e.modeT=0}
  }else{ // return
@@ -717,6 +792,203 @@ function updateDragon(e,dt){
  e.y=clamp(e.y,-110,H-90);
  e.phase+=dt*7;
  updateBossBar();
+}
+
+/* --- Enemy personalities (Phase 1) ---
+   Every foe keeps personal space (separation steering), approaches on its
+   own lane, and attacks in its own way with a readable warning. */
+function separation(e){
+ var sx=0,sy=0;
+ enemies.forEach(function(o){
+  if(o===e||o.type==="dragon"||o.mode==="attached")return;
+  var dx=e.x-o.x,dy=e.y-o.y,d=Math.hypot(dx,dy),min=e.r+o.r+54;
+  if(d>0&&d<min){var f=(1-d/min)*330;sx+=dx/d*f;sy+=dy/d*f}
+ });
+ return{x:sx,y:sy};
+}
+function steerEnemy(e,tx,ty,speed,dt,accel){
+ var dx=tx-e.x,dy=ty-e.y,d=Math.hypot(dx,dy)||1,sep=separation(e);
+ var dvx=dx/d*speed+sep.x,dvy=dy/d*speed+sep.y;
+ e.vx+=(dvx-e.vx)*Math.min(1,dt*(accel||3.2));
+ e.vy+=(dvy-e.vy)*Math.min(1,dt*(accel||3.2));
+ e.x+=e.vx*dt;e.y+=e.vy*dt;
+}
+function updateBat(e,dt){
+ e.phase+=dt*19;
+ if(e.reattachCd>0)e.reattachCd-=dt;
+ if(e.mode==="attached"){
+  /* Latched on: rides the ship and drains HP in purple bite ticks.
+     Tap/slash or dash shakes it off; shooting it also works. */
+  e.attachAngle+=dt*.8;
+  e.x=player.x+Math.cos(e.attachAngle)*48;
+  e.y=player.y-16+Math.sin(e.attachAngle)*30;
+  e.vx=player.vx;e.vy=player.vy;
+  if(Math.random()<.5)particles.push({x:player.x+rand(-14,14),y:player.y-20+rand(-8,8),
+   vx:(e.x-player.x)*2.2,vy:(e.y-player.y+16)*2.2,t:.34,max:.34,color:"#c084fc",r:rand(2,4)});
+  e.biteCd-=dt;
+  if(e.biteCd<=0){
+   e.biteCd=.7;sfx.screech();
+   e.hp=Math.min(e.maxHp,e.hp+3); /* it feeds */
+   applyDot(4,"#c084fc","🦇 -4 DRAIN");
+  }
+  return;
+ }
+ if(e.mode==="stunned"){
+  e.modeT-=dt;e.vx*=.9;e.vy=e.vy*.9+40*dt;e.x+=e.vx*dt;e.y+=e.vy*dt;
+  if(e.modeT<=0)e.mode="zigzag";
+  return;
+ }
+ /* Zigzag flight: fast, erratic, hard to lead. */
+ var dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
+ var px=-dy/d,py=dx/d,zig=Math.sin(time*7.5+e.seed)*.95;
+ var sep=separation(e);
+ var dvx=(dx/d+px*zig)*e.speed+sep.x,dvy=(dy/d+py*zig)*e.speed+sep.y;
+ e.vx+=(dvx-e.vx)*Math.min(1,dt*4.6);
+ e.vy+=(dvy-e.vy)*Math.min(1,dt*4.6);
+ e.x+=e.vx*dt;e.y+=e.vy*dt;
+ var attached=0;enemies.forEach(function(o){if(o.mode==="attached")attached++});
+ if(d<62&&e.reattachCd<=0&&attached<2&&player.invuln<=0){
+  e.mode="attached";e.biteCd=.45;
+  e.attachAngle=Math.atan2(e.y-player.y+16,e.x-player.x);
+  addText(player.x,player.y-64,"🦇 IT'S DRAINING YOU — TAP!","#c084fc",17);
+  sfx.screech();shake=Math.max(shake,5);
+ }
+}
+function updateBee(e,dt){
+ e.phase+=dt*34;e.modeT-=dt;
+ var dx=player.x-e.x,dy=player.y-(e.y),d=Math.hypot(dx,dy)||1;
+ if(e.mode==="orbit"){
+  /* Circles at a distance, sizing you up. */
+  e.orbitAngle+=dt*e.orbitDir*1.12;
+  var tx=clamp(player.x+Math.cos(e.orbitAngle)*218,44,Math.max(90,W-118));
+  var ty=clamp(player.y-30+Math.sin(e.orbitAngle)*168,146,H-70);
+  steerEnemy(e,tx,ty,248,dt,3);
+  if(e.modeT<=0){
+   e.mode="telegraph";e.modeT=.55;
+   e.diveA=Math.atan2(player.y-12-e.y,player.x-e.x); /* locked: dodge it */
+   sfx.buzz(false);
+  }
+ }else if(e.mode==="telegraph"){
+  /* Warning: flashes, aim line shows the locked dive direction. */
+  e.vx*=.82;e.vy=e.vy*.82+Math.sin(time*22+e.seed)*26*dt;
+  e.x+=e.vx*dt;e.y+=e.vy*dt;
+  if(e.modeT<=0){
+   e.mode="dive";e.modeT=.62;
+   e.vx=Math.cos(e.diveA)*585;e.vy=Math.sin(e.diveA)*585;
+   sfx.buzz(true);
+  }
+ }else if(e.mode==="dive"){
+  e.x+=e.vx*dt;e.y+=e.vy*dt;
+  particles.push({x:e.x,y:e.y,vx:rand(-20,20),vy:rand(-20,20),t:.26,max:.26,color:"#facc15",r:rand(2,4)});
+  if(d<e.r+player.r&&player.invuln<=0){
+   /* Sting! Poison ticks for a few seconds (green HP bar). */
+   hurtPlayer(e.dmg);sfx.sting();
+   player.poisonT=3.5;player.poisonTick=.5;
+   addText(player.x,player.y-66,"🐝 STUNG — POISONED!","#a3e635",17);
+   explode(player.x,player.y-14,"#a3e635",18,220);
+   e.mode="recover";e.modeT=1.35;
+   e.vx=-dx/d*330;e.vy=-dy/d*330-90;
+  }else if(e.modeT<=0){e.mode="recover";e.modeT=1.1}
+ }else{ /* recover: loops back out to its orbit */
+  steerEnemy(e,clamp(e.x+Math.cos(e.orbitAngle)*60,44,Math.max(90,W-118)),Math.max(150,e.y-90),215,dt,2.6);
+  if(e.modeT<=0){
+   e.mode="orbit";e.modeT=rand(2.3,3.6);
+   e.orbitAngle=Math.atan2(e.y-player.y+30,e.x-player.x);
+  }
+ }
+ e.x=clamp(e.x,28,Math.max(80,W-92));
+ e.y=clamp(e.y,118,H-36);
+}
+function updateSpider(e,dt){
+ e.phase+=dt*11;
+ var dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
+ if(e.mode==="descend"){
+  /* Drops from the island on a silk thread, then swims for the ship. */
+  e.x+=Math.sin(time*2.2+e.seed)*26*dt;e.y+=98*dt;
+  e.vx=0;e.vy=98;
+  if(e.y>Math.min(H*.48,player.y-215)){e.mode="swim";e.webCd=rand(1.5,2.4)}
+  return;
+ }
+ if(e.mode==="webAim"){
+  /* Rears up, silk orb glowing — the warning before the web shot. */
+  e.modeT-=dt;e.vx*=.85;e.vy*=.85;e.x+=e.vx*dt;e.y+=e.vy*dt;
+  if(e.modeT<=0){
+   e.mode="swim";e.webCd=rand(2.7,3.7);sfx.web();
+   var a=Math.atan2(player.y-14+player.vy*.22-e.y,player.x+player.vx*.22-e.x);
+   webs.push({x:e.x+Math.cos(a)*26,y:e.y+Math.sin(a)*26,
+    vx:Math.cos(a)*445,vy:Math.sin(a)*445,r:12,t:2.1});
+  }
+ }else{ /* swim */
+  steerEnemy(e,player.x+Math.cos(e.slot)*40,player.y+Math.sin(e.slot)*30,e.speed,dt,2.6);
+  e.webCd-=dt;
+  if(e.webCd<=0&&d>190&&d<460){e.mode="webAim";e.modeT=.5;tone(500,.2,"sine",.05,900)}
+ }
+ if(d<e.r+player.r-4&&e.touchCd<=0){e.touchCd=1;hurtPlayer(e.dmg)}
+}
+function updateJaguar(e,dt){
+ e.phase+=dt*9;
+ var dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
+ if(e.mode==="crouch"){
+  /* Telegraph: crouches, tail lashing, landing spot marked — move! */
+  e.modeT-=dt;e.vx*=.8;e.vy*=.8;e.x+=e.vx*dt;e.y+=e.vy*dt;
+  if(Math.random()<.4)particles.push({x:e.x+rand(-24,24),y:e.y+16,vx:rand(-40,40),vy:rand(-16,6),
+   t:.4,max:.4,color:"#d6d3d1",r:rand(2,4)});
+  if(e.modeT<=0){
+   e.mode="leap";e.modeT=.58;sfx.growl();
+   var lx=e.tx-e.x,ly=e.ty-e.y,ld=Math.hypot(lx,ly)||1,sp=Math.min(660,ld/.58);
+   e.vx=lx/ld*sp;e.vy=ly/ld*sp;
+  }
+  return;
+ }
+ if(e.mode==="leap"){
+  e.modeT-=dt;e.x+=e.vx*dt;e.y+=e.vy*dt;
+  particles.push({x:e.x,y:e.y+14,vx:rand(-24,24),vy:rand(10,44),t:.34,max:.34,color:"#e7e5e4",r:rand(2.5,5)});
+  if(e.modeT<=0){
+   e.mode="recover";e.modeT=1.05;e.leapCd=2.9;
+   explode(e.x,e.y+12,"#d6d3d1",20,240);shake=Math.max(shake,6);noise(.18,.12,500);
+   if(d<92)hurtPlayer(18); /* heavy landing swipe */
+  }
+  return;
+ }
+ if(e.mode==="recover"){
+  /* Slow, heavy melee rhythm: it needs a breath after the leap. */
+  e.modeT-=dt;
+  steerEnemy(e,e.x-dx/d*70,e.y-dy/d*70,58,dt,2.2);
+  if(e.modeT<=0)e.mode="chase";
+  return;
+ }
+ /* chase on its own lane */
+ e.leapCd-=dt;
+ var tx=player.x+Math.cos(e.slot)*36,ty=player.y+Math.sin(e.slot)*28;
+ if(d<88){tx=player.x;ty=player.y}
+ steerEnemy(e,tx,ty,e.speed,dt,3.2);
+ if(e.leapCd<=0&&d>185&&d<340){
+  e.mode="crouch";e.modeT=.52;e.tx=player.x;e.ty=player.y;sfx.growl();
+ }
+ if(d<e.r+player.r-4&&e.touchCd<=0){e.touchCd=1.15;hurtPlayer(e.dmg)}
+}
+function updateEnemy(e,dt){
+ if(e.flash>0)e.flash-=dt;
+ if(e.touchCd>0)e.touchCd-=dt;
+ if(e.type==="dragon"){
+  updateDragon(e,dt);
+  if(Math.hypot(player.x-e.x,player.y-e.y)<e.r+player.r-6&&e.touchCd<=0){e.touchCd=.9;hurtPlayer(e.dmg)}
+  return;
+ }
+ if(e.type==="bat"){updateBat(e,dt);return}
+ if(e.type==="bee"){updateBee(e,dt);return}
+ if(e.type==="spider"){updateSpider(e,dt);return}
+ if(e.type==="jaguar"){updateJaguar(e,dt);return}
+ /* Ground/sea hunters: each approaches on its own lane around the ship,
+    weaving a little, keeping personal space from the pack. */
+ var dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
+ var tx=player.x+Math.cos(e.slot)*34,ty=player.y+Math.sin(e.slot)*26;
+ if(d<86){tx=player.x;ty=player.y}
+ var wob=Math.sin(time*3+e.seed)*(e.type==="parrot"?.55:.32);
+ var a=Math.atan2(ty-e.y,tx-e.x);
+ steerEnemy(e,e.x+Math.cos(a)*120-Math.sin(a)*wob*60,e.y+Math.sin(a)*120+Math.cos(a)*wob*60,e.speed,dt,3.2);
+ e.phase+=dt*(e.type==="parrot"?14:8);
+ if(d<e.r+player.r-4&&e.touchCd<=0){e.touchCd=.85;hurtPlayer(e.dmg)}
 }
 
 /* Update */
@@ -759,7 +1031,7 @@ function update(dt){
  if(state==="sailing"){updateSailing(dt);return}
  if(state!=="playing")return;
 
- var mv=moveInput(),speed=360;
+ var mv=moveInput(),speed=360*(player.slowT>0?.45:1);
  if(player.dashT>0){
   player.dashT-=dt;player.vx=player.dashX*980;player.vy=player.dashY*980;
   particles.push({x:player.x,y:player.y,vx:rand(-30,30),vy:rand(-30,30),t:.32,max:.32,color:"#5eead4",r:rand(4,8)});
@@ -771,6 +1043,18 @@ function update(dt){
  player.y=clamp(player.y+player.vy*dt,168,H-64);
  player.heading=-Math.PI/2+clamp(player.vx/1100,-.4,.4);if(Math.hypot(player.vx,player.vy)>25)player.walk+=dt*11
  if(player.invuln>0)player.invuln-=dt;
+ if(player.slowT>0){
+  player.slowT-=dt;
+  if(Math.random()<.5)particles.push({x:player.x+rand(-30,30),y:player.y+rand(-34,20),
+   vx:rand(-12,12),vy:rand(-8,20),t:.45,max:.45,color:"#f5f5f4",r:rand(1.6,3.2)});
+ }
+ if(player.poisonT>0){
+  player.poisonT-=dt;player.poisonTick-=dt;
+  if(Math.random()<.6)particles.push({x:player.x+rand(-20,20),y:player.y-rand(0,44),
+   vx:rand(-16,16),vy:rand(-52,-22),t:.5,max:.5,color:"#a3e635",r:rand(2,4.5)});
+  if(player.poisonTick<=0&&player.poisonT>0){player.poisonTick=.5;applyDot(2.5,"#a3e635","☠ -3 POISON")}
+  if(player.poisonT<=0)updateHud();
+ }
  if(player.muzzle>0)player.muzzle-=dt;
  if(player.fireCd>0)player.fireCd-=dt;
 
@@ -806,7 +1090,9 @@ function update(dt){
   /* Lightning bolts fly from the big sword's tip. They grow thicker,
      longer and stronger with each level and as kills/combo build up. */
   var boltPower=1+(level-1)*.45+Math.min(combo,24)*.035+Math.min(killedThisLevel,30)*.012;
-  var tipX=player.x+Math.cos(player.aim)*100,tipY=player.y-6+Math.sin(player.aim)*100;
+  var tipD=100;
+  if(target){var td=Math.hypot(target.x-player.x,target.y-player.y);tipD=clamp(td-34,24,100)}
+  var tipX=player.x+Math.cos(player.aim)*tipD,tipY=player.y-6+Math.sin(player.aim)*tipD;
   bullets.push({x:tipX,y:tipY,
    vx:Math.cos(a)*920,vy:Math.sin(a)*920,r:Math.min(13,6+boltPower*2.2),
    dmg:L.bulletDmg*swordPower*(1+Math.min(.45,killedThisLevel*.015)+Math.min(combo,20)*.01),
@@ -838,34 +1124,35 @@ function update(dt){
 
  fireballs=fireballs.filter(function(f){
   f.t-=dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
-  particles.push({x:f.x,y:f.y,vx:rand(-24,24),vy:rand(-24,24),t:.3,max:.3,color:"#fb923c",r:rand(3,6)});
+  particles.push({x:f.x,y:f.y,vx:rand(-24,24),vy:rand(-24,24),t:.3,max:.3,color:"#34d399",r:rand(3,6)});
   if(f.t<=0||f.x<-30||f.x>W+30||f.y<-30||f.y>H+30)return false;
   if(Math.hypot(f.x-player.x,f.y-(player.y-14))<f.r+player.r){
-   explode(f.x,f.y,"#f97316",16,240);hurtPlayer(f.dmg);return false;
+   explode(f.x,f.y,"#10b981",16,240);hurtPlayer(f.dmg);return false;
   }
   return true;
  });
- enemies.forEach(function(e){
-  if(e.flash>0)e.flash-=dt;
-  if(e.touchCd>0)e.touchCd-=dt;
-  if(e.type==="dragon"){
-   updateDragon(e,dt);
-   if(Math.hypot(player.x-e.x,player.y-e.y)<e.r+player.r-6&&e.touchCd<=0){e.touchCd=.9;hurtPlayer(e.dmg)}
-   return;
+ webs=webs.filter(function(w){
+  w.t-=dt;w.x+=w.vx*dt;w.y+=w.vy*dt;
+  particles.push({x:w.x+rand(-6,6),y:w.y+rand(-6,6),vx:-w.vx*.08,vy:-w.vy*.08,
+   t:.3,max:.3,color:"#f5f5f4",r:rand(1.4,2.8)});
+  if(w.t<=0||w.x<-30||w.x>W+30||w.y<60||w.y>H+30)return false;
+  if(Math.hypot(w.x-player.x,w.y-(player.y-12))<w.r+player.r){
+   explode(w.x,w.y,"#f5f5f4",16,200);
+   if(player.invuln<=0){
+    player.slowT=2.6;hurtPlayer(5);
+    addText(player.x,player.y-66,"🕸 WEBBED — SLOWED!","#f5f5f4",17);
+   }
+   return false;
   }
-  var dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy)||1;
-  var wob=Math.sin(time*3+e.seed)*.35;
-  var tx=dx/d-Math.sin(Math.atan2(dy,dx))*wob*.25,ty=dy/d+Math.cos(Math.atan2(dy,dx))*wob*.25;
-  e.vx+=(tx*e.speed-e.vx)*Math.min(1,dt*3.2);
-  e.vy+=(ty*e.speed-e.vy)*Math.min(1,dt*3.2);
-  e.x+=e.vx*dt;e.y+=e.vy*dt;e.phase+=dt*(e.type==="parrot"?14:8);
-  if(d<e.r+player.r-4&&e.touchCd<=0){e.touchCd=.85;hurtPlayer(e.dmg)}
+  return true;
  });
- // gentle separation
+ enemies.slice().forEach(function(e){updateEnemy(e,dt)});
+ /* Hard personal-space pass: nobody stacks on anybody (attached bats exempt). */
  for(var i=0;i<enemies.length;i++)for(var j=i+1;j<enemies.length;j++){
-  var a=enemies[i],b=enemies[j];if(a.type==="dragon"||b.type==="dragon")continue;
-  var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r;
-  if(d>0&&d<min){var push=(min-d)/2;a.x-=dx/d*push;a.y-=dy/d*push;b.x+=dx/d*push;b.y+=dy/d*push}
+  var a=enemies[i],b=enemies[j];
+  if(a.type==="dragon"||b.type==="dragon"||a.mode==="attached"||b.mode==="attached")continue;
+  var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),min=a.r+b.r+20;
+  if(d>0&&d<min){var push=(min-d)*.32;a.x-=dx/d*push;a.y-=dy/d*push;b.x+=dx/d*push;b.y+=dy/d*push}
  }
  pickups=pickups.filter(function(p){
   p.t-=dt;
@@ -1075,11 +1362,137 @@ function drawViking(x,y,s){
 function drawEnemy(e){
  if(e.type==="dragon"){drawDragon(e);return}
  var cfg=ENEMY[e.type],a=Math.atan2(e.vy,e.vx);
+ if(e.type==="bat"&&e.mode==="attached")a=Math.atan2(player.y-e.y,player.x-e.x);
+ /* Bee telegraph: locked aim line the player can dodge. */
+ if(e.type==="bee"&&e.mode==="telegraph"){
+  ctx.save();ctx.strokeStyle="rgba(248,113,113,"+(0.55+Math.sin(time*26)*0.35)+")";
+  ctx.lineWidth=3;ctx.setLineDash([7,8]);ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(e.x,e.y);
+  ctx.lineTo(e.x+Math.cos(e.diveA)*360,e.y+Math.sin(e.diveA)*360);ctx.stroke();
+  ctx.setLineDash([]);
+  var tx2=e.x+Math.cos(e.diveA)*360,ty2=e.y+Math.sin(e.diveA)*360;
+  ctx.strokeStyle="#f87171";ctx.lineWidth=3;
+  ctx.beginPath();ctx.arc(tx2,ty2,13+Math.sin(time*26)*3,0,6.283);ctx.stroke();
+  ctx.restore();
+ }
+ /* Jaguar leap: landing circle marks where it will crash down. */
+ if(e.type==="jaguar"&&(e.mode==="crouch"||e.mode==="leap")){
+  ctx.save();ctx.strokeStyle="rgba(251,146,60,"+(0.6+Math.sin(time*24)*0.35)+")";
+  ctx.lineWidth=3.4;ctx.setLineDash([8,7]);ctx.lineCap="round";
+  ctx.beginPath();ctx.arc(e.tx,e.ty,52,0,6.283);ctx.stroke();ctx.setLineDash([]);
+  ctx.font="900 20px Alegreya Sans";ctx.textAlign="center";ctx.fillStyle="#fb923c";
+  ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText("🐆!",e.tx,e.ty-58);ctx.shadowBlur=0;
+  ctx.restore();
+ }
+ /* Spider silk thread back up to the island while descending. */
+ if(e.type==="spider"&&e.mode==="descend"){
+  ctx.save();ctx.strokeStyle="rgba(245,245,244,.8)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(e.x,112);ctx.lineTo(e.x,e.y-16);ctx.stroke();ctx.restore();
+ }
+ /* Bat drain beam while latched. */
+ if(e.type==="bat"&&e.mode==="attached"){
+  ctx.save();ctx.strokeStyle="rgba(192,132,252,.75)";ctx.lineWidth=3;
+  ctx.setLineDash([4,7]);ctx.lineDashOffset=-time*60;ctx.shadowColor="#a855f7";ctx.shadowBlur=12;
+  ctx.beginPath();ctx.moveTo(player.x,player.y-20);ctx.lineTo(e.x,e.y);ctx.stroke();
+  ctx.restore();
+ }
  ctx.save();ctx.translate(e.x,e.y);
  ctx.fillStyle="rgba(0,0,0,.3)";ctx.beginPath();ctx.ellipse(0,e.r*.75,e.r,e.r*.32,0,0,6.283);ctx.fill();
  ctx.rotate(a);
+ if(e.type==="jaguar"&&e.mode==="crouch")ctx.scale(1.14,.76);
+ if(e.type==="jaguar"&&e.mode==="leap")ctx.scale(1.22,1.05);
  var body=e.flash>0?"#ffffff":cfg.body,dark=cfg.dark,bob=Math.sin(e.phase)*3;
- if(e.type==="serpent"){
+ if(e.type==="bat"){
+  var flap=Math.sin(e.phase)*(e.mode==="attached"?7:17);
+  [-1,1].forEach(function(side){
+   ctx.fillStyle=e.flash>0?"#ffffff":"#4c1d95";
+   ctx.beginPath();ctx.moveTo(2,side*4);
+   ctx.quadraticCurveTo(-12,side*(30+flap),-34,side*(34+flap));
+   ctx.quadraticCurveTo(-26,side*20,-30,side*12);
+   ctx.quadraticCurveTo(-18,side*16,-16,side*6);
+   ctx.quadraticCurveTo(-6,side*10,2,side*4);ctx.closePath();ctx.fill();
+   ctx.strokeStyle="#2e1065";ctx.lineWidth=2;ctx.stroke();
+  });
+  ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,17,12,0,0,6.283);ctx.fill();
+  ctx.fillStyle="#8b5cf6";ctx.beginPath();ctx.ellipse(3,0,10,7.5,0,0,6.283);ctx.fill();
+  /* ears */
+  ctx.fillStyle=dark;
+  ctx.beginPath();ctx.moveTo(8,-8);ctx.lineTo(13,-19);ctx.lineTo(16,-7);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(8,8);ctx.lineTo(13,19);ctx.lineTo(16,7);ctx.closePath();ctx.fill();
+  /* red eyes + vampire fangs */
+  ctx.fillStyle="#f87171";ctx.shadowColor="#dc2626";ctx.shadowBlur=8;
+  ctx.beginPath();ctx.arc(11,-5,3,0,6.283);ctx.arc(11,5,3,0,6.283);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle="#fff";
+  ctx.beginPath();ctx.moveTo(15,-4);ctx.lineTo(21,-1.5);ctx.lineTo(14.5,-.5);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(15,4);ctx.lineTo(21,1.5);ctx.lineTo(14.5,.5);ctx.closePath();ctx.fill();
+  if(e.mode==="attached"){
+   ctx.strokeStyle="rgba(192,132,252,"+(0.6+Math.sin(time*12)*0.35)+")";ctx.lineWidth=3;
+   ctx.beginPath();ctx.arc(0,0,26+Math.sin(time*12)*3,0,6.283);ctx.stroke();
+  }
+  if(e.mode==="stunned"){ctx.font="16px serif";ctx.textAlign="center";ctx.fillText("💫",0,-24)}
+ }else if(e.type==="bee"){
+  var tele=e.mode==="telegraph";
+  var wflap=Math.sin(e.phase)*7;
+  ctx.fillStyle="rgba(224,242,254,.75)";
+  ctx.beginPath();ctx.ellipse(-3,-16-wflap*.4,17,7,-.65,0,6.283);ctx.fill();
+  ctx.beginPath();ctx.ellipse(-3,16+wflap*.4,17,7,.65,0,6.283);ctx.fill();
+  ctx.fillStyle=tele&&(Math.floor(time*16)%2===0)?"#ffffff":body;
+  ctx.beginPath();ctx.ellipse(-2,0,21,14,0,0,6.283);ctx.fill();
+  ctx.strokeStyle=dark;ctx.lineWidth=2;ctx.stroke();
+  /* stripes */
+  ctx.save();ctx.beginPath();ctx.ellipse(-2,0,21,14,0,0,6.283);ctx.clip();
+  ctx.fillStyle=dark;
+  [-15,-6,3].forEach(function(sx){ctx.fillRect(sx,-15,6,30)});
+  ctx.restore();
+  /* head + angry eye */
+  ctx.fillStyle=dark;ctx.beginPath();ctx.arc(16,0,9,0,6.283);ctx.fill();
+  ctx.fillStyle="#f87171";ctx.shadowColor="#dc2626";ctx.shadowBlur=tele?12:5;
+  ctx.beginPath();ctx.arc(19,-4,3,0,6.283);ctx.arc(19,4,3,0,6.283);ctx.fill();ctx.shadowBlur=0;
+  /* antennae */
+  ctx.strokeStyle=dark;ctx.lineWidth=2.4;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(21,-5);ctx.quadraticCurveTo(28,-12,33,-11);
+  ctx.moveTo(21,5);ctx.quadraticCurveTo(28,12,33,11);ctx.stroke();
+  /* stinger lance at the front — this is what dives at you */
+  ctx.fillStyle="#e7e5e4";ctx.strokeStyle=dark;ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(22,-4.5);ctx.lineTo(40,0);ctx.lineTo(22,4.5);ctx.closePath();ctx.fill();ctx.stroke();
+  if(tele){ctx.font="900 19px Alegreya Sans";ctx.textAlign="center";ctx.fillStyle="#f87171";
+   ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText("!",0,-26);ctx.shadowBlur=0}
+ }else if(e.type==="spider"){
+  /* eight jointed legs, paddling */
+  ctx.strokeStyle=dark;ctx.lineWidth=5;ctx.lineCap="round";ctx.lineJoin="round";
+  for(var li=0;li<4;li++)for(var ls=-1;ls<=1;ls+=2){
+   var hipX=10-li*8,sway=Math.sin(e.phase+li*1.6+(ls>0?2.2:0))*7;
+   ctx.beginPath();ctx.moveTo(hipX,ls*8);
+   ctx.lineTo(hipX-6+sway,ls*30);
+   ctx.lineTo(hipX-16+sway*1.4,ls*44);ctx.stroke();
+  }
+  /* big abdomen with emerald marking */
+  ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(-16,0,24,19,0,0,6.283);ctx.fill();
+  ctx.strokeStyle="#000";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#10b981";ctx.shadowColor="#10b981";ctx.shadowBlur=8;
+  ctx.beginPath();ctx.moveTo(-16,-10);ctx.lineTo(-6,0);ctx.lineTo(-16,10);ctx.lineTo(-26,0);ctx.closePath();ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.arc(-16,0,3.4,0,6.283);ctx.fill();
+  /* head + eye cluster + fangs */
+  ctx.fillStyle=e.flash>0?"#ffffff":"#44403c";
+  ctx.beginPath();ctx.arc(12,0,13,0,6.283);ctx.fill();
+  ctx.fillStyle="#f87171";ctx.shadowColor="#dc2626";ctx.shadowBlur=7;
+  [[19,-6],[21,0],[19,6],[15,-10],[15,10]].forEach(function(pt){
+   ctx.beginPath();ctx.arc(pt[0],pt[1],2.4,0,6.283);ctx.fill()});
+  ctx.shadowBlur=0;
+  ctx.fillStyle="#fff";
+  ctx.beginPath();ctx.moveTo(21,-6);ctx.lineTo(31,-2);ctx.lineTo(20,-1);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(21,6);ctx.lineTo(31,2);ctx.lineTo(20,1);ctx.closePath();ctx.fill();
+  if(e.mode==="webAim"){
+   var orb=6+(0.5-e.modeT)*22;
+   ctx.fillStyle="rgba(245,245,244,.95)";ctx.shadowColor="#fff";ctx.shadowBlur=18;
+   ctx.beginPath();ctx.arc(30,0,orb,0,6.283);ctx.fill();ctx.shadowBlur=0;
+   ctx.strokeStyle="rgba(168,162,158,.9)";ctx.lineWidth=1.6;
+   ctx.beginPath();ctx.arc(30,0,orb*.62,0,6.283);ctx.stroke();
+   ctx.font="900 19px Alegreya Sans";ctx.textAlign="center";ctx.fillStyle="#f5f5f4";
+   ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText("🕸!",0,-38);ctx.shadowBlur=0;
+  }
+ }else if(e.type==="serpent"){
   ctx.strokeStyle=body;ctx.lineWidth=17;ctx.lineCap="round";ctx.beginPath();
   for(var i=0;i<=5;i++)ctx.lineTo(-i*13,Math.sin(e.phase+i*1.2)*9);
   ctx.stroke();
@@ -1129,89 +1542,127 @@ function drawEnemy(e){
   ctx.beginPath();ctx.moveTo(e.r*1.42,-7);ctx.lineTo(e.r*1.58,-1);ctx.lineTo(e.r*1.4,1);ctx.closePath();ctx.fill();
   ctx.beginPath();ctx.moveTo(e.r*1.42,7);ctx.lineTo(e.r*1.58,1);ctx.lineTo(e.r*1.4,-1);ctx.closePath();ctx.fill();
  }
- // angry eyes
+ // angry eyes (bat/bee/spider draw their own)
+ if(e.type!=="bat"&&e.type!=="bee"&&e.type!=="spider"){
  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(e.r*.72,-e.r*.28,5,0,6.283);ctx.arc(e.r*.72,e.r*.28,5,0,6.283);ctx.fill();
  ctx.fillStyle="#dc2626";ctx.beginPath();ctx.arc(e.r*.78,-e.r*.28,2.6,0,6.283);ctx.arc(e.r*.78,e.r*.28,2.6,0,6.283);ctx.fill();
+ }
  ctx.restore();
  // name + hp
  ctx.fillStyle="rgba(0,0,0,.55)";rr(e.x-26,e.y-e.r-14,52,7,4);ctx.fill();
  ctx.fillStyle=e.hp/e.maxHp>.35?"#4ade80":"#f87171";
  rr(e.x-24,e.y-e.r-12,48*clamp(e.hp/e.maxHp,0,1),3,2);ctx.fill();
 }
+function feather(x,y,len,ang,width,col,tip){
+ ctx.save();ctx.translate(x,y);ctx.rotate(ang);
+ ctx.fillStyle=col;ctx.beginPath();
+ ctx.moveTo(0,0);
+ ctx.quadraticCurveTo(len*.45,-width,len,0);
+ ctx.quadraticCurveTo(len*.45,width,0,0);ctx.closePath();ctx.fill();
+ ctx.strokeStyle="rgba(6,60,40,.55)";ctx.lineWidth=1.6;ctx.stroke();
+ ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=2;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(4,0);ctx.lineTo(len-5,0);ctx.stroke();
+ if(tip){ctx.fillStyle=tip;ctx.beginPath();ctx.arc(len-6,0,width*.42,0,6.283);ctx.fill()}
+ ctx.restore();
+}
 function drawDragon(e){
+ /* KUKULKAN — the Maya feathered serpent: sinuous emerald body, quetzal
+    plumes, feather fans for wings, golden collar, forked tongue. */
  var a=Math.atan2(player.y-e.y,player.x-e.x);
  ctx.save();ctx.translate(e.x,e.y);
- ctx.fillStyle="rgba(0,0,0,.34)";ctx.beginPath();ctx.ellipse(0,58,74,17,0,0,6.283);ctx.fill();
- ctx.rotate(a);
- var flap=Math.sin(e.phase)*.38,body=e.flash>0?"#ffffff":"#b91c1c",dark="#450a0a";
- // fire breath cone
+ ctx.fillStyle="rgba(0,0,0,.34)";ctx.beginPath();ctx.ellipse(0,60,86,17,0,0,6.283);ctx.fill();
+ ctx.rotate(a);ctx.scale(.84,.84); /* serpent is long: keep tail on screen */
+ var flap=Math.sin(e.phase)*.34,flash=e.flash>0;
+ var body=flash?"#ffffff":"#059669",dark="#064e3b",lite=flash?"#ffffff":"#10b981";
+ /* emerald-and-gold breath cone */
  if(e.breathT>0){
-  var flick=rand(-14,14),grad=ctx.createLinearGradient(76,0,330,0);
-  grad.addColorStop(0,"rgba(254,240,138,.9)");grad.addColorStop(.45,"rgba(249,115,22,.65)");grad.addColorStop(1,"rgba(220,38,38,0)");
-  ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(76,0);
-  ctx.lineTo(330,-62+flick);ctx.lineTo(345,flick);ctx.lineTo(330,62+flick);ctx.closePath();ctx.fill();
+  var flick=rand(-14,14),grad=ctx.createLinearGradient(92,0,350,0);
+  grad.addColorStop(0,"rgba(254,240,138,.92)");grad.addColorStop(.4,"rgba(52,211,153,.7)");grad.addColorStop(1,"rgba(5,150,105,0)");
+  ctx.fillStyle=grad;ctx.beginPath();ctx.moveTo(92,0);
+  ctx.lineTo(348,-64+flick);ctx.lineTo(364,flick);ctx.lineTo(348,64+flick);ctx.closePath();ctx.fill();
  }
- // tail
- ctx.strokeStyle=body;ctx.lineWidth=19;ctx.lineCap="round";ctx.beginPath();
- ctx.moveTo(-46,0);ctx.quadraticCurveTo(-92,Math.sin(e.phase*.7)*20,-128,Math.sin(e.phase*.7+1)*30);ctx.stroke();
- ctx.fillStyle="#f97316";ctx.beginPath();
- var tx=-128,ty=Math.sin(e.phase*.7+1)*30;
- ctx.moveTo(tx-24,ty);ctx.lineTo(tx+4,ty-15);ctx.lineTo(tx+2,ty+15);ctx.closePath();ctx.fill();
- // wings
+ var FEATHERS=["#047857","#059669","#0d9488","#14b8a6","#0ea5a4","#22c55e","#65a30d"];
+ /* great feather fans (wings) rooted mid-body */
  [-1,1].forEach(function(side){
-  ctx.save();ctx.scale(1,side);ctx.rotate(-flap*.55);
-  ctx.fillStyle="rgba(127,29,29,.94)";ctx.beginPath();
-  ctx.moveTo(-8,-14);ctx.quadraticCurveTo(-34,-96,-104,-118);
-  ctx.quadraticCurveTo(-76,-76,-92,-52);ctx.quadraticCurveTo(-58,-66,-52,-34);
-  ctx.quadraticCurveTo(-30,-44,-8,-14);ctx.closePath();ctx.fill();
-  ctx.strokeStyle="#7f1d1d";ctx.lineWidth=6;ctx.beginPath();
-  ctx.moveTo(-8,-14);ctx.quadraticCurveTo(-34,-96,-104,-118);ctx.stroke();
-  ctx.strokeStyle="rgba(251,146,60,.55)";ctx.lineWidth=3;ctx.beginPath();
-  ctx.moveTo(-14,-20);ctx.lineTo(-88,-54);ctx.moveTo(-14,-20);ctx.lineTo(-58,-38);ctx.stroke();
-  ctx.restore();
+  for(var f=0;f<7;f++){
+   var fang=side*(0.55+f*.24)+flap*side*.55;
+   feather(-6,side*10,118-f*7,fang,13,flash?"#ffffff":FEATHERS[f],"#fbbf24");
+  }
  });
- // legs + claws
- ctx.strokeStyle=dark;ctx.lineWidth=11;ctx.lineCap="round";
- [[-30,-34],[28,-36],[-30,34],[28,36]].forEach(function(p){
-  ctx.beginPath();ctx.moveTo(p[0],p[1]*.6);ctx.lineTo(p[0]+10,p[1]);ctx.stroke();
-  ctx.strokeStyle="#fef3c7";ctx.lineWidth=4;
-  ctx.beginPath();ctx.moveTo(p[0]+10,p[1]);ctx.lineTo(p[0]+22,p[1]+(p[1]<0?-5:5));ctx.stroke();
-  ctx.strokeStyle=dark;ctx.lineWidth=11;
+ /* sinuous segmented serpent body, tail to neck */
+ var segs=[];
+ for(var i=10;i>=0;i--){
+  var sx=34-i*25,sy=Math.sin(e.phase*.72-i*.68)*(6+i*2.1),sr=35-i*2.35;
+  segs.push({x:sx,y:sy,r:sr,i:i});
+ }
+ /* tail plume of long quetzal feathers */
+ var tail=segs[0];
+ for(var tf=-2;tf<=2;tf++)
+  feather(tail.x-6,tail.y,86-Math.abs(tf)*12,Math.PI+tf*.34+Math.sin(e.phase*.72-7)*.14,10,
+   flash?"#ffffff":FEATHERS[tf+3],"#fde68a");
+ segs.forEach(function(sg){
+  /* dorsal feathers sprouting along the spine */
+  if(sg.i>0&&sg.i<10){
+   feather(sg.x,sg.y-sg.r*.55,44,sg.i%2?-2.25:-0.95,8,flash?"#ffffff":"#0d9488",null);
+   feather(sg.x,sg.y+sg.r*.55,44,sg.i%2?2.25:0.95,8,flash?"#ffffff":"#14b8a6",null);
+  }
+  var g=ctx.createRadialGradient(sg.x-sg.r*.35,sg.y-sg.r*.4,sg.r*.2,sg.x,sg.y,sg.r);
+  g.addColorStop(0,flash?"#ffffff":"#34d399");g.addColorStop(.6,body);g.addColorStop(1,dark);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(sg.x,sg.y,sg.r,0,6.283);ctx.fill();
+  ctx.strokeStyle="rgba(6,78,59,.8)";ctx.lineWidth=2.4;ctx.stroke();
+  /* scale arcs + golden belly stripe */
+  ctx.strokeStyle="rgba(167,243,208,.55)";ctx.lineWidth=2.4;
+  ctx.beginPath();ctx.arc(sg.x,sg.y,sg.r*.68,-1.15,1.15);ctx.stroke();
+  ctx.beginPath();ctx.arc(sg.x,sg.y,sg.r*.42,-1.15,1.15);ctx.stroke();
+  ctx.fillStyle=flash?"#ffffff":"rgba(251,191,36,.85)";
+  ctx.beginPath();ctx.ellipse(sg.x+sg.r*.18,sg.y,sg.r*.34,sg.r*.52,0,0,6.283);ctx.fill();
  });
- // body
- ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,60,39,0,0,6.283);ctx.fill();
+ /* golden Maya collar with glyph dots */
+ ctx.save();ctx.translate(44,Math.sin(e.phase*.72)*6);
+ ctx.strokeStyle="#b45309";ctx.lineWidth=13;ctx.beginPath();ctx.arc(0,0,30,-1.35,1.35);ctx.stroke();
+ ctx.strokeStyle="#fbbf24";ctx.lineWidth=7;ctx.beginPath();ctx.arc(0,0,30,-1.35,1.35);ctx.stroke();
+ ctx.fillStyle="#065f46";
+ for(var gd=-2;gd<=2;gd++){var ga=gd*.55;
+  ctx.beginPath();ctx.arc(Math.cos(ga)*30,Math.sin(ga)*30,3.6,0,6.283);ctx.fill()}
+ ctx.restore();
+ /* quetzal crest plumes fanning behind the head */
+ for(var cf=-3;cf<=3;cf++)
+  feather(58,0,96-Math.abs(cf)*10,Math.PI+cf*.4+Math.sin(e.phase+cf)*.07,11,
+   flash?"#ffffff":FEATHERS[cf+3],"#fbbf24");
+ /* serpent head */
+ ctx.save();ctx.translate(72,Math.sin(e.phase*.72)*5);
+ ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(0,0,36,24,0,0,6.283);ctx.fill();
  ctx.strokeStyle=dark;ctx.lineWidth=3;ctx.stroke();
- // belly scales
- ctx.fillStyle="#fbbf24";ctx.beginPath();ctx.ellipse(8,0,42,22,0,0,6.283);ctx.fill();
- ctx.strokeStyle="rgba(146,64,14,.7)";ctx.lineWidth=3;
- for(var i=-3;i<=3;i++){ctx.beginPath();ctx.arc(i*12,0,17,-1.1,1.1);ctx.stroke()}
- // back spikes
- ctx.fillStyle="#f97316";
- for(var s2=0;s2<6;s2++){var sx=-44+s2*17;ctx.beginPath();ctx.moveTo(sx,-30);ctx.lineTo(sx+8,-48);ctx.lineTo(sx+15,-28);ctx.closePath();ctx.fill();
-  ctx.beginPath();ctx.moveTo(sx,30);ctx.lineTo(sx+8,48);ctx.lineTo(sx+15,28);ctx.closePath();ctx.fill()}
- // neck + head
- ctx.strokeStyle=body;ctx.lineWidth=27;ctx.beginPath();ctx.moveTo(38,0);ctx.quadraticCurveTo(62,0,76,0);ctx.stroke();
- ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(84,0,31,23,0,0,6.283);ctx.fill();
- ctx.strokeStyle=dark;ctx.lineWidth=3;ctx.stroke();
- // snout + jaw
- ctx.fillStyle="#991b1b";ctx.beginPath();ctx.ellipse(108,0,20,14,0,0,6.283);ctx.fill();
- ctx.fillStyle=e.breathT>0?"#fef08a":"#f97316";
- ctx.shadowColor="#f97316";ctx.shadowBlur=e.breathT>0?30:14;
- ctx.beginPath();ctx.arc(116,0,e.breathT>0?11:7,0,6.283);ctx.fill();ctx.shadowBlur=0;
- // horns
- ctx.strokeStyle="#fef3c7";ctx.lineWidth=7;ctx.lineCap="round";
- ctx.beginPath();ctx.moveTo(68,-15);ctx.quadraticCurveTo(44,-34,34,-52);
- ctx.moveTo(68,15);ctx.quadraticCurveTo(44,34,34,52);ctx.stroke();
- // teeth
+ /* snout + jaw (gapes while breathing) */
+ var gape=e.breathT>0?13:4;
+ ctx.fillStyle=lite;ctx.beginPath();ctx.ellipse(26,-gape*.4,22,13,0,0,6.283);ctx.fill();
+ ctx.strokeStyle=dark;ctx.lineWidth=2.4;ctx.stroke();
+ ctx.fillStyle=flash?"#ffffff":"#047857";
+ ctx.beginPath();ctx.ellipse(22,gape,19,9,0,0,6.283);ctx.fill();ctx.stroke();
+ /* glowing maw */
+ ctx.fillStyle=e.breathT>0?"#fef08a":"#34d399";
+ ctx.shadowColor="#10b981";ctx.shadowBlur=e.breathT>0?32:13;
+ ctx.beginPath();ctx.arc(38,gape*.3,e.breathT>0?12:6.5,0,6.283);ctx.fill();ctx.shadowBlur=0;
+ /* forked tongue, flickering */
+ if(Math.sin(time*5.2)>0.15){
+  ctx.strokeStyle="#dc2626";ctx.lineWidth=4;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(44,2);ctx.lineTo(64,2);
+  ctx.moveTo(64,2);ctx.lineTo(76,-6);ctx.moveTo(64,2);ctx.lineTo(76,10);ctx.stroke();
+ }
+ /* fangs */
  ctx.fillStyle="#fff";
- [-9,9].forEach(function(ty2){ctx.beginPath();ctx.moveTo(112,ty2);ctx.lineTo(126,ty2*.35);ctx.lineTo(108,ty2*.3);ctx.closePath();ctx.fill()});
- // angry eyes
- [-13,13].forEach(function(ey){
-  ctx.fillStyle="#fef08a";ctx.beginPath();ctx.arc(86,ey,7,0,6.283);ctx.fill();
-  ctx.fillStyle="#dc2626";ctx.beginPath();ctx.arc(89,ey,3.4,0,6.283);ctx.fill();
-  ctx.strokeStyle=dark;ctx.lineWidth=4;ctx.beginPath();
-  ctx.moveTo(76,ey+(ey<0?-7:7));ctx.lineTo(94,ey+(ey<0?2:-2));ctx.stroke();
+ [-11,11].forEach(function(fy){
+  ctx.beginPath();ctx.moveTo(34,fy);ctx.lineTo(50,fy*.4);ctx.lineTo(31,fy*.35);ctx.closePath();ctx.fill()});
+ /* golden eyes under feathered brows */
+ [-14,14].forEach(function(ey){
+  feather(-2,ey+(ey<0?-7:7),30,ey<0?-2.6:2.6,6,flash?"#ffffff":"#0d9488",null);
+  ctx.fillStyle="#fde68a";ctx.shadowColor="#f59e0b";ctx.shadowBlur=10;
+  ctx.beginPath();ctx.arc(10,ey,7.5,0,6.283);ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle="#1c1917";ctx.beginPath();ctx.ellipse(13,ey,2.6,5,0,0,6.283);ctx.fill();
+  ctx.strokeStyle=dark;ctx.lineWidth=4;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(-2,ey+(ey<0?-8:8));ctx.lineTo(18,ey+(ey<0?1:-1));ctx.stroke();
  });
+ ctx.restore();
  ctx.restore();
 }
 function draw(){
@@ -1271,6 +1722,16 @@ function draw(){
  }
  if(state==="menu"){player.heading=-Math.PI/2;drawShip(W/2,H*.78,.95)}
  else if(state!=="gameover")drawShip(player.x,player.y,.92);
+ if(player.slowT>0&&state==="playing"){
+  ctx.save();ctx.strokeStyle="rgba(245,245,244,.85)";ctx.lineWidth=2.4;ctx.lineCap="round";
+  for(var si3=0;si3<7;si3++){var sa=si3*.9+Math.sin(time*3+si3)*.14;
+   ctx.beginPath();ctx.moveTo(player.x,player.y-18);
+   ctx.quadraticCurveTo(player.x+Math.cos(sa)*34,player.y-18+Math.sin(sa)*26,
+    player.x+Math.cos(sa)*58,player.y-18+Math.sin(sa)*42);ctx.stroke()}
+  ctx.beginPath();ctx.arc(player.x,player.y-18,40,0,6.283);ctx.stroke();
+  ctx.beginPath();ctx.arc(player.x,player.y-18,56,0,6.283);ctx.stroke();
+  ctx.restore();
+ }
  /* Lightning bolts: jagged electric arcs with forked branches and a
     glowing core — thicker and longer as level/kills/combo grow. */
  bullets.forEach(function(b){
@@ -1310,10 +1771,18 @@ function draw(){
   hg.addColorStop(0,"#ffffff");hg.addColorStop(.5,b.color);hg.addColorStop(1,"rgba(255,255,255,0)");
   ctx.fillStyle=hg;ctx.beginPath();ctx.arc(b.x,b.y,b.r+7,0,6.283);ctx.fill();ctx.restore();
  });
+ webs.forEach(function(w){
+  ctx.save();ctx.translate(w.x,w.y);ctx.rotate(time*9);
+  ctx.strokeStyle="rgba(245,245,244,.95)";ctx.lineWidth=2.2;ctx.shadowColor="#fff";ctx.shadowBlur=10;
+  for(var wi2=0;wi2<3;wi2++){ctx.beginPath();ctx.arc(0,0,4+wi2*4.5,0,6.283);ctx.stroke()}
+  for(var ws=0;ws<6;ws++){var wa=ws*1.047;
+   ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(Math.cos(wa)*14,Math.sin(wa)*14);ctx.stroke()}
+  ctx.restore();
+ });
  fireballs.forEach(function(f){
-  ctx.save();ctx.shadowColor="#f97316";ctx.shadowBlur=24;
+  ctx.save();ctx.shadowColor="#10b981";ctx.shadowBlur=24;
   var fg=ctx.createRadialGradient(f.x,f.y,1,f.x,f.y,f.r+5);
-  fg.addColorStop(0,"#fef9c3");fg.addColorStop(.45,"#fb923c");fg.addColorStop(1,"rgba(220,38,38,.15)");
+  fg.addColorStop(0,"#fef9c3");fg.addColorStop(.4,"#34d399");fg.addColorStop(.75,"#059669");fg.addColorStop(1,"rgba(5,150,105,.12)");
   ctx.fillStyle=fg;ctx.beginPath();ctx.arc(f.x,f.y,f.r+4,0,6.283);ctx.fill();ctx.restore();
  });
  particles.forEach(function(p){

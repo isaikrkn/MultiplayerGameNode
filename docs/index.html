@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Arena Nova — Mobile Prototype</title>
+<title>Vinland Voyage — Viking Arena</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Oxanium:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { height: 100%; }
   body {
-    margin: 0; background: #04070e; color: #e8f4ff;
-    font-family: "Chakra Petch", system-ui, sans-serif;
+    margin: 0; background: #06120e; color: #e8f4ff;
+    font-family: "Alegreya Sans", system-ui, sans-serif;
     overflow: hidden; overscroll-behavior: none;
   }
   button { font-family: inherit; cursor: pointer; }
@@ -23,9 +23,9 @@
   #stage {
     position: fixed; inset: 0; height: 100dvh; overflow: hidden;
     background:
-      radial-gradient(1100px 600px at 50% -10%, rgba(34,211,238,.14), transparent 60%),
-      radial-gradient(800px 500px at 90% 110%, rgba(249,115,22,.10), transparent 60%),
-      #04070e;
+      radial-gradient(1100px 620px at 50% -12%, rgba(251,146,60,.30), transparent 62%),
+      radial-gradient(900px 560px at 88% 112%, rgba(20,184,166,.20), transparent 60%),
+      linear-gradient(180deg,#123332 0%,#0a241c 55%,#06120e 100%);
     touch-action: none; user-select: none; -webkit-user-select: none;
   }
   #game { position: absolute; display: block; touch-action: none; }
@@ -39,30 +39,30 @@
   }
   #hud.on { display: flex; }
   .hud-box {
-    background: rgba(6,14,26,.72); border: 1px solid rgba(94,234,212,.28);
+    background: rgba(9,26,19,.72); border: 1px solid rgba(217,164,65,.28);
     border-radius: 12px; padding: 7px 12px; backdrop-filter: blur(6px);
     box-shadow: 0 6px 24px rgba(0,0,0,.35);
   }
   #hp-wrap { min-width: 168px; }
-  .hud-label { font-size: 10px; letter-spacing: .18em; color: #8fb8cc; font-weight: 600; display:flex; justify-content:space-between; gap:8px;}
+  .hud-label { font-size: 10px; letter-spacing: .18em; color: #b9cda9; font-weight: 600; display:flex; justify-content:space-between; gap:8px;}
   .hud-label b { color:#e8f4ff; letter-spacing:0; font-size:11px;}
   #hp-bar { height: 12px; margin-top: 5px; border-radius: 7px; background: rgba(255,255,255,.10); overflow: hidden; position: relative; }
   #hp-fill { height: 100%; width: 100%; border-radius: 7px; background: linear-gradient(90deg,#0ea5a4,#34d399); transition: width .18s, background .18s; }
   #hp-fill.low { background: linear-gradient(90deg,#dc2626,#f97316); }
-  #shield-row { display:none; margin-top:5px; font-size:11px; color:#7dd3fc; font-weight:600; letter-spacing:.06em;}
+  #shield-row { display:none; margin-top:5px; font-size:11px; color:#5eead4; font-weight:600; letter-spacing:.06em;}
   #shield-row.on { display:block; }
   #hud-center { margin: 0 auto; text-align: center; }
-  #wave-label { font-family: Oxanium, sans-serif; font-weight: 800; font-size: 19px; letter-spacing: .08em; line-height: 1.05; }
-  #enemies-label { font-size: 11px; color: #9fc6d8; letter-spacing: .12em; font-weight: 600; }
+  #wave-label { font-family: Cinzel, sans-serif; font-weight: 800; font-size: 19px; letter-spacing: .08em; line-height: 1.05; }
+  #enemies-label { font-size: 11px; color: #c4d8b4; letter-spacing: .12em; font-weight: 600; }
   #score-wrap { text-align: right; min-width: 128px; }
-  #score { font-family: Oxanium, sans-serif; font-weight: 800; font-size: 21px; line-height: 1.05; color: #fde68a; font-variant-numeric: tabular-nums; }
+  #score { font-family: Cinzel, sans-serif; font-weight: 800; font-size: 21px; line-height: 1.05; color: #fde68a; font-variant-numeric: tabular-nums; }
   #combo { font-size: 11px; font-weight: 700; letter-spacing: .1em; color: #fb923c; min-height: 14px; }
-  #weapon-label { font-size: 11px; color: #9fc6d8; letter-spacing: .1em; font-weight: 600; }
-  #weapon-label b { color: #67e8f9; }
+  #weapon-label { font-size: 11px; color: #c4d8b4; letter-spacing: .1em; font-weight: 600; }
+  #weapon-label b { color: #fbbf24; }
   .hud-btns { display: flex; gap: 8px; pointer-events: auto; }
   .icon-btn {
-    width: 46px; height: 46px; border-radius: 12px; border: 1px solid rgba(94,234,212,.35);
-    background: rgba(6,14,26,.78); color: #e8f4ff; font-size: 19px; line-height: 1;
+    width: 46px; height: 46px; border-radius: 12px; border: 1px solid rgba(217,164,65,.35);
+    background: rgba(9,26,19,.78); color: #e8f4ff; font-size: 19px; line-height: 1;
     display: grid; place-items: center; backdrop-filter: blur(6px);
   }
   .icon-btn:active { transform: scale(.95); }
@@ -74,17 +74,17 @@
   }
   #banner.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
   #banner h2 {
-    margin: 0; font-family: Oxanium, sans-serif; font-weight: 800; letter-spacing: .14em;
+    margin: 0; font-family: Cinzel, sans-serif; font-weight: 800; letter-spacing: .14em;
     font-size: clamp(30px, 6vw, 54px); color: #fff;
-    text-shadow: 0 0 26px rgba(34,211,238,.75), 0 4px 0 rgba(8,47,73,.9);
+    text-shadow: 0 0 26px rgba(45,212,191,.75), 0 4px 0 rgba(69,26,3,.9);
   }
-  #banner p { margin: 4px 0 0; color: #bae6fd; font-weight: 600; letter-spacing: .12em; font-size: clamp(12px,2vw,15px); text-transform: uppercase; }
+  #banner p { margin: 4px 0 0; color: #fde68a; font-weight: 600; letter-spacing: .12em; font-size: clamp(12px,2vw,15px); text-transform: uppercase; }
 
   #hint {
     position: absolute; left: 50%; bottom: calc(14px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
     transform: translateX(-50%); z-index: 4; pointer-events: none;
-    font-size: 12px; letter-spacing: .08em; color: rgba(207,235,248,.75); font-weight: 600;
-    background: rgba(6,14,26,.55); padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(148,197,220,.2);
+    font-size: 12px; letter-spacing: .08em; color: rgba(254,243,199,.75); font-weight: 600;
+    background: rgba(9,26,19,.55); padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(217,164,65,.2);
     opacity: 0; transition: opacity .4s; white-space: nowrap;
   }
   #hint.on { opacity: 1; }
@@ -92,7 +92,7 @@
   /* ---------- Joysticks ---------- */
   .stick {
     position: absolute; z-index: 4; width: 124px; height: 124px; border-radius: 50%;
-    border: 2px solid rgba(125,211,252,.35); background: radial-gradient(circle, rgba(14,42,67,.25), rgba(6,14,26,.55) 70%);
+    border: 2px solid rgba(94,234,212,.35); background: radial-gradient(circle, rgba(13,51,42,.25), rgba(9,26,19,.55) 70%);
     pointer-events: none; opacity: 0; transition: opacity .2s;
     bottom: calc(20px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
   }
@@ -108,7 +108,7 @@
   #stick-right .nub { background: radial-gradient(circle at 35% 30%, #fde68a, #d97706 65%, #92400e); }
   .stick .tag {
     position: absolute; left: 50%; top: -21px; transform: translateX(-50%);
-    font-size: 10px; letter-spacing: .22em; font-weight: 700; color: rgba(186,230,253,.8); white-space: nowrap;
+    font-size: 10px; letter-spacing: .22em; font-weight: 700; color: rgba(167,243,208,.8); white-space: nowrap;
   }
   #stick-right .tag { color: rgba(253,230,138,.85); }
   #dash-btn {
@@ -142,57 +142,57 @@
     position: absolute; inset: 0; z-index: 10; display: none;
     align-items: center; justify-content: center; overflow-y: auto;
     padding: 18px 14px calc(18px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    background: radial-gradient(900px 560px at 50% 0%, rgba(8,47,73,.55), rgba(2,6,14,.78) 70%);
+    background: linear-gradient(180deg, rgba(67,20,7,.34), rgba(4,18,13,.55) 55%, rgba(3,12,9,.78));
     backdrop-filter: blur(3px);
   }
   .overlay.show { display: flex; }
   .panel { width: min(880px, 100%); margin: auto; }
-  .kicker { text-align:center; letter-spacing:.34em; font-size:11px; font-weight:700; color:#67e8f9; margin:0 0 6px; }
+  .kicker { text-align:center; letter-spacing:.34em; font-size:11px; font-weight:700; color:#fcd34d; margin:0 0 6px; text-shadow:0 2px 10px rgba(0,0,0,.8); }
   h1.title {
-    margin: 0; text-align: center; font-family: Oxanium, sans-serif; font-weight: 800;
+    margin: 0; text-align: center; font-family: Cinzel, sans-serif; font-weight: 800;
     font-size: clamp(38px, 8.5vw, 76px); line-height: .98; letter-spacing: .04em; color: #fff;
-    text-shadow: 0 0 34px rgba(34,211,238,.55), 0 5px 0 rgba(8,47,73,.95);
+    text-shadow: 0 0 34px rgba(251,146,60,.55), 0 5px 0 rgba(69,26,3,.95), 0 10px 34px rgba(0,0,0,.7);
   }
   h1.title .accent { color: #fbbf24; text-shadow: 0 0 30px rgba(251,191,36,.5), 0 5px 0 rgba(120,53,15,.95); }
-  .subtitle { text-align: center; color: #b9d9ea; margin: 10px auto 0; max-width: 560px; font-size: 15px; line-height: 1.45; }
+  .subtitle { text-align: center; color: #f3ead2; text-shadow:0 2px 12px rgba(0,0,0,.85); margin: 10px auto 0; max-width: 560px; font-size: 15px; line-height: 1.45; }
   .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px auto 0; max-width: 760px; }
   .card {
-    background: rgba(7,18,33,.82); border: 1px solid rgba(94,234,212,.22); border-radius: 16px;
+    background: rgba(10,28,20,.82); border: 1px solid rgba(217,164,65,.22); border-radius: 16px;
     padding: 14px 16px; box-shadow: 0 14px 34px rgba(0,0,0,.35);
   }
-  .card h3 { margin: 0 0 9px; font-family: Oxanium, sans-serif; font-size: 13px; letter-spacing: .2em; color: #7dd3fc; }
-  .card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.4; color: #d7ecf7; }
+  .card h3 { margin: 0 0 9px; font-family: Cinzel, sans-serif; font-size: 13px; letter-spacing: .2em; color: #5eead4; }
+  .card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 13.5px; line-height: 1.4; color: #eef3d8; }
   .card li { display: flex; gap: 9px; align-items: flex-start; }
   .dot { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; margin-top: 1px; }
-  .dot.cyan { background: rgba(8,145,178,.35); color: #a5f3fc; border: 1px solid rgba(103,232,249,.6); }
+  .dot.cyan { background: rgba(8,145,178,.35); color: #a5f3fc; border: 1px solid rgba(251,191,36,.6); }
   .dot.amber { background: rgba(217,119,6,.3); color: #fde68a; border: 1px solid rgba(251,191,36,.6); }
   .dot.green { background: rgba(5,150,105,.3); color: #a7f3d0; border: 1px solid rgba(52,211,153,.6); }
   .dot.purple { background: rgba(124,58,237,.3); color: #ddd6fe; border: 1px solid rgba(167,139,250,.6); }
   .dot.red { background: rgba(220,38,38,.28); color: #fecaca; border: 1px solid rgba(248,113,113,.6); }
   kbd {
-    font-family: Oxanium, sans-serif; font-size: 11px; font-weight: 700; background: #12263d;
-    border: 1px solid #2b4a68; border-bottom-width: 3px; border-radius: 6px; padding: 1px 6px; color: #e0f2fe;
+    font-family: Cinzel, sans-serif; font-size: 11px; font-weight: 700; background: #1d3325;
+    border: 1px solid #7c5a24; border-bottom-width: 3px; border-radius: 6px; padding: 1px 6px; color: #fef3c7;
   }
   .diff-row { display: flex; gap: 8px; justify-content: center; margin: 20px auto 0; flex-wrap: wrap; align-items:center;}
-  .diff-row span { font-size: 11px; letter-spacing: .22em; font-weight: 700; color: #8fb8cc; }
+  .diff-row span { font-size: 11px; letter-spacing: .22em; font-weight: 700; color: #b9cda9; }
   .seg {
     min-height: 44px; padding: 9px 20px; border-radius: 999px; font-weight: 700; letter-spacing: .06em;
-    border: 1px solid rgba(125,211,252,.4); background: rgba(7,18,33,.8); color: #b9d9ea; font-size: 14px;
+    border: 1px solid rgba(94,234,212,.4); background: rgba(10,28,20,.8); color: #d8e6c8; font-size: 14px;
   }
-  .seg.sel { background: linear-gradient(180deg,#0e7490,#155e75); color: #fff; border-color: #67e8f9; box-shadow: 0 0 18px rgba(34,211,238,.35); }
+  .seg.sel { background: linear-gradient(180deg,#166534,#14532d); color: #fff; border-color: #fbbf24; box-shadow: 0 0 18px rgba(245,158,11,.35); }
   .actions { display: flex; gap: 12px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
   .btn-primary {
     min-height: 58px; padding: 14px 44px; border: 0; border-radius: 16px;
-    font-family: Oxanium, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .1em; color: #231303;
+    font-family: Cinzel, sans-serif; font-weight: 800; font-size: 20px; letter-spacing: .1em; color: #231303;
     background: linear-gradient(180deg,#fcd34d,#f59e0b); box-shadow: 0 10px 28px rgba(245,158,11,.4), inset 0 -4px 0 rgba(146,64,14,.55);
   }
   .btn-primary:active { transform: translateY(2px); box-shadow: 0 5px 16px rgba(245,158,11,.4); }
   .btn-ghost {
     min-height: 52px; padding: 12px 28px; border-radius: 14px; font-weight: 700; font-size: 15px; letter-spacing: .05em;
-    border: 1px solid rgba(125,211,252,.45); background: rgba(7,18,33,.85); color: #d7ecf7;
+    border: 1px solid rgba(94,234,212,.45); background: rgba(10,28,20,.85); color: #eef3d8;
   }
   .btn-ghost:active { transform: scale(.97); }
-  .rotate-tip { text-align: center; margin: 14px 0 0; font-size: 12.5px; color: #8fb8cc; letter-spacing: .04em; display:none;}
+  .rotate-tip { text-align: center; margin: 14px 0 0; font-size: 12.5px; color: #b9cda9; letter-spacing: .04em; display:none;}
   @media (orientation: portrait) { .rotate-tip { display:block; } }
   @media (max-width: 640px) { .menu-grid { grid-template-columns: 1fr; } }
   @media (max-height: 540px) and (orientation: landscape) {
@@ -205,18 +205,46 @@
   }
   .small-panel { width: min(460px, 100%); text-align: center; }
   .small-panel h2 {
-    margin: 0; font-family: Oxanium, sans-serif; font-weight: 800; letter-spacing: .1em;
-    font-size: clamp(34px, 7vw, 52px); color: #fff; text-shadow: 0 0 28px rgba(34,211,238,.5);
+    margin: 0; font-family: Cinzel, sans-serif; font-weight: 800; letter-spacing: .1em;
+    font-size: clamp(34px, 7vw, 52px); color: #fff; text-shadow: 0 0 28px rgba(45,212,191,.5);
   }
   .small-panel h2.danger { color: #fca5a5; text-shadow: 0 0 28px rgba(220,38,38,.55); }
-  .small-panel p { color: #b9d9ea; margin: 8px 0 0; }
+  .small-panel p { color: #d8e6c8; margin: 8px 0 0; }
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 20px 0 4px; }
-  .stat { background: rgba(7,18,33,.85); border: 1px solid rgba(94,234,212,.22); border-radius: 14px; padding: 12px 8px; }
-  .stat .v { font-family: Oxanium, sans-serif; font-weight: 800; font-size: 26px; color: #fde68a; font-variant-numeric: tabular-nums; }
-  .stat .l { font-size: 10.5px; letter-spacing: .2em; font-weight: 700; color: #8fb8cc; margin-top: 2px; }
-  #best-line { color:#7dd3fc; font-weight:700; letter-spacing:.06em; font-size:13px; margin-top:12px; min-height:18px;}
+  .stat { background: rgba(10,28,20,.85); border: 1px solid rgba(217,164,65,.22); border-radius: 14px; padding: 12px 8px; }
+  .stat .v { font-family: Cinzel, sans-serif; font-weight: 800; font-size: 26px; color: #fde68a; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 10.5px; letter-spacing: .2em; font-weight: 700; color: #b9cda9; margin-top: 2px; }
+  #best-line { color:#5eead4; font-weight:700; letter-spacing:.06em; font-size:13px; margin-top:12px; min-height:18px;}
   .pause-actions { display:grid; gap:10px; margin-top:20px; }
   .pause-actions .btn-primary, .pause-actions .btn-ghost { width: 100%; }
+  .btn-sea {
+    min-height: 58px; padding: 14px 34px; border-radius: 16px; border: 2px solid rgba(94,234,212,.75);
+    font-family: Cinzel, serif; font-weight: 800; font-size: 18px; letter-spacing: .08em; color: #ecfeff;
+    background: linear-gradient(180deg,#0f766e,#134e4a); box-shadow: 0 10px 28px rgba(20,184,166,.35), inset 0 -4px 0 rgba(4,47,46,.6);
+  }
+  .btn-sea:active { transform: translateY(2px); }
+  #territory-label { font-size: 11px; color: #fcd34d; letter-spacing: .14em; font-weight: 700; text-transform: uppercase; }
+  #sword-label {
+    display: none; margin: 3px 0 0 auto; padding: 2px 8px; border-radius: 999px; pointer-events: auto;
+    border: 1px solid rgba(251,191,36,.6); background: rgba(69,26,3,.55); color: #fde68a;
+    font-size: 10.5px; font-weight: 800; letter-spacing: .08em;
+  }
+  #sword-label.on { display: block; }
+  #sword-btn {
+    position: absolute; z-index: 5; width: 64px; height: 64px; border-radius: 50%;
+    right: calc(158px + env(safe-area-inset-right,0px));
+    bottom: calc(112px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    border: 2px solid rgba(251,191,36,.7); color: #fde68a; font-weight: 800; font-size: 10px; letter-spacing: .03em;
+    background: radial-gradient(circle at 35% 30%, rgba(245,158,11,.5), rgba(69,26,3,.88) 72%);
+    display: none; place-items: center; text-align: center; line-height: 1.15; padding: 4px;
+  }
+  #sword-btn.on { display: grid; }
+  #sword-btn.cooling { opacity: .38; }
+  #sword-btn:active { transform: scale(.94); }
+  @media (max-width: 560px) {
+    #sword-btn { right: calc(134px + env(safe-area-inset-right,0px)); bottom: calc(108px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); width: 62px; height: 62px; font-size: 9.5px; }
+    .btn-sea { font-size: 16px; padding: 12px 24px; min-height: 52px; }
+  }
   #dmg-flash { position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0;
     background: radial-gradient(ellipse at center, transparent 52%, rgba(220,38,38,.55) 100%); }
 </style>
@@ -228,55 +256,63 @@
 
   <div id="hud">
     <div class="hud-box" id="hp-wrap">
-      <div class="hud-label"><span>INTEGRITY</span><b id="hp-num">100</b></div>
+      <div class="hud-label"><span>VIGOR</span><b id="hp-num">100</b></div>
       <div id="hp-bar"><div id="hp-fill"></div></div>
-      <div id="shield-row">⬢ SHIELD ACTIVE</div>
+      <div id="shield-row">⬢ SHIELD WALL READY</div>
     </div>
     <div class="hud-box" id="hud-center">
-      <div id="wave-label">WAVE 1</div>
+      <div id="wave-label">LEVEL 1</div>
+      <div id="territory-label">Dawn Shore</div>
       <div id="enemies-label">ENEMIES: 0</div>
     </div>
     <div class="hud-box" id="score-wrap">
       <div id="score">0</div>
       <div id="combo"></div>
-      <div id="weapon-label">WEAPON <b>Lv. 1</b></div>
+      <div id="weapon-label">RUNE-RIFLE <b>Lv. 1</b></div>
+      <button id="sword-label" title="Change sword (Q)">⚔ NO SWORD YET</button>
     </div>
     <div class="hud-btns">
+      <button class="icon-btn" id="sail-btn" aria-label="Sail the sea" title="Sail the sea / make landfall">⛵</button>
       <button class="icon-btn" id="mute-btn" aria-label="Mute sound" title="Sound (M)">🔊</button>
       <button class="icon-btn" id="pause-btn" aria-label="Pause game" title="Pause (Esc)">⏸</button>
     </div>
   </div>
 
-  <div id="banner"><h2 id="banner-title">WAVE 1</h2><p id="banner-sub">Get ready</p></div>
-  <div id="hint">WASD move · Mouse aim and shoot · Shift dash · Esc pause</div>
+  <div id="banner"><h2 id="banner-title">LEVEL 1</h2><p id="banner-sub">Get ready</p></div>
+  <div id="hint">WASD move · Mouse aim and shoot · F sword slash · Q change sword · Shift dash · Esc pause</div>
 
   <div class="stick" id="stick-left"><div class="nub"></div><span class="tag">MOVE</span></div>
   <div class="stick" id="stick-right"><div class="nub"></div><span class="tag">FIRE</span></div>
   <button id="dash-btn" aria-label="Dash">⚡<br>DASH</button>
+  <button id="sword-btn" aria-label="Sword slash">⚔<br>SLASH</button>
 
   <!-- MENU -->
   <section class="overlay show" id="menu">
     <div class="panel">
-      <p class="kicker">RELAUNCH PROTOTYPE · MOBILE</p>
-      <h1 class="title">ARENA <span class="accent">NOVA</span></h1>
-      <p class="subtitle">Your arena shooter, rebuilt from scratch: twin sticks, waves,
-        new enemies and weapon upgrades. Survive as long as you can.</p>
+      <p class="kicker">BEYOND THE KNOWN SEA · A VIKING LEGEND</p>
+      <h1 class="title">VINLAND <span class="accent">VOYAGE</span></h1>
+      <p class="subtitle">Inspired by the old Norse tales of sailors who crossed the western ocean
+        toward North America: a lone Viking explorer makes landfall on an exotic American coast —
+        jungle, stone ruins and torchlight — with his longship anchored in the surf.
+        Conquer each territory, earn legendary swords, and sail on.</p>
 
       <div class="menu-grid">
         <div class="card">
           <h3>CONTROLS</h3>
           <ul>
-            <li><span class="dot cyan">◉</span><span><b>Left stick</b> to move. On PC: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></li>
-            <li><span class="dot amber">◎</span><span><b>Right stick</b> to aim and shoot. On PC: mouse + click</span></li>
-            <li><span class="dot green">⚡</span><span><b>Dash</b> to dodge: ⚡ button or <kbd>Shift</kbd> / <kbd>Space</kbd></span></li>
+            <li><span class="dot cyan">◉</span><span><b>Left stick</b> to move / steer the longship. On PC: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></li>
+            <li><span class="dot amber">◎</span><span><b>Right stick</b> to aim and fire the rune-rifle. On PC: mouse + click</span></li>
+            <li><span class="dot green">⚡</span><span><b>Dash / surge</b>: ⚡ button or <kbd>Shift</kbd> / <kbd>Space</kbd></span></li>
+            <li><span class="dot amber">⚔</span><span><b>Sword slash</b>: ⚔ button or <kbd>F</kbd> · change sword with <kbd>Q</kbd> or <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></span></li>
           </ul>
         </div>
         <div class="card">
-          <h3>IN THE ARENA</h3>
+          <h3>CONQUEST &amp; REWARDS</h3>
           <ul>
-            <li><span class="dot purple">🦇</span><span><b>Swift flyer</b>: fast, zigzags and attacks in swarms</span></li>
-            <li><span class="dot red">🐝</span><span><b>Armored hornet</b>: slow and tough; charges and fires stingers</span></li>
-            <li><span class="dot amber">⬆</span><span>Grab <b>power-ups</b>: stronger weapon, repair and shield</span></li>
+            <li><span class="dot green">⚑</span><span>Clear a level to <b>conquer its territory</b> — Dawn Shore, Sunstone Ruins, the Emerald Coast…</span></li>
+            <li><span class="dot cyan">⛵</span><span>Every third level you <b>sail the sea</b> aboard your longship. The ⛵ button also lets you set sail or make landfall anytime.</span></li>
+            <li><span class="dot amber">⚔</span><span>Earn the <b>Golden Sword</b> (Level 1), <b>Crystal Sword</b> (Level 3) and <b>Emerald Sword</b> (Level 5).</span></li>
+            <li><span class="dot purple">🦇</span><span>Beware <b>jungle bats</b> and <b>armored hornets</b> — on land and at sea.</span></li>
           </ul>
         </div>
       </div>
@@ -288,7 +324,8 @@
       </div>
 
       <div class="actions">
-        <button class="btn-primary" id="play-btn">▶ &nbsp;PLAY</button>
+        <button class="btn-primary" id="play-btn">⚑ &nbsp;MAKE LANDFALL</button>
+        <button class="btn-sea" id="sail-menu-btn">⛵ &nbsp;SAIL THE SEA</button>
       </div>
       <p class="rotate-tip">📱 Tip: rotate your phone to landscape for the best twin-stick experience.</p>
     </div>
@@ -298,7 +335,7 @@
   <section class="overlay" id="pause-menu">
     <div class="panel small-panel">
       <h2>PAUSED</h2>
-      <p id="pause-stats">Wave 1 · 0 points</p>
+      <p id="pause-stats">Level 1 · 0 points</p>
       <div class="pause-actions">
         <button class="btn-primary" id="resume-btn">▶ &nbsp;RESUME</button>
         <button class="btn-ghost" id="restart-btn">↻ &nbsp;Restart run</button>
@@ -310,11 +347,11 @@
   <!-- GAME OVER -->
   <section class="overlay" id="gameover-menu">
     <div class="panel small-panel">
-      <h2 class="danger">GAME OVER</h2>
-      <p>The arena got you… this time.</p>
+      <h2 class="danger">THE VOYAGE ENDS</h2>
+      <p id="final-flavor">The saga pauses here… this time.</p>
       <div class="stats">
         <div class="stat"><div class="v" id="final-score">0</div><div class="l">POINTS</div></div>
-        <div class="stat"><div class="v" id="final-wave">1</div><div class="l">WAVE</div></div>
+        <div class="stat"><div class="v" id="final-wave">1</div><div class="l">LEVEL</div></div>
         <div class="stat"><div class="v" id="final-kills">0</div><div class="l">KILLS</div></div>
         <div class="stat"><div class="v" id="final-time">0:00</div><div class="l">TIME</div></div>
       </div>
@@ -346,15 +383,29 @@
   var hintTimer = 0;
 
   var player, bullets, ebullets, enemies, portals, pickups, particles, texts;
+  var phase = "land"; // land | sea
+  var startAtSea = false, conquered = 0, enemySeq = 0;
+  var swordsUnlocked = [false, false, false], currentSword = -1, slashCd = 0, slashes = [];
+  var bannerQueue = [];
+  var TERRITORIES = ["Dawn Shore", "Sunstone Ruins", "Emerald Coast", "Mist Jungle",
+                     "Golden Bay", "Obsidian Cliffs", "River of Stars", "Palm Crown Isles"];
+  var SWORDS = [
+    { name: "Golden Sword",  color: "#fbbf24", dmg: 55, range: 106, arc: 1.3,  cd: .55 },
+    { name: "Crystal Sword", color: "#67e8f9", dmg: 42, range: 98,  arc: 1.05, cd: .34, shards: 3 },
+    { name: "Emerald Sword", color: "#34d399", dmg: 80, range: 114, arc: 1.4,  cd: .8,  poison: 16 }
+  ];
+  function territoryName(n) { return TERRITORIES[(n - 1) % TERRITORIES.length]; }
+  function phaseForLevel(n) { return (n % 3 === 0 || (n === 1 && startAtSea)) ? "sea" : "land"; }
   var obstacles = [];
   var decor = [];
   for (var i = 0; i < 90; i++) decor.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, a: .12 + Math.random() * .3 });
 
   function resetWorld() {
     player = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 19, hp: 100, maxHp: 100, aim: -Math.PI / 2,
-               fireCd: 0, weapon: 1, invuln: 0, shield: 0, dashCd: 0, dashT: 0, thrust: 0, muzzle: 0, walkPhase: 0 };
+               fireCd: 0, weapon: 1, invuln: 0, shield: 0, dashCd: 0, dashT: 0, thrust: 0, muzzle: 0, walkPhase: 0, heading: -Math.PI / 2 };
     bullets = []; ebullets = []; enemies = []; portals = []; pickups = []; particles = []; texts = [];
     score = 0; kills = 0; wave = 1; elapsed = 0; combo = 0; comboTimer = 0; shake = 0; flashA = 0;
+    conquered = 0; swordsUnlocked = [false, false, false]; currentSword = -1; slashCd = 0; slashes = []; bannerQueue = [];
   }
   resetWorld();
 
@@ -468,6 +519,7 @@
     sticks.left.el.classList.toggle("on", on);
     sticks.right.el.classList.toggle("on", on);
     $("dash-btn").classList.toggle("on", on);
+    if (!on) $("sword-btn").classList.remove("on");
   }
 
   stage.addEventListener("pointerdown", function (e) {
@@ -532,6 +584,9 @@
     }
     if (k === "m") toggleMute();
     if ((k === "shift" || k === " ") && state === "playing") tryDash();
+    if (k === "f" && state === "playing") trySlash();
+    if (k === "q" && state === "playing") cycleSword();
+    if ((k === "1" || k === "2" || k === "3") && state === "playing") selectSword(parseInt(k, 10) - 1);
     if (k === "enter") {
       if (state === "menu" || state === "gameover") startGame();
       else if (state === "paused") resumeGame();
@@ -548,8 +603,9 @@
       $(o).classList.toggle("show", o === id);
     });
   }
-  function startGame() {
+  function startGame(atSea) {
     initAudio();
+    startAtSea = !!atSea;
     resetWorld();
     player.x = W / 2; player.y = H / 2;
     state = "playing";
@@ -565,7 +621,7 @@
     state = "paused";
     mouse.down = false;
     resetStick(sticks.left); resetStick(sticks.right);
-    $("pause-stats").textContent = "Wave " + wave + " · " + score.toLocaleString("en-US") + " points · " + kills + " kills";
+    $("pause-stats").textContent = "Level " + wave + " · " + territoryName(wave) + " · " + score.toLocaleString("en-US") + " points · " + kills + " kills";
     showOverlay("pause-menu");
   }
   function resumeGame() {
@@ -575,7 +631,7 @@
     showOverlay(null);
   }
   function toMenu() {
-    state = "menu";
+    state = "menu"; phase = "land"; startAtSea = false;
     resetWorld(); player.x = W / 2; player.y = H / 2;
     $("hud").classList.remove("on");
     showSticks(false);
@@ -585,7 +641,7 @@
   function gameOver() {
     state = "gameover";
     sfx.boom(true);
-    explode(player.x, player.y, "#67e8f9", 46, 320);
+    explode(player.x, player.y, "#5eead4", 46, 320);
     explode(player.x, player.y, "#fbbf24", 30, 220);
     shake = Math.max(shake, 14);
     var isBest = score > best;
@@ -594,6 +650,7 @@
     $("final-wave").textContent = wave;
     $("final-kills").textContent = kills;
     $("final-time").textContent = fmtTime(elapsed);
+    $("final-flavor").textContent = "Territories conquered: " + conquered + " · The saga pauses here… this time.";
     $("best-line").textContent = isBest && score > 0 ? "★ New session best!" :
       (best > 0 ? "Session best: " + best.toLocaleString("en-US") + " points" : "");
     showSticks(false);
@@ -603,33 +660,65 @@
     s = Math.floor(s);
     return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2);
   }
-  function banner(title, sub) {
+  function banner(title, sub, dur) {
     $("banner-title").textContent = title;
     $("banner-sub").textContent = sub || "";
     $("banner").classList.add("show");
-    bannerTimer = 2.1;
+    bannerTimer = dur || 2.1;
+  }
+  function queueBanner(title, sub, dur) { bannerQueue.push({ title: title, sub: sub, dur: dur || 2.3 }); }
+  function togglePhase() {
+    if (state !== "playing") return;
+    initAudio();
+    phase = phase === "land" ? "sea" : "land";
+    bannerQueue = [];
+    if (phase === "sea") banner("SAIL THE SEA!", "Steer the longship · right stick fires the rune-rifle", 2.4);
+    else banner("MAKE LANDFALL!", "Back on the exotic shore of " + territoryName(wave), 2.4);
+    explode(player.x, player.y, phase === "sea" ? "#5eead4" : "#fbbf24", 26, 240);
+    sfx.wave(); updateHud();
   }
 
   /* ================= Waves and enemies ================= */
   function startWave(n) {
     wave = n;
     waveState = "fight";
+    phase = phaseForLevel(n);
     spawnQueue = 5 + n * 3;
     spawnTimer = .6;
-    banner("WAVE " + n, n === 1 ? "Survive" : (n % 5 === 0 ? "They're coming in force!" : "They keep coming"));
+    bannerQueue = [];
+    if (phase === "sea")
+      banner("LEVEL " + n + " — SET SAIL!", "Sail the sea to " + territoryName(n) + " · hold the longship!", 2.6);
+    else
+      banner("LEVEL " + n, "Conquer " + territoryName(n) + (n % 5 === 0 ? " · they come in force!" : ""), 2.4);
     sfx.wave();
     updateHud();
   }
   function waveCleared() {
     waveState = "intermission";
-    waveTimer = 3.2;
+    conquered++;
     var bonus = 200 + wave * 50;
     addScore(bonus, player.x, player.y - 44, "BONUS +" + bonus);
-    banner("WAVE CLEARED!", "Bonus +" + bonus + " · Next wave in 3 s");
+    var rewardIdx = wave === 1 ? 0 : (wave === 3 ? 1 : (wave === 5 ? 2 : -1));
+    var earns = rewardIdx >= 0 && !swordsUnlocked[rewardIdx];
+    waveTimer = earns ? 5.0 : 3.4;
+    banner("LEVEL COMPLETE!", "Territory conquered: " + territoryName(wave) + " · Bonus +" + bonus, 2.4);
+    if (earns) {
+      swordsUnlocked[rewardIdx] = true;
+      currentSword = rewardIdx;
+      queueBanner("⚔ YOU EARNED THE " + SWORDS[rewardIdx].name.toUpperCase() + "!",
+                  "Slash with the ⚔ button or F · change sword with Q", 2.5);
+      explode(player.x, player.y, SWORDS[rewardIdx].color, 42, 300);
+      addText(player.x, player.y - 62, "⚔ " + SWORDS[rewardIdx].name.toUpperCase(), SWORDS[rewardIdx].color, 19);
+    }
+    queueBanner("NEXT LEVEL " + (wave + 1),
+                phaseForLevel(wave + 1) === "sea"
+                  ? "Prepare to sail the sea to " + territoryName(wave + 1)
+                  : "Advance into " + territoryName(wave + 1), 1.6);
     // Guaranteed reward, alternating weapon / repair
     dropPickup(player.x + rand(-70, 70), player.y + rand(-70, 70),
                (wave % 2 === 1 && player.weapon < 5) ? "weapon" : "health", true);
     sfx.pickup();
+    updateHud();
   }
   function spawnPortal() {
     var edge = Math.floor(rand(0, 4)), x, y, m = 46;
@@ -645,28 +734,28 @@
   function spawnEnemy(type, x, y) {
     var hard = difficulty === "hard";
     if (type === "bat") {
-      enemies.push({ type: "bat", x: x, y: y, vx: 0, vy: 0, r: 17,
+      enemies.push({ id: ++enemySeq, type: "bat", x: x, y: y, vx: 0, vy: 0, r: 17,
         hp: (26 + wave * 3) * (hard ? 1.35 : 1), maxHp: (26 + wave * 3) * (hard ? 1.35 : 1),
         speed: rand(118, 142) + wave * 3, dmg: hard ? 12 : 9, score: 100,
         phase: rand(0, 6.28), touchCd: 0, flash: 0, seed: rand(0, 100) });
     } else {
-      enemies.push({ type: "wasp", x: x, y: y, vx: 0, vy: 0, r: 24,
+      enemies.push({ id: ++enemySeq, type: "wasp", x: x, y: y, vx: 0, vy: 0, r: 24,
         hp: (95 + wave * 13) * (hard ? 1.4 : 1), maxHp: (95 + wave * 13) * (hard ? 1.4 : 1),
         speed: rand(56, 68) + wave * 1.6, dmg: hard ? 20 : 15, score: 250,
         phase: rand(0, 6.28), touchCd: 0, flash: 0, seed: rand(0, 100),
         mode: "chase", modeT: rand(1.6, 2.6), dashDx: 0, dashDy: 0, stingCd: rand(2.2, 3.4) });
     }
-    explode(x, y, type === "bat" ? "#a78bfa" : "#fbbf24", 10, 130);
+    explode(x, y, type === "bat" ? "#2dd4bf" : "#fbbf24", 10, 130);
   }
 
   /* ================= Combat ================= */
   var WEAPONS = [
     null,
-    { rate: .21, pellets: 1, spread: 0,     dmg: 15, speed: 640, name: "Pulse" },
-    { rate: .19, pellets: 2, spread: .07,   dmg: 14, speed: 660, name: "Twin Pulse" },
+    { rate: .21, pellets: 1, spread: 0,     dmg: 15, speed: 640, name: "Rune Bolt" },
+    { rate: .19, pellets: 2, spread: .07,   dmg: 14, speed: 660, name: "Twin Runes" },
     { rate: .17, pellets: 3, spread: .13,   dmg: 14, speed: 680, name: "Triple Fan" },
     { rate: .14, pellets: 3, spread: .11,   dmg: 17, speed: 720, name: "Storm" },
-    { rate: .11, pellets: 5, spread: .19,   dmg: 17, speed: 760, name: "Full Nova" }
+    { rate: .11, pellets: 5, spread: .19,   dmg: 17, speed: 760, name: "Saga Storm" }
   ];
   function tryDash() {
     if (player.dashCd > 0 || state !== "playing") return;
@@ -678,7 +767,7 @@
     player.invuln = Math.max(player.invuln, .28);
     sfx.dash();
     for (var i = 0; i < 12; i++) spawnParticle(player.x, player.y, -mx / l * rand(60, 200) + rand(-40, 40),
-      -my / l * rand(60, 200) + rand(-40, 40), rand(.25, .5), "#34d399", rand(2, 4));
+      -my / l * rand(60, 200) + rand(-40, 40), rand(.25, .5), phase === "sea" ? "#a5f3fc" : "#34d399", rand(2, 4));
   }
   function moveVec() {
     var x = 0, y = 0;
@@ -700,7 +789,7 @@
       var off = wp.pellets === 1 ? 0 : (i / (wp.pellets - 1) - .5) * 2 * wp.spread;
       var a = player.aim + off + rand(-.012, .012);
       bullets.push({ x: gx, y: gy, vx: Math.cos(a) * wp.speed, vy: Math.sin(a) * wp.speed,
-                     r: 5, dmg: wp.dmg, life: 1.1 });
+                     r: 5, dmg: wp.dmg, life: 1.1, color: player.weapon >= 4 ? "#fbbf24" : "#5eead4" });
     }
     player.vx -= Math.cos(player.aim) * 26;
     player.vy -= Math.sin(player.aim) * 26;
@@ -709,12 +798,57 @@
       Math.sin(player.aim) * rand(90, 190) + rand(-50, 50), .12, "#fde68a", 2.4);
     sfx.shoot();
   }
+  function selectSword(i) {
+    if (!swordsUnlocked[i]) { addText(player.x, player.y - 40, "SWORD NOT EARNED YET", "#fca5a5", 14); return; }
+    currentSword = i;
+    addText(player.x, player.y - 40, "⚔ " + SWORDS[i].name.toUpperCase(), SWORDS[i].color, 16);
+    sfx.pickup(); updateHud();
+  }
+  function cycleSword() {
+    var owned = [];
+    swordsUnlocked.forEach(function (u, i) { if (u) owned.push(i); });
+    if (!owned.length) { addText(player.x, player.y - 40, "EARN A SWORD BY CLEARING LEVEL 1", "#fde68a", 14); return; }
+    var next = owned[(owned.indexOf(currentSword) + 1) % owned.length];
+    selectSword(next);
+  }
+  function trySlash() {
+    if (state !== "playing" || slashCd > 0) return;
+    if (currentSword < 0 || !swordsUnlocked[currentSword]) {
+      addText(player.x, player.y - 40, "EARN A SWORD BY CLEARING LEVEL 1", "#fde68a", 14);
+      slashCd = .4; return;
+    }
+    var sw = SWORDS[currentSword];
+    slashCd = sw.cd;
+    slashes.push({ x: player.x, y: player.y, aim: player.aim, t: .24, max: .24,
+                   color: sw.color, range: sw.range, arc: sw.arc, flip: Math.random() < .5 ? 1 : -1 });
+    tone(520, .16, "sawtooth", .07, 180); noiseBurst(.14, .08, 3200);
+    for (var i = enemies.length - 1; i >= 0; i--) {
+      var e = enemies[i];
+      var dx = e.x - player.x, dy = e.y - player.y, d = Math.hypot(dx, dy);
+      var da = Math.atan2(Math.sin(Math.atan2(dy, dx) - player.aim), Math.cos(Math.atan2(dy, dx) - player.aim));
+      if (d < sw.range + e.r && Math.abs(da) < sw.arc) {
+        e.hp -= sw.dmg; e.flash = .12;
+        e.vx += Math.cos(player.aim) * 320; e.vy += Math.sin(player.aim) * 320;
+        if (sw.poison) { e.poisonT = 3; e.poisonDps = sw.poison; e.poisonAcc = 0; }
+        explode(e.x, e.y, sw.color, 12, 220);
+        if (e.hp <= 0) { enemies.splice(i, 1); killEnemy(e); }
+      }
+    }
+    if (sw.shards) {
+      for (var j = -1; j <= 1; j++) {
+        var a = player.aim + j * .16;
+        bullets.push({ x: player.x + Math.cos(a) * 34, y: player.y + Math.sin(a) * 34,
+                       vx: Math.cos(a) * 700, vy: Math.sin(a) * 700, r: 6, dmg: 20, life: .8, color: sw.color });
+      }
+    }
+    updateHud();
+  }
   function hurtPlayer(dmg, fromX, fromY) {
     if (player.invuln > 0 || state !== "playing") return;
     if (player.shield > 0) {
       player.shield = 0; player.invuln = .8;
-      addText(player.x, player.y - 36, "SHIELD!", "#7dd3fc", 17);
-      explode(player.x, player.y, "#38bdf8", 18, 200);
+      addText(player.x, player.y - 36, "SHIELD WALL!", "#5eead4", 17);
+      explode(player.x, player.y, "#5eead4", 18, 200);
       sfx.pickup(); updateHud(); return;
     }
     player.hp = Math.max(0, player.hp - dmg);
@@ -740,7 +874,7 @@
   function killEnemy(e) {
     kills++; combo++; comboTimer = 3;
     addScore(e.score, e.x, e.y - 24);
-    explode(e.x, e.y, e.type === "bat" ? "#a78bfa" : "#f59e0b", e.type === "wasp" ? 34 : 20, e.type === "wasp" ? 300 : 230);
+    explode(e.x, e.y, e.type === "bat" ? "#2dd4bf" : "#f59e0b", e.type === "wasp" ? 34 : 20, e.type === "wasp" ? 300 : 230);
     explode(e.x, e.y, "#f8fafc", 8, 160);
     shake = Math.max(shake, e.type === "wasp" ? 7 : 3.5);
     sfx.boom(e.type === "wasp");
@@ -764,13 +898,13 @@
     } else if (p.kind === "weapon") {
       if (player.weapon < 5) {
         player.weapon++;
-        addText(player.x, player.y - 38, "WEAPON Lv. " + player.weapon + " · " + WEAPONS[player.weapon].name.toUpperCase(), "#67e8f9", 17);
-      } else { addScore(300, player.x, player.y - 38, "WEAPON MAXED +300"); }
+        addText(player.x, player.y - 38, "RUNE-RIFLE Lv. " + player.weapon + " · " + WEAPONS[player.weapon].name.toUpperCase(), "#5eead4", 17);
+      } else { addScore(300, player.x, player.y - 38, "RUNE-RIFLE MAXED +300"); }
     } else {
       player.shield = 1;
-      addText(player.x, player.y - 38, "SHIELD ONLINE", "#7dd3fc", 17);
+      addText(player.x, player.y - 38, "SHIELD WALL READY", "#5eead4", 17);
     }
-    explode(player.x, player.y, p.kind === "health" ? "#34d399" : (p.kind === "weapon" ? "#22d3ee" : "#38bdf8"), 16, 170);
+    explode(player.x, player.y, p.kind === "health" ? "#34d399" : (p.kind === "weapon" ? "#fbbf24" : "#5eead4"), 16, 170);
     sfx.pickup();
     updateHud();
   }
@@ -814,7 +948,14 @@
   /* ================= Update ================= */
   function update(dt) {
     time += dt;
-    if (bannerTimer > 0) { bannerTimer -= dt; if (bannerTimer <= 0) $("banner").classList.remove("show"); }
+    if (bannerTimer > 0) { bannerTimer -= dt;
+      if (bannerTimer <= 0) {
+        if (bannerQueue.length) { var nb = bannerQueue.shift(); banner(nb.title, nb.sub, nb.dur); }
+        else $("banner").classList.remove("show");
+      } }
+    slashCd -= dt;
+    slashes = slashes.filter(function (sl) { sl.t -= dt; sl.x = player.x; sl.y = player.y; return sl.t > 0; });
+    $("sword-btn").classList.toggle("cooling", slashCd > 0);
     shake = Math.max(0, shake - dt * 34);
     flashA = Math.max(0, flashA - dt * 2.2);
     $("dmg-flash").style.opacity = flashA.toFixed(2);
@@ -828,10 +969,10 @@
     texts = texts.filter(function (t) { t.life -= dt; t.y -= 42 * dt; return t.life > 0; });
 
     if (state === "menu") {
-      // Ambience: the soldier stands ready in the center, rifle raised
+      // Trailer ambience: the Viking stands on the shore, rune-rifle raised, longship at anchor
       player.x = W / 2; player.y = H / 2 + Math.sin(time * 1.6) * 3;
       player.aim = -Math.PI / 2 + Math.sin(time * .7) * .5;
-      if (Math.random() < dt * 8) spawnParticle(rand(0, W), H + 6, rand(-14, 14), rand(-46, -22), rand(2, 4), "#155e75", rand(1.5, 3));
+      if (Math.random() < dt * 10) spawnParticle(rand(W * .15, W), rand(0, H), rand(-16, 16), rand(-24, -8), rand(1.6, 3.4), "#fbbf24", rand(1.4, 2.8));
       return;
     }
     if (state !== "playing") return;
@@ -842,11 +983,11 @@
 
     /* --- Player --- */
     var mv = moveVec();
-    var ACC = player.dashT > 0 ? 0 : 2600;
+    var ACC = player.dashT > 0 ? 0 : (phase === "sea" ? 1450 : 2600);
     player.vx += mv.x * ACC * dt; player.vy += mv.y * ACC * dt;
-    var damp = Math.pow(player.dashT > 0 ? .35 : .0016, dt);
+    var damp = Math.pow(player.dashT > 0 ? .35 : (phase === "sea" ? .06 : .0016), dt);
     player.vx *= damp; player.vy *= damp;
-    var maxSp = 262 * (mv.mag > 0 && mv.mag < 1 ? .45 + .55 * mv.mag : 1);
+    var maxSp = (phase === "sea" ? 246 : 262) * (mv.mag > 0 && mv.mag < 1 ? .45 + .55 * mv.mag : 1);
     var sp = Math.hypot(player.vx, player.vy);
     if (sp > maxSp && player.dashT <= 0) { player.vx *= maxSp / sp; player.vy *= maxSp / sp; }
     player.x += player.vx * dt; player.y += player.vy * dt;
@@ -855,9 +996,11 @@
     collideObstacles(player);
     player.thrust = Math.min(1, sp / 240);
     player.walkPhase += sp * dt * .058;
-    if (sp > 60 && Math.random() < dt * 40)
-      spawnParticle(player.x - player.vx * .05, player.y - player.vy * .05 + 8,
-        -player.vx * .35 + rand(-26, 26), -player.vy * .35 + rand(-10, 40), .32, "#0e7490", rand(2, 3.6));
+    if (sp > 34) player.heading = Math.atan2(player.vy, player.vx);
+    if (sp > 60 && Math.random() < dt * (phase === "sea" ? 70 : 40))
+      spawnParticle(player.x - player.vx * .16 + rand(-10, 10), player.y - player.vy * .16 + rand(-8, 10),
+        -player.vx * .35 + rand(-26, 26), -player.vy * .35 + rand(-10, 40), phase === "sea" ? .8 : .32,
+        phase === "sea" ? "#a5f3fc" : "#a16207", rand(2, phase === "sea" ? 4.6 : 3.2));
 
     player.fireCd -= dt; player.invuln -= dt; player.dashCd -= dt; player.dashT -= dt; player.muzzle -= dt;
     $("dash-btn").classList.toggle("cooling", player.dashCd > 0);
@@ -901,6 +1044,11 @@
     /* --- Enemies --- */
     enemies.forEach(function (e) {
       e.flash -= dt; e.touchCd -= dt; e.phase += dt * (e.type === "bat" ? 13 : 22);
+      if (e.poisonT > 0) {
+        e.poisonT -= dt; e.poisonAcc = (e.poisonAcc || 0) + e.poisonDps * dt;
+        if (Math.random() < dt * 16) spawnParticle(e.x + rand(-12, 12), e.y + rand(-12, 12), 0, -34, .5, "#34d399", 2.6);
+        if (e.poisonAcc >= 8) { e.hp -= e.poisonAcc; e.poisonAcc = 0; e.flash = .08; }
+      }
       var dx = player.x - e.x, dy = player.y - e.y;
       var d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
       var tx = 0, ty = 0;
@@ -950,11 +1098,14 @@
       }
     });
 
+    for (var pi = enemies.length - 1; pi >= 0; pi--)
+      if (enemies[pi].hp <= 0) { var pe = enemies[pi]; enemies.splice(pi, 1); killEnemy(pe); }
+
     /* --- Player bullets --- */
     bullets = bullets.filter(function (b) {
       b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt;
       if (b.life <= 0 || b.x < 6 || b.x > W - 6 || b.y < 6 || b.y > H - 6 || pointInObstacle(b.x, b.y, 2)) {
-        spawnParticle(b.x, b.y, rand(-40, 40), rand(-40, 40), .18, "#67e8f9", 2);
+        spawnParticle(b.x, b.y, rand(-40, 40), rand(-40, 40), .18, b.color || "#5eead4", 2);
         return false;
       }
       for (var i = 0; i < enemies.length; i++) {
@@ -962,7 +1113,7 @@
         if (Math.hypot(b.x - e.x, b.y - e.y) < b.r + e.r) {
           e.hp -= b.dmg; e.flash = .09;
           e.vx += b.vx * .045; e.vy += b.vy * .045;
-          explode(b.x, b.y, e.type === "bat" ? "#c4b5fd" : "#fcd34d", 5, 150);
+          explode(b.x, b.y, b.color || "#fcd34d", 5, 150);
           sfx.hit();
           if (e.hp <= 0) { enemies.splice(i, 1); killEnemy(e); }
           return false;
@@ -1001,91 +1152,298 @@
     ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
     ctx.closePath();
   }
-  function drawFloor() {
-    var g = ctx.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, Math.max(W, H) * .72);
-    g.addColorStop(0, "#0c1d33"); g.addColorStop(.6, "#081426"); g.addColorStop(1, "#050d1a");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    // Grid
-    ctx.strokeStyle = "rgba(56,150,190,.13)"; ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (var x = 60; x < W; x += 60) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-    for (var y = 60; y < H; y += 60) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-    ctx.stroke();
-    // Decorative dots
-    decor.forEach(function (d) {
-      ctx.fillStyle = "rgba(125,211,252," + d.a + ")";
-      ctx.beginPath(); ctx.arc(d.x * W, d.y * H, d.r, 0, 6.283); ctx.fill();
-    });
-    // Center emblem
-    ctx.save(); ctx.translate(W / 2, H / 2);
-    ctx.strokeStyle = "rgba(34,211,238,.20)"; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(0, 0, 86, 0, 6.283); ctx.stroke();
-    ctx.strokeStyle = "rgba(251,191,36,.16)"; ctx.lineWidth = 2;
-    ctx.setLineDash([16, 12]); ctx.lineDashOffset = -time * 22;
-    ctx.beginPath(); ctx.arc(0, 0, 106, 0, 6.283); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.rotate(time * .12);
-    ctx.strokeStyle = "rgba(34,211,238,.14)";
-    ctx.beginPath();
-    for (var i = 0; i < 4; i++) {
-      var a = i * Math.PI / 2;
-      ctx.moveTo(Math.cos(a) * 58, Math.sin(a) * 58);
-      ctx.lineTo(Math.cos(a) * 86, Math.sin(a) * 86);
+  function drawPalm(x, y, sc, flip) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(flip * sc, sc);
+    ctx.strokeStyle = "#5b3a1e"; ctx.lineWidth = 6; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(7, -26, 17, -44); ctx.stroke();
+    ctx.strokeStyle = "rgba(120,72,30,.8)"; ctx.lineWidth = 2;
+    for (var i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(2 + i * 3.4, -9 - i * 9); ctx.lineTo(8 + i * 3.4, -11 - i * 9); ctx.stroke(); }
+    ctx.translate(17, -44);
+    for (var f = 0; f < 7; f++) {
+      var a = -2.7 + f * .62 + Math.sin(time * 1.3 + x) * .045;
+      ctx.strokeStyle = f % 2 ? "#15803d" : "#22c55e"; ctx.lineWidth = 4.4;
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(Math.cos(a) * 24, Math.sin(a) * 24 - 7, Math.cos(a) * 42, Math.sin(a) * 42 + 13);
+      ctx.stroke();
     }
-    ctx.stroke(); ctx.restore();
-
-    // Walls with hazard stripe
-    ctx.lineWidth = 10; ctx.strokeStyle = "#12324f";
-    ctx.strokeRect(5, 5, W - 10, H - 10);
-    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(251,191,36,.55)";
-    ctx.setLineDash([26, 18]); ctx.lineDashOffset = time * 30;
-    ctx.strokeRect(13, 13, W - 26, H - 26);
-    ctx.setLineDash([]);
-    // Corner lights
-    [[16,16],[W-16,16],[16,H-16],[W-16,H-16]].forEach(function (c) {
-      var pulse = .55 + Math.sin(time * 3) * .3;
-      var rg = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], 46);
-      rg.addColorStop(0, "rgba(103,232,249," + pulse + ")"); rg.addColorStop(1, "rgba(103,232,249,0)");
-      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(c[0], c[1], 46, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#92400e";
+    ctx.beginPath(); ctx.arc(-4, 4, 4.4, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(5, 5, 4, 0, 6.283); ctx.fill();
+    ctx.restore();
+  }
+  function drawTorch(x, y) {
+    ctx.save(); ctx.translate(x, y);
+    var fl = Math.sin(time * 11 + x * .7) * 2.2;
+    var rg = ctx.createRadialGradient(0, -14, 0, 0, -14, 52);
+    rg.addColorStop(0, "rgba(251,191,36,.42)"); rg.addColorStop(.5, "rgba(249,115,22,.16)"); rg.addColorStop(1, "rgba(249,115,22,0)");
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, -14, 52, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "#4a2c14"; ctx.lineWidth = 5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(0, 12); ctx.lineTo(0, -8); ctx.stroke();
+    ctx.fillStyle = "#78350f"; rr(-5, -13, 10, 7, 2); ctx.fill();
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath(); ctx.moveTo(-6, -12); ctx.quadraticCurveTo(-3 + fl, -26, fl, -31 - Math.abs(fl));
+    ctx.quadraticCurveTo(4 + fl, -24, 6, -12); ctx.quadraticCurveTo(0, -8, -6, -12); ctx.fill();
+    ctx.fillStyle = "#fde68a";
+    ctx.beginPath(); ctx.moveTo(-3, -12); ctx.quadraticCurveTo(fl * .6, -21, fl * .6, -24);
+    ctx.quadraticCurveTo(3, -19, 3, -12); ctx.quadraticCurveTo(0, -9.5, -3, -12); ctx.fill();
+    ctx.restore();
+  }
+  function drawShipShape(x, y, angle, sc, sailUp) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(angle); ctx.scale(sc, sc);
+    ctx.fillStyle = "rgba(0,0,0,.35)";
+    ctx.beginPath(); ctx.ellipse(3, 10, 58, 19, 0, 0, 6.283); ctx.fill();
+    // Hull: long, pointed at both ends
+    var hg = ctx.createLinearGradient(0, -20, 0, 20);
+    hg.addColorStop(0, "#8a5a2b"); hg.addColorStop(.5, "#6b421f"); hg.addColorStop(1, "#4a2c14");
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    ctx.moveTo(-62, 0);
+    ctx.quadraticCurveTo(-34, -21, 18, -19);
+    ctx.quadraticCurveTo(52, -16, 66, 0);
+    ctx.quadraticCurveTo(52, 16, 18, 19);
+    ctx.quadraticCurveTo(-34, 21, -62, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "#2f1c0c"; ctx.lineWidth = 2.4; ctx.stroke();
+    // Deck planks
+    ctx.strokeStyle = "rgba(47,28,12,.55)"; ctx.lineWidth = 1.6;
+    [-11, -4, 4, 11].forEach(function (yy) {
+      ctx.beginPath(); ctx.moveTo(-50, yy * .72); ctx.quadraticCurveTo(0, yy, 54, yy * .55); ctx.stroke();
     });
+    ctx.fillStyle = "#a4713a";
+    ctx.beginPath(); ctx.ellipse(-6, 0, 40, 12.5, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(47,28,12,.6)"; ctx.lineWidth = 1.4; ctx.stroke();
+    // Round shields along both rails
+    for (var i = 0; i < 6; i++) {
+      var sx = -42 + i * 17, sy = 17.5 - Math.abs(i - 2.5) * 1.7;
+      [-sy, sy].forEach(function (yy, side) {
+        ctx.beginPath(); ctx.arc(sx, yy, 7.4, 0, 6.283);
+        ctx.fillStyle = (i + side) % 2 ? "#b91c1c" : "#e7e5e4"; ctx.fill();
+        ctx.strokeStyle = "#451a03"; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.beginPath(); ctx.arc(sx, yy, 7.4, 0, Math.PI); ctx.fillStyle = (i + side) % 2 ? "#e7e5e4" : "#b91c1c"; ctx.fill();
+        ctx.fillStyle = "#d6d3d1"; ctx.beginPath(); ctx.arc(sx, yy, 2.4, 0, 6.283); ctx.fill();
+      });
+    }
+    // Curled prow (bow, +x) and stern
+    ctx.strokeStyle = "#5b3a1e"; ctx.lineWidth = 5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(60, 0); ctx.quadraticCurveTo(76, -4, 76, -17);
+    ctx.quadraticCurveTo(76, -27, 67, -26); ctx.quadraticCurveTo(60, -25, 62, -18); ctx.stroke();
+    ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(66, -22, 3, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "#5b3a1e"; ctx.lineWidth = 4.4;
+    ctx.beginPath(); ctx.moveTo(-58, 0); ctx.quadraticCurveTo(-71, -3, -70, -13);
+    ctx.quadraticCurveTo(-69, -20, -63, -18); ctx.stroke();
+    // Mast and striped sail
+    ctx.strokeStyle = "#3f2712"; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(14, -24); ctx.lineTo(14, 24); ctx.stroke();
+    if (sailUp) {
+      var billow = Math.sin(time * 2.2) * 3;
+      for (var k = 0; k < 5; k++) {
+        ctx.fillStyle = k % 2 ? "#b91c1c" : "#f5f0e1";
+        var y0 = -21 + k * 8.4;
+        ctx.beginPath();
+        ctx.moveTo(10, y0);
+        ctx.quadraticCurveTo(24 + billow, y0 + 4.2, 10, y0 + 8.4);
+        ctx.lineTo(3, y0 + 8.4); ctx.lineTo(3, y0); ctx.closePath(); ctx.fill();
+      }
+      ctx.strokeStyle = "rgba(69,26,3,.7)"; ctx.lineWidth = 1.4;
+      ctx.strokeRect(3, -21, 8, 42);
+    } else {
+      ctx.fillStyle = "#d6c9a8"; rr(8, -22, 9, 44, 4); ctx.fill();
+      ctx.strokeStyle = "#92400e"; ctx.lineWidth = 1.6;
+      [-14, 0, 14].forEach(function (yy) { ctx.beginPath(); ctx.moveTo(8, yy); ctx.lineTo(17, yy); ctx.stroke(); });
+    }
+    ctx.restore();
+  }
+  function drawFloor() {
+    if (phase === "sea") {
+      var sg = ctx.createLinearGradient(0, 0, 0, H);
+      sg.addColorStop(0, "#0e4a5a"); sg.addColorStop(.45, "#0a3d4d"); sg.addColorStop(1, "#062b38");
+      ctx.fillStyle = sg; ctx.fillRect(0, 0, W, H);
+      var sun = ctx.createRadialGradient(W * .82, -40, 10, W * .82, -40, 420);
+      sun.addColorStop(0, "rgba(251,191,36,.4)"); sun.addColorStop(1, "rgba(251,191,36,0)");
+      ctx.fillStyle = sun; ctx.fillRect(0, 0, W, H);
+      // Animated wave crests
+      ctx.lineCap = "round";
+      for (var row = 0; row < 9; row++) {
+        var wy = 34 + row * (H - 60) / 8;
+        ctx.strokeStyle = "rgba(165,243,252," + (.10 + (row % 3) * .05) + ")";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        for (var x = -20; x <= W + 20; x += 14) {
+          var yy = wy + Math.sin(x * .028 + time * 2.1 + row * 1.7) * 5;
+          if (x === -20) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+        }
+        ctx.stroke();
+      }
+      decor.forEach(function (d) {
+        ctx.strokeStyle = "rgba(236,254,255," + (d.a * .8) + ")"; ctx.lineWidth = 1.8;
+        var fx = (d.x * W + time * 14) % (W + 40) - 20;
+        ctx.beginPath(); ctx.arc(fx, d.y * H, 5 + d.r * 2.4, Math.PI * 1.08, Math.PI * 1.72); ctx.stroke();
+      });
+      // Distant jungle isles on the horizon
+      [[.14, 26, 120], [.55, 18, 88], [.88, 30, 140]].forEach(function (isle) {
+        ctx.fillStyle = "rgba(6,40,34,.85)";
+        ctx.beginPath(); ctx.ellipse(W * isle[0], isle[1], isle[2], 24, 0, Math.PI, 6.283); ctx.fill();
+        drawPalm(W * isle[0] - 26, isle[1] - 6, .62, 1);
+        drawPalm(W * isle[0] + 30, isle[1] - 2, .5, -1);
+      });
+      ctx.lineWidth = 8; ctx.strokeStyle = "rgba(236,254,255,.28)";
+      ctx.setLineDash([30, 22]); ctx.lineDashOffset = -time * 36;
+      ctx.strokeRect(6, 6, W - 12, H - 12); ctx.setLineDash([]);
+      return;
+    }
+    // ---- Land: exotic coast — sea at left, beach, jungle and ruins ----
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#14532d"); g.addColorStop(.45, "#173d24"); g.addColorStop(1, "#0d2b1a");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var warm = ctx.createRadialGradient(W * .86, -60, 10, W * .86, -60, 560);
+    warm.addColorStop(0, "rgba(251,146,60,.34)"); warm.addColorStop(1, "rgba(251,146,60,0)");
+    ctx.fillStyle = warm; ctx.fillRect(0, 0, W, H);
+    // Sea strip + surf + beach
+    var seaW = Math.max(74, W * .105);
+    var sea = ctx.createLinearGradient(0, 0, seaW, 0);
+    sea.addColorStop(0, "#0a4a5e"); sea.addColorStop(1, "#0e7490");
+    ctx.fillStyle = sea; ctx.fillRect(0, 0, seaW, H);
+    ctx.strokeStyle = "rgba(236,254,255,.75)"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    for (var wv = 0; wv < 3; wv++) {
+      ctx.beginPath();
+      for (var y = -10; y <= H + 10; y += 16) {
+        var xx = seaW - 6 - wv * 17 + Math.sin(y * .045 + time * 2.4 + wv * 1.9) * 5;
+        if (y === -10) ctx.moveTo(xx, y); else ctx.lineTo(xx, y);
+      }
+      ctx.globalAlpha = .85 - wv * .26; ctx.stroke(); ctx.globalAlpha = 1;
+    }
+    var sand = ctx.createLinearGradient(seaW, 0, seaW + 92, 0);
+    sand.addColorStop(0, "#e7c98a"); sand.addColorStop(1, "rgba(231,201,138,0)");
+    ctx.fillStyle = sand; ctx.fillRect(seaW, 0, 92, H);
+    // Anchored longship riding in the surf
+    drawShipShape(seaW * .52, H * .5 + Math.sin(time * 1.4) * 4, Math.PI / 2 + Math.sin(time * .8) * .05, .92, false);
+    // Jungle floor texture: grass tufts, leaves, stones
+    decor.forEach(function (d, i) {
+      var x = seaW + 26 + d.x * (W - seaW - 40), y = d.y * H;
+      if (i % 3 === 0) {
+        ctx.strokeStyle = "rgba(74,222,128," + (.25 + d.a) + ")"; ctx.lineWidth = 2; ctx.lineCap = "round";
+        for (var b = -1; b <= 1; b++) {
+          ctx.beginPath(); ctx.moveTo(x, y);
+          ctx.quadraticCurveTo(x + b * 5, y - 8, x + b * 8 + Math.sin(time * 1.6 + i) * 2, y - 13 - d.r * 3);
+          ctx.stroke();
+        }
+      } else if (i % 3 === 1) {
+        ctx.fillStyle = "rgba(21,101,52," + (.35 + d.a) + ")";
+        ctx.beginPath(); ctx.ellipse(x, y, 9 + d.r * 4, 5 + d.r * 2, d.x * 3, 0, 6.283); ctx.fill();
+      } else {
+        ctx.fillStyle = "rgba(214,211,209," + (.14 + d.a * .5) + ")";
+        ctx.beginPath(); ctx.ellipse(x, y, 3 + d.r * 1.6, 2 + d.r, 0, 0, 6.283); ctx.fill();
+      }
+    });
+    // Worn stone circle at the landing place, ringed with runes
+    ctx.save(); ctx.translate(W / 2, H / 2);
+    ctx.fillStyle = "rgba(120,113,108,.20)";
+    ctx.beginPath(); ctx.arc(0, 0, 96, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(214,211,209,.35)"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 86, 0, 6.283); ctx.stroke();
+    ctx.strokeStyle = "rgba(251,191,36,.5)"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+    for (var ri = 0; ri < 12; ri++) {
+      var ra = ri * Math.PI / 6 + time * .05;
+      var rx = Math.cos(ra) * 104, ry = Math.sin(ra) * 104;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry - 7); ctx.lineTo(rx, ry + 7);
+      ctx.moveTo(rx, ry - 4); ctx.lineTo(rx + Math.cos(ra) * 6, ry - 8);
+      ctx.moveTo(rx, ry + 1); ctx.lineTo(rx + Math.cos(ra) * 6, ry - 3);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // Palms framing the clearing
+    drawPalm(seaW + 52, 66, 1.05, 1);
+    drawPalm(W - 42, 78, 1.15, -1);
+    drawPalm(W - 56, H - 26, 1.0, -1);
+    drawPalm(seaW + 66, H - 18, .9, 1);
+    drawPalm(W * .62, 44, .8, -1);
+    // Torch ring
+    drawTorch(W / 2 - 128, H / 2 - 96); drawTorch(W / 2 + 128, H / 2 - 96);
+    drawTorch(W / 2 - 128, H / 2 + 108); drawTorch(W / 2 + 128, H / 2 + 108);
+    // Vine-and-timber boundary
+    ctx.lineWidth = 9; ctx.strokeStyle = "#3f2a16";
+    ctx.strokeRect(5, 5, W - 10, H - 10);
+    ctx.lineWidth = 3; ctx.strokeStyle = "rgba(74,222,128,.5)";
+    ctx.setLineDash([22, 16]); ctx.lineDashOffset = time * 18;
+    ctx.strokeRect(12, 12, W - 24, H - 24); ctx.setLineDash([]);
   }
   function drawObstacles() {
-    obstacles.forEach(function (b) {
+    obstacles.forEach(function (b, idx) {
       ctx.fillStyle = "rgba(0,0,0,.45)";
       rr(b.x + 5, b.y + 8, b.w, b.h, 12); ctx.fill();
+      if (phase === "sea") {
+        // Reef rock / tiny islet with foam
+        ctx.strokeStyle = "rgba(236,254,255," + (.4 + Math.sin(time * 2.6 + idx) * .18) + ")";
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.ellipse(b.x + b.w / 2, b.y + b.h / 2, b.w * .62, b.h * .58, 0, 0, 6.283); ctx.stroke();
+        var rg2 = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
+        rg2.addColorStop(0, "#78716c"); rg2.addColorStop(.6, "#57534e"); rg2.addColorStop(1, "#3f3a36");
+        ctx.fillStyle = rg2;
+        ctx.beginPath();
+        ctx.moveTo(b.x + 6, b.y + b.h * .72);
+        ctx.lineTo(b.x + b.w * .22, b.y + 8);
+        ctx.lineTo(b.x + b.w * .58, b.y + 2);
+        ctx.lineTo(b.x + b.w - 6, b.y + b.h * .4);
+        ctx.lineTo(b.x + b.w * .8, b.y + b.h - 6);
+        ctx.lineTo(b.x + b.w * .3, b.y + b.h - 4);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = "rgba(231,229,228,.4)"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = "rgba(21,128,61,.75)";
+        ctx.beginPath(); ctx.ellipse(b.x + b.w * .45, b.y + 12, b.w * .3, 9, -.2, 0, 6.283); ctx.fill();
+        if (b.h > 70) drawPalm(b.x + b.w * .55, b.y + 26, .72, idx % 2 ? -1 : 1);
+        return;
+      }
+      // Mossy stone ruin block with carved glyphs
       var g = ctx.createLinearGradient(b.x, b.y, b.x, b.y + b.h);
-      g.addColorStop(0, "#1e3a56"); g.addColorStop(.5, "#142a42"); g.addColorStop(1, "#0d1f33");
-      ctx.fillStyle = g; rr(b.x, b.y, b.w, b.h, 12); ctx.fill();
-      ctx.strokeStyle = "rgba(94,234,212,.4)"; ctx.lineWidth = 2;
-      rr(b.x, b.y, b.w, b.h, 12); ctx.stroke();
-      ctx.strokeStyle = "rgba(255,255,255,.10)"; ctx.lineWidth = 1.5;
-      rr(b.x + 7, b.y + 7, b.w - 14, b.h - 14, 8); ctx.stroke();
-      // Glowing core
+      g.addColorStop(0, "#8d8577"); g.addColorStop(.5, "#6f675a"); g.addColorStop(1, "#4f483e");
+      ctx.fillStyle = g; rr(b.x, b.y, b.w, b.h, 10); ctx.fill();
+      ctx.strokeStyle = "rgba(41,37,36,.85)"; ctx.lineWidth = 2.4;
+      rr(b.x, b.y, b.w, b.h, 10); ctx.stroke();
+      ctx.strokeStyle = "rgba(41,37,36,.4)"; ctx.lineWidth = 1.6;
+      var rows = Math.max(2, Math.floor(b.h / 34));
+      for (var rI = 1; rI < rows; rI++) {
+        ctx.beginPath(); ctx.moveTo(b.x + 5, b.y + b.h * rI / rows); ctx.lineTo(b.x + b.w - 5, b.y + b.h * rI / rows); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(b.x + b.w / 2, b.y + 5); ctx.lineTo(b.x + b.w / 2, b.y + b.h - 5); ctx.stroke();
+      // Carved sun glyph
       var cx = b.x + b.w / 2, cy = b.y + b.h / 2;
-      var pulse = .5 + Math.sin(time * 2.4 + cx) * .25;
-      ctx.fillStyle = "rgba(34,211,238," + pulse + ")";
-      ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
-      ctx.fillRect(-6, -6, 12, 12); ctx.restore();
+      ctx.strokeStyle = "rgba(251,191,36,.75)"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(cx, cy, 11, 0, 6.283); ctx.stroke();
+      for (var gi = 0; gi < 8; gi++) {
+        var ga = gi * Math.PI / 4;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(ga) * 14, cy + Math.sin(ga) * 14);
+        ctx.lineTo(cx + Math.cos(ga) * 19, cy + Math.sin(ga) * 19);
+        ctx.stroke();
+      }
+      // Moss and vines
+      ctx.fillStyle = "rgba(22,101,52,.8)";
+      ctx.beginPath(); ctx.ellipse(b.x + b.w * .24, b.y + 7, b.w * .3, 9, .15, 0, 6.283); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(b.x + b.w * .78, b.y + b.h - 6, b.w * .26, 8, -.1, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(34,197,94,.65)"; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(b.x + 10, b.y + 4);
+      ctx.quadraticCurveTo(b.x + 4, b.y + b.h * .5, b.x + 12, b.y + b.h - 8); ctx.stroke();
+      drawTorch(b.x + b.w - 4, b.y + 16);
     });
   }
   function drawPortal(p) {
     var prog = 1 - p.t / .75;
     ctx.save(); ctx.translate(p.x, p.y);
-    ctx.strokeStyle = p.type === "bat" ? "rgba(167,139,250,.9)" : "rgba(251,191,36,.95)";
+    ctx.strokeStyle = p.type === "bat" ? "rgba(45,212,191,.95)" : "rgba(251,191,36,.95)";
     ctx.lineWidth = 3;
     ctx.setLineDash([10, 8]); ctx.lineDashOffset = -time * 60;
     ctx.beginPath(); ctx.arc(0, 0, 14 + prog * 20, 0, 6.283); ctx.stroke();
     ctx.setLineDash([]);
     ctx.fillStyle = "rgba(255,255,255," + (.35 + prog * .6) + ")";
-    ctx.font = "800 20px Oxanium, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "800 20px Cinzel, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.fillText("!", 0, 1);
     ctx.restore();
   }
   function drawPickup(p) {
     if (p.life < 2.5 && Math.floor(time * 8) % 2 === 0) return; // blink before expiring
     var bob = Math.sin(p.t * 4) * 4;
-    var colors = { health: "#34d399", weapon: "#22d3ee", shield: "#38bdf8" };
+    var colors = { health: "#34d399", weapon: "#fbbf24", shield: "#5eead4" };
     var c = colors[p.kind];
     ctx.save(); ctx.translate(p.x, p.y + bob);
     var rg = ctx.createRadialGradient(0, 0, 0, 0, 0, 42);
@@ -1100,7 +1458,7 @@
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
     ctx.closePath();
-    ctx.fillStyle = "#0a1c30"; ctx.fill();
+    ctx.fillStyle = "#3b2413"; ctx.fill();
     ctx.strokeStyle = c; ctx.lineWidth = 2.5; ctx.stroke();
     ctx.fillStyle = c; ctx.strokeStyle = c;
     if (p.kind === "health") {
@@ -1118,122 +1476,56 @@
     }
     ctx.restore();
   }
-  function drawPlayer() {
-    if (state === "gameover") return;
-    var p = player;
-    ctx.save(); ctx.translate(p.x, p.y);
-    // Shadow
-    ctx.fillStyle = "rgba(0,0,0,.42)";
-    ctx.beginPath(); ctx.ellipse(0, 17, 23, 8.5, 0, 0, 6.283); ctx.fill();
-    var blink = p.invuln > 0 && Math.floor(time * 18) % 2 === 0 && state === "playing";
-    ctx.globalAlpha = blink ? .35 : 1;
-    // Shield
-    if (p.shield > 0) {
-      ctx.strokeStyle = "rgba(56,189,248," + (.55 + Math.sin(time * 5) * .25) + ")";
-      ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]); ctx.lineDashOffset = -time * 40;
-      ctx.beginPath(); ctx.arc(2, 0, 36, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
-    }
-    ctx.rotate(p.aim); // local +x = aim direction; the soldier and rifle face the aim
-    var moving = p.thrust > .08 && state === "playing";
-    var step = moving ? Math.sin(p.walkPhase || 0) * 7 : 0;
-    var bob = moving ? Math.abs(Math.sin(p.walkPhase || 0)) * 1.6 : Math.sin(time * 2.2) * .7;
-    ctx.translate(0, bob * .35);
-
-    // Legs and boots (animated stride under the torso)
-    ctx.lineCap = "round";
-    [[-13, step], [13, -step]].forEach(function (leg) {
-      var hipY = leg[0] * .55, bootX = -8 + leg[1], bootY = leg[0];
-      ctx.strokeStyle = "#1e3a4c"; ctx.lineWidth = 8.5;
-      ctx.beginPath(); ctx.moveTo(-3, hipY); ctx.lineTo(bootX - 3, bootY); ctx.stroke();
-      ctx.fillStyle = "#0b1622";
-      rr(bootX - 6, bootY - 4.2, 15, 8.4, 3.5); ctx.fill();
-      ctx.strokeStyle = "rgba(103,232,249,.45)"; ctx.lineWidth = 1.4;
-      rr(bootX - 6, bootY - 4.2, 15, 8.4, 3.5); ctx.stroke();
-      ctx.fillStyle = "#f59e0b"; ctx.fillRect(bootX + 6, bootY - 4.2, 3, 8.4); // boot toe cap
-    });
-
-    // Backpack
-    var bp = ctx.createLinearGradient(-21, 0, -9, 0);
-    bp.addColorStop(0, "#0c2438"); bp.addColorStop(1, "#16405e");
-    ctx.fillStyle = bp; rr(-21, -11, 13, 22, 5); ctx.fill();
-    ctx.strokeStyle = "rgba(103,232,249,.5)"; ctx.lineWidth = 1.6;
-    rr(-21, -11, 13, 22, 5); ctx.stroke();
-    ctx.fillStyle = "rgba(52,211,153," + (.55 + Math.sin(time * 4) * .35) + ")";
-    ctx.fillRect(-18.5, -7, 3, 14); // backpack power strip
-
-    // Torso: armored vest
-    var tg2 = ctx.createRadialGradient(-4, -6, 3, 0, 0, 22);
-    tg2.addColorStop(0, "#2b6f8e"); tg2.addColorStop(.55, "#17536e"); tg2.addColorStop(1, "#0c3247");
-    ctx.fillStyle = tg2;
-    ctx.beginPath(); ctx.ellipse(0, 0, 16.5, 15.5, 0, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = "rgba(165,243,252,.65)"; ctx.lineWidth = 1.8; ctx.stroke();
-    // Chest plate
-    var cp = ctx.createLinearGradient(-6, -12, 12, 12);
-    cp.addColorStop(0, "#3d8cae"); cp.addColorStop(1, "#1b5a78");
-    ctx.fillStyle = cp;
-    ctx.beginPath(); ctx.ellipse(4, 0, 11, 12, 0, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = "rgba(8,47,73,.8)"; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.strokeStyle = "rgba(8,47,73,.55)"; ctx.lineWidth = 2.4; // vest straps
-    ctx.beginPath(); ctx.moveTo(-2, -11); ctx.lineTo(6, 11); ctx.moveTo(-2, 11); ctx.lineTo(6, -11); ctx.stroke();
-    ctx.fillStyle = "#fbbf24"; // chest light
-    ctx.beginPath(); ctx.arc(9, 0, 2.6, 0, 6.283); ctx.fill();
-
-    // Shoulder pauldrons
-    [-14.5, 14.5].forEach(function (sy) {
-      var sg = ctx.createRadialGradient(3, sy - 3, 2, 6, sy, 9);
-      sg.addColorStop(0, "#7dd3fc"); sg.addColorStop(.5, "#1d6d8f"); sg.addColorStop(1, "#0e3d55");
-      ctx.fillStyle = sg;
-      ctx.beginPath(); ctx.arc(6, sy, 8, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = "rgba(251,191,36,.8)"; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.arc(6, sy, 8, sy < 0 ? 2.6 : -2.6, sy < 0 ? 4.4 : -4.4, sy > 0); ctx.stroke();
-    });
-
-    // Arms reaching to the rifle (rifle axis sits at y = 6, on the right shoulder line)
-    ctx.strokeStyle = "#17536e"; ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.moveTo(6, -14); ctx.lineTo(17, -13); ctx.lineTo(30, 3); ctx.stroke(); // left arm to foregrip
-    ctx.beginPath(); ctx.moveTo(6, 14); ctx.lineTo(12, 18); ctx.lineTo(17, 9); ctx.stroke();   // right arm to grip
-    ctx.strokeStyle = "rgba(125,211,252,.5)"; ctx.lineWidth = 2; // sleeve trim
-    ctx.beginPath(); ctx.moveTo(24, -5); ctx.lineTo(30, 3); ctx.stroke();
-
-    // Rifle (kicks back briefly on each shot)
+  function drawRuneRifle(p) {
+    // Fantasy rune-rifle: wooden stock, bronze barrel, glowing runes. Muzzle at (48, 6).
     var kick = p.muzzle > 0 ? -Math.min(3.2, p.muzzle * 46) : 0;
     ctx.save(); ctx.translate(kick, 0);
-    ctx.fillStyle = "#31465c"; rr(-4, 2.2, 13, 7.6, 3); ctx.fill();            // stock
+    ctx.fillStyle = "#6b421f"; rr(-6, 2.2, 15, 7.6, 3); ctx.fill();              // wooden stock
+    ctx.strokeStyle = "#3f2712"; ctx.lineWidth = 1.2; rr(-6, 2.2, 15, 7.6, 3); ctx.stroke();
+    ctx.strokeStyle = "rgba(63,39,18,.7)";
+    ctx.beginPath(); ctx.moveTo(-4, 4.4); ctx.lineTo(7, 4.4); ctx.moveTo(-4, 7.6); ctx.lineTo(7, 7.6); ctx.stroke();
     var rg2 = ctx.createLinearGradient(0, 1, 0, 11);
-    rg2.addColorStop(0, "#5d7d99"); rg2.addColorStop(.5, "#38536e"); rg2.addColorStop(1, "#22394f");
-    ctx.fillStyle = rg2; rr(7, 1.2, 21, 9.8, 2.5); ctx.fill();                // receiver
-    ctx.strokeStyle = "rgba(165,243,252,.55)"; ctx.lineWidth = 1.3;
+    rg2.addColorStop(0, "#b45309"); rg2.addColorStop(.5, "#92400e"); rg2.addColorStop(1, "#5b2c0c");
+    ctx.fillStyle = rg2; rr(7, 1.2, 21, 9.8, 2.5); ctx.fill();                    // bronze receiver
+    ctx.strokeStyle = "rgba(253,230,138,.65)"; ctx.lineWidth = 1.3;
     rr(7, 1.2, 21, 9.8, 2.5); ctx.stroke();
-    ctx.fillStyle = "#f59e0b"; ctx.fillRect(10, 8.8, 15, 2.2);                 // amber stripe
-    ctx.fillStyle = "#1d3049";                                                 // magazine
+    // Glowing runes engraved on the receiver
+    ctx.strokeStyle = p.weapon >= 4 ? "#fde68a" : "#5eead4"; ctx.lineWidth = 1.7; ctx.lineCap = "round";
+    [12, 18, 24].forEach(function (rx) {
+      ctx.beginPath();
+      ctx.moveTo(rx, 3); ctx.lineTo(rx, 9);
+      ctx.moveTo(rx, 3.6); ctx.lineTo(rx + 3.4, 1.8);
+      ctx.moveTo(rx, 6.4); ctx.lineTo(rx + 3.4, 4.8);
+      ctx.stroke();
+    });
+    ctx.fillStyle = "#3f2712";                                                     // powder horn / magazine
     ctx.beginPath(); ctx.moveTo(17, 10); ctx.lineTo(22.5, 10); ctx.lineTo(24.5, 19); ctx.lineTo(19.5, 19.5); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "rgba(103,232,249,.4)"; ctx.lineWidth = 1.2; ctx.stroke();
-    ctx.fillStyle = "#1d3049";                                                 // pistol grip
+    ctx.strokeStyle = "rgba(251,191,36,.6)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = "#4a2c14";                                                     // grip
     ctx.beginPath(); ctx.moveTo(12, 10); ctx.lineTo(16, 10); ctx.lineTo(14.5, 16.5); ctx.lineTo(11, 15.5); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = "#0d1826"; rr(18, -1.6, 7, 3.4, 1.6); ctx.fill();          // sight housing
-    ctx.fillStyle = "#67e8f9"; ctx.beginPath(); ctx.arc(23.5, .1, 1.5, 0, 6.283); ctx.fill(); // sight dot
-    ctx.fillStyle = "#46637f"; rr(27, 3.5, 16, 5, 2.2); ctx.fill();            // barrel
-    // Energy coils along the barrel (more of them as the weapon levels up)
-    ctx.strokeStyle = p.weapon >= 4 ? "rgba(251,191,36,.95)" : "rgba(34,211,238,.9)";
-    ctx.lineWidth = 2.8;
+    ctx.fillStyle = "#292524"; rr(18, -1.6, 7, 3.4, 1.6); ctx.fill();              // sight housing
+    ctx.fillStyle = "#fbbf24"; ctx.beginPath(); ctx.arc(23.5, .1, 1.5, 0, 6.283); ctx.fill();
+    var bg2 = ctx.createLinearGradient(0, 3, 0, 9);
+    bg2.addColorStop(0, "#78716c"); bg2.addColorStop(.5, "#44403c"); bg2.addColorStop(1, "#292524");
+    ctx.fillStyle = bg2; rr(27, 3.5, 16, 5, 2.2); ctx.fill();                      // iron barrel
+    ctx.strokeStyle = p.weapon >= 4 ? "rgba(251,191,36,.95)" : "rgba(45,212,191,.95)";
+    ctx.lineWidth = 2.8;                                                           // rune bands (more per level)
     for (var ci = 0; ci < 1 + p.weapon; ci++) {
       var cxp = 29.5 + ci * 2.9;
       ctx.beginPath(); ctx.moveTo(cxp, 2.8); ctx.lineTo(cxp, 9.2); ctx.stroke();
     }
-    ctx.fillStyle = "#22394f"; rr(42, 2.4, 6.5, 7.2, 2); ctx.fill();           // muzzle brake
-    ctx.strokeStyle = "rgba(251,191,36,.75)"; ctx.lineWidth = 1.3;
+    ctx.fillStyle = "#92400e"; rr(42, 2.4, 6.5, 7.2, 2); ctx.fill();               // bronze muzzle
+    ctx.strokeStyle = "rgba(253,230,138,.8)"; ctx.lineWidth = 1.3;
     rr(42, 2.4, 6.5, 7.2, 2); ctx.stroke();
-    ctx.fillStyle = "#050b14"; ctx.fillRect(46.8, 4.6, 1.8, 2.8);              // muzzle opening
-
-    // Muzzle flash
+    ctx.fillStyle = "#1c0f04"; ctx.fillRect(46.8, 4.6, 1.8, 2.8);
     if (p.muzzle > 0) {
       var fl = 13 + Math.random() * 11, mx = 49, my = 6;
       var glow = ctx.createRadialGradient(mx, my, 0, mx, my, fl + 12);
-      glow.addColorStop(0, "rgba(255,240,180,.85)"); glow.addColorStop(.45, "rgba(251,146,60,.5)"); glow.addColorStop(1, "rgba(251,146,60,0)");
+      glow.addColorStop(0, "rgba(255,240,180,.9)"); glow.addColorStop(.45, "rgba(251,146,60,.55)"); glow.addColorStop(1, "rgba(251,146,60,0)");
       ctx.fillStyle = glow;
       ctx.beginPath(); ctx.arc(mx, my, fl + 12, 0, 6.283); ctx.fill();
       ctx.fillStyle = "#fbbf24";
-      ctx.beginPath(); // star-shaped flash pointing down-range
+      ctx.beginPath();
       ctx.moveTo(mx - 2, my - 3.4);
       ctx.lineTo(mx + fl * .45, my - 7.5 - Math.random() * 3);
       ctx.lineTo(mx + fl * .55, my - 2.2);
@@ -1245,37 +1537,243 @@
       ctx.fillStyle = "#fff7ed";
       ctx.beginPath(); ctx.ellipse(mx + fl * .3, my, fl * .34, 2.6, 0, 0, 6.283); ctx.fill();
     }
-    ctx.restore(); // rifle
+    ctx.restore();
+    return kick;
+  }
+  function drawVikingFigure(p, withRifle) {
+    // Local +x = aim direction. Original Viking explorer, seen from above-front.
+    var moving = p.thrust > .08 && state === "playing";
+    var step = moving ? Math.sin(p.walkPhase || 0) * 7 : 0;
+    var bob = moving ? Math.abs(Math.sin(p.walkPhase || 0)) * 1.6 : Math.sin(time * 2.2) * .7;
+    ctx.translate(0, bob * .35);
+    var sway = Math.sin(time * 3.1) * 2.4 - p.thrust * 5;
 
-    // Gloved hands gripping the rifle (drawn over it)
-    [[30 + kick, 5.2], [15.5 + kick, 9.8]].forEach(function (hand) {
-      ctx.fillStyle = "#2b6f8e";
-      ctx.beginPath(); ctx.arc(hand[0], hand[1], 3.7, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = "rgba(224,242,254,.75)"; ctx.lineWidth = 1.2; ctx.stroke();
-      ctx.fillStyle = "#f59e0b";
-      ctx.beginPath(); ctx.arc(hand[0], hand[1], 1.3, 0, 6.283); ctx.fill();
+    // Flowing crimson cloak behind him
+    var cg = ctx.createLinearGradient(-34, 0, -4, 0);
+    cg.addColorStop(0, "#7f1d1d"); cg.addColorStop(1, "#991b1b");
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.moveTo(-6, -13);
+    ctx.quadraticCurveTo(-26, -17 + sway, -36, -6 + sway * 1.6);
+    ctx.quadraticCurveTo(-30, 2 + sway, -37, 10 + sway * 1.4);
+    ctx.quadraticCurveTo(-24, 17 + sway, -6, 13);
+    ctx.quadraticCurveTo(-11, 0, -6, -13);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(251,191,36,.75)"; ctx.lineWidth = 1.8; ctx.stroke();
+    ctx.strokeStyle = "rgba(94,234,212,.8)"; ctx.lineWidth = 1.6; ctx.lineCap = "round";
+    [[-24, -6], [-28, 3], [-21, 8]].forEach(function (rune) {   // runes woven into the cloak
+      ctx.beginPath();
+      ctx.moveTo(rune[0], rune[1] - 4); ctx.lineTo(rune[0], rune[1] + 4);
+      ctx.moveTo(rune[0], rune[1] - 3); ctx.lineTo(rune[0] + 4, rune[1] - 5.5);
+      ctx.moveTo(rune[0], rune[1] + .5); ctx.lineTo(rune[0] + 4, rune[1] - 2);
+      ctx.stroke();
     });
 
-    // Helmeted head with visor, facing the aim direction
+    // Legs: leather trousers, fur-trimmed boots
+    ctx.lineCap = "round";
+    [[-13, step], [13, -step]].forEach(function (leg) {
+      var hipY = leg[0] * .55, bootX = -8 + leg[1], bootY = leg[0];
+      ctx.strokeStyle = "#4a3220"; ctx.lineWidth = 8.5;
+      ctx.beginPath(); ctx.moveTo(-3, hipY); ctx.lineTo(bootX - 3, bootY); ctx.stroke();
+      ctx.strokeStyle = "rgba(214,183,140,.85)"; ctx.lineWidth = 3;   // fur wrap
+      ctx.beginPath(); ctx.moveTo(bootX - 5, bootY - 3); ctx.lineTo(bootX - 2, bootY + 3); ctx.stroke();
+      ctx.fillStyle = "#2f1c0c";
+      rr(bootX - 6, bootY - 4.2, 15, 8.4, 3.5); ctx.fill();
+      ctx.strokeStyle = "rgba(251,191,36,.45)"; ctx.lineWidth = 1.3;
+      rr(bootX - 6, bootY - 4.2, 15, 8.4, 3.5); ctx.stroke();
+    });
+
+    // Round shield slung on his back (painted quarters, bronze boss)
+    ctx.save(); ctx.translate(-13, -13); ctx.rotate(-.35);
+    for (var q = 0; q < 4; q++) {
+      ctx.fillStyle = q % 2 ? "#e7e5e4" : "#b91c1c";
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.arc(0, 0, 15, q * Math.PI / 2, (q + 1) * Math.PI / 2);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = "#92400e"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 15, 0, 6.283); ctx.stroke();
+    ctx.strokeStyle = "rgba(69,26,3,.55)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(-15, 0); ctx.lineTo(15, 0); ctx.moveTo(0, -15); ctx.lineTo(0, 15); ctx.stroke();
+    var boss = ctx.createRadialGradient(-2, -2, 1, 0, 0, 6);
+    boss.addColorStop(0, "#fde68a"); boss.addColorStop(1, "#92400e");
+    ctx.fillStyle = boss; ctx.beginPath(); ctx.arc(0, 0, 5.4, 0, 6.283); ctx.fill();
+    ctx.restore();
+
+    // Torso: fur-and-leather armor
+    var tg2 = ctx.createRadialGradient(-4, -6, 3, 0, 0, 22);
+    tg2.addColorStop(0, "#8a5a2b"); tg2.addColorStop(.55, "#6b421f"); tg2.addColorStop(1, "#452a12");
+    ctx.fillStyle = tg2;
+    ctx.beginPath(); ctx.ellipse(0, 0, 16.5, 15.5, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(253,230,138,.55)"; ctx.lineWidth = 1.8; ctx.stroke();
+    var cp = ctx.createLinearGradient(-6, -12, 12, 12);
+    cp.addColorStop(0, "#a4713a"); cp.addColorStop(1, "#71461f");
+    ctx.fillStyle = cp;
+    ctx.beginPath(); ctx.ellipse(4, 0, 11, 12, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(47,28,12,.85)"; ctx.lineWidth = 1.4; ctx.stroke();
+    ctx.strokeStyle = "rgba(47,28,12,.75)"; ctx.lineWidth = 3;      // crossed leather straps
+    ctx.beginPath(); ctx.moveTo(-2, -11); ctx.lineTo(6, 11); ctx.moveTo(-2, 11); ctx.lineTo(6, -11); ctx.stroke();
+    ctx.strokeStyle = "rgba(94,234,212,.9)"; ctx.lineWidth = 1.7;   // glowing rune on the chest
+    ctx.beginPath();
+    ctx.moveTo(8, -5); ctx.lineTo(8, 5);
+    ctx.moveTo(8, -4); ctx.lineTo(12, -7);
+    ctx.moveTo(8, 0); ctx.lineTo(12, -3);
+    ctx.stroke();
+    // Shaggy fur collar
+    ctx.fillStyle = "#d6b78c";
+    for (var fi = 0; fi < 9; fi++) {
+      var fa = -2.5 + fi * .62;
+      ctx.beginPath();
+      ctx.ellipse(Math.cos(fa) * 13.5, Math.sin(fa) * 13, 5.4, 3.8, fa, 0, 6.283);
+      ctx.fill();
+    }
+    ctx.fillStyle = "#fbbf24";                                      // bronze brooch
+    ctx.beginPath(); ctx.arc(10, -8, 3, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "#92400e"; ctx.lineWidth = 1.2; ctx.stroke();
+
+    // Earned sword sheathed at his hip
+    if (currentSword >= 0 && swordsUnlocked[currentSword]) {
+      ctx.save(); ctx.translate(-4, -17); ctx.rotate(-.5);
+      ctx.fillStyle = "#3f2712"; rr(-16, -2.6, 20, 5.2, 2.4); ctx.fill();
+      ctx.strokeStyle = SWORDS[currentSword].color; ctx.lineWidth = 2;
+      rr(-16, -2.6, 20, 5.2, 2.4); ctx.stroke();
+      ctx.fillStyle = SWORDS[currentSword].color; rr(4, -3.4, 7, 6.8, 2); ctx.fill();
+      ctx.restore();
+    }
+
+    // Fur pauldrons
+    [-14.5, 14.5].forEach(function (sy) {
+      var sg = ctx.createRadialGradient(3, sy - 3, 2, 6, sy, 9);
+      sg.addColorStop(0, "#c9a26b"); sg.addColorStop(.55, "#8a5a2b"); sg.addColorStop(1, "#54350f");
+      ctx.fillStyle = sg;
+      ctx.beginPath(); ctx.arc(6, sy, 8, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(251,191,36,.8)"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(6, sy, 8, sy < 0 ? 2.6 : -2.6, sy < 0 ? 4.4 : -4.4, sy > 0); ctx.stroke();
+    });
+
+    // Arms reaching to the rune-rifle (axis at y = 6)
+    ctx.strokeStyle = "#6b421f"; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.moveTo(6, -14); ctx.lineTo(17, -13); ctx.lineTo(30, 3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(6, 14); ctx.lineTo(12, 18); ctx.lineTo(17, 9); ctx.stroke();
+    ctx.strokeStyle = "rgba(214,183,140,.9)"; ctx.lineWidth = 3;   // fur cuffs
+    ctx.beginPath(); ctx.moveTo(24, -5); ctx.lineTo(30, 3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(13.5, 14); ctx.lineTo(17, 9); ctx.stroke();
+
+    var kick = 0;
+    if (withRifle) kick = drawRuneRifle(p);
+
+    // Hands gripping the rifle
+    [[30 + kick, 5.2], [15.5 + kick, 9.8]].forEach(function (hand) {
+      ctx.fillStyle = "#e8b08a";
+      ctx.beginPath(); ctx.arc(hand[0], hand[1], 3.7, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(120,72,30,.8)"; ctx.lineWidth = 1.2; ctx.stroke();
+    });
+
+    // Head: braided auburn hair, braided beard, bronze circlet
+    // Back braid
+    ctx.strokeStyle = "#9a3412"; ctx.lineWidth = 5; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-8, 0);
+    ctx.quadraticCurveTo(-17, sway * .8, -21, 3 + sway); ctx.stroke();
+    ctx.fillStyle = "#fbbf24";
+    ctx.beginPath(); ctx.arc(-21, 3 + sway, 2.2, 0, 6.283); ctx.fill();
+    // Face
     var hg = ctx.createRadialGradient(-3, -5, 2, 0, 0, 13);
-    hg.addColorStop(0, "#a5f3fc"); hg.addColorStop(.4, "#2b7ea3"); hg.addColorStop(1, "#11455e");
+    hg.addColorStop(0, "#f2c49b"); hg.addColorStop(.6, "#e8b08a"); hg.addColorStop(1, "#c98a5e");
     ctx.fillStyle = hg;
     ctx.beginPath(); ctx.arc(0, 0, 10.6, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = "rgba(224,242,254,.8)"; ctx.lineWidth = 1.7; ctx.stroke();
-    ctx.fillStyle = "#f59e0b"; // helmet stripe
-    ctx.beginPath(); ctx.ellipse(-1, 0, 9.4, 2.5, 0, 0, 6.283); ctx.fill();
-    ctx.fillStyle = "#0a1a29"; // visor
-    ctx.beginPath(); ctx.ellipse(6.4, 0, 4.6, 7.6, 0, 0, 6.283); ctx.fill();
-    ctx.strokeStyle = "rgba(103,232,249,.85)"; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = "rgba(165,243,252,.9)"; // visor shine / eyes
-    ctx.beginPath(); ctx.ellipse(8.2, -3, 1.7, 2.6, .25, 0, 6.283); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(8.2, 3, 1.7, 2.6, -.25, 0, 6.283); ctx.fill();
-    [-10.2, 10.2].forEach(function (ey) { // ear covers
-      ctx.fillStyle = "#0e3d55";
-      ctx.beginPath(); ctx.arc(-1.5, ey, 3.6, 0, 6.283); ctx.fill();
-      ctx.strokeStyle = "rgba(103,232,249,.55)"; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.strokeStyle = "rgba(120,72,30,.7)"; ctx.lineWidth = 1.4; ctx.stroke();
+    // Beard framing the jaw (front + sides), split into two braids
+    ctx.fillStyle = "#9a3412";
+    ctx.beginPath(); ctx.ellipse(6.2, 0, 5.6, 9.6, 0, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#e8b08a";
+    ctx.beginPath(); ctx.ellipse(4.6, 0, 4.6, 6.4, 0, 0, 6.283); ctx.fill();
+    [-8.6, 8.6].forEach(function (by) {
+      ctx.strokeStyle = "#9a3412"; ctx.lineWidth = 4.4;
+      ctx.beginPath(); ctx.moveTo(3, by * .72);
+      ctx.quadraticCurveTo(8, by, 11, by * 1.04); ctx.stroke();
+      ctx.strokeStyle = "rgba(69,26,3,.65)"; ctx.lineWidth = 1.4;
+      ctx.beginPath(); ctx.moveTo(6, by * .88); ctx.lineTo(8.4, by * 1.02); ctx.stroke();
+      ctx.fillStyle = "#5eead4";
+      ctx.beginPath(); ctx.arc(11.4, by * 1.05, 1.9, 0, 6.283); ctx.fill();
     });
+    // Hair cap swept back
+    ctx.fillStyle = "#b45309";
+    ctx.beginPath(); ctx.ellipse(-3.4, 0, 8.2, 10.4, 0, Math.PI * .52, Math.PI * 1.48); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-4.6, 0, 6.4, 10.8, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(69,26,3,.5)"; ctx.lineWidth = 1.3;
+    [-6, -2, 2, 6].forEach(function (hy) {
+      ctx.beginPath(); ctx.moveTo(-10.4, hy); ctx.quadraticCurveTo(-5, hy * 1.12, 1.5, hy * .92); ctx.stroke();
+    });
+    // Bronze circlet
+    ctx.strokeStyle = "#d97706"; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.ellipse(-.6, 0, 9.8, 10.2, 0, Math.PI * .62, Math.PI * 1.38); ctx.stroke();
+    ctx.strokeStyle = "rgba(253,230,138,.9)"; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.ellipse(-.6, 0, 9.8, 10.2, 0, Math.PI * .78, Math.PI * 1.22); ctx.stroke();
+    // Eyes and brow, looking down the aim
+    ctx.strokeStyle = "#7c2d12"; ctx.lineWidth = 2; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(7.6, -5.4); ctx.lineTo(9.4, -3.4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(7.6, 5.4); ctx.lineTo(9.4, 3.4); ctx.stroke();
+    ctx.fillStyle = "#1c1917";
+    ctx.beginPath(); ctx.arc(8.4, -3.1, 1.5, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(8.4, 3.1, 1.5, 0, 6.283); ctx.fill();
+  }
+  function drawPlayer() {
+    if (state === "gameover") return;
+    var p = player;
+    ctx.save(); ctx.translate(p.x, p.y);
+    var blink = p.invuln > 0 && Math.floor(time * 18) % 2 === 0 && state === "playing";
+    ctx.globalAlpha = blink ? .35 : 1;
+    if (p.shield > 0) {
+      ctx.strokeStyle = "rgba(94,234,212," + (.55 + Math.sin(time * 5) * .25) + ")";
+      ctx.lineWidth = 2.5; ctx.setLineDash([12, 8]); ctx.lineDashOffset = -time * 40;
+      ctx.beginPath(); ctx.arc(2, 0, phase === "sea" ? 72 : 38, 0, 6.283); ctx.stroke(); ctx.setLineDash([]);
+    }
+    if (phase === "sea") {
+      // Aboard the longship: hull follows the heading, Viking aims the rune-rifle freely
+      ctx.fillStyle = "rgba(236,254,255,.30)";
+      ctx.beginPath(); ctx.ellipse(0, 12, 74, 30, p.heading, 0, 6.283); ctx.fill();
+      drawShipShape(0, Math.sin(time * 2) * 2.2, p.heading, 1.08, true);
+      ctx.save(); ctx.rotate(p.aim); ctx.scale(.82, .82);
+      drawVikingFigure(p, false);
+      ctx.restore();
+      ctx.save(); ctx.rotate(p.aim);
+      var kickS = drawRuneRifle(p);
+      [[30 + kickS, 5.2], [15.5 + kickS, 9.8]].forEach(function (hand) {
+        ctx.fillStyle = "#e8b08a";
+        ctx.beginPath(); ctx.arc(hand[0], hand[1], 3.7, 0, 6.283); ctx.fill();
+        ctx.strokeStyle = "rgba(120,72,30,.8)"; ctx.lineWidth = 1.2; ctx.stroke();
+      });
+      ctx.restore();
+      ctx.restore();
+      return;
+    }
+    ctx.fillStyle = "rgba(0,0,0,.42)";
+    ctx.beginPath(); ctx.ellipse(0, 17, 25, 9, 0, 0, 6.283); ctx.fill();
+    ctx.rotate(p.aim);
+    drawVikingFigure(p, true);
     ctx.restore();
+  }
+  function drawSlashes() {
+    slashes.forEach(function (sl) {
+      var prog = 1 - sl.t / sl.max;
+      var sweep = sl.aim + sl.flip * (prog - .5) * 1.7;
+      ctx.save(); ctx.translate(sl.x, sl.y);
+      ctx.globalAlpha = Math.sin(Math.min(1, prog) * Math.PI) * .95;
+      var g = ctx.createRadialGradient(0, 0, 18, 0, 0, sl.range);
+      g.addColorStop(0, "rgba(255,255,255,0)");
+      g.addColorStop(.72, sl.color + "55");
+      g.addColorStop(1, sl.color + "cc");
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.moveTo(0, 0);
+      ctx.arc(0, 0, sl.range, sweep - sl.arc * .62, sweep + sl.arc * .62);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = sl.color; ctx.lineWidth = 5; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(0, 0, sl.range - 4, sweep - sl.arc * .55, sweep + sl.arc * .55); ctx.stroke();
+      ctx.strokeStyle = "rgba(255,255,255,.95)"; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(0, 0, sl.range - 11, sweep - sl.arc * .42, sweep + sl.arc * .42); ctx.stroke();
+      ctx.restore();
+    });
+    ctx.globalAlpha = 1;
   }
   function drawBat(e) {
     ctx.save(); ctx.translate(e.x, e.y);
@@ -1286,8 +1784,8 @@
     [-1, 1].forEach(function (s) {
       ctx.save(); ctx.scale(s, 1); ctx.rotate(-flap * .55);
       var wg = ctx.createLinearGradient(0, 0, 34, 0);
-      wg.addColorStop(0, e.flash > 0 ? "#ede9fe" : "#5b21b6");
-      wg.addColorStop(1, e.flash > 0 ? "#c4b5fd" : "#2e1065");
+      wg.addColorStop(0, e.flash > 0 ? "#ede9fe" : "#0f766e");
+      wg.addColorStop(1, e.flash > 0 ? "#c4b5fd" : "#134e4a");
       ctx.fillStyle = wg;
       ctx.beginPath();
       ctx.moveTo(4, -4);
@@ -1296,17 +1794,17 @@
       ctx.quadraticCurveTo(20, 2, 18, 10);
       ctx.quadraticCurveTo(10, 4, 4, 8);
       ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = "rgba(196,181,253,.5)"; ctx.lineWidth = 1.4; ctx.stroke();
+      ctx.strokeStyle = "rgba(153,246,228,.5)"; ctx.lineWidth = 1.4; ctx.stroke();
       ctx.restore();
     });
     // Body
     var bg = ctx.createRadialGradient(-3, -5, 2, 0, 0, 17);
-    bg.addColorStop(0, e.flash > 0 ? "#ffffff" : "#7c3aed");
-    bg.addColorStop(1, e.flash > 0 ? "#c4b5fd" : "#3b1478");
+    bg.addColorStop(0, e.flash > 0 ? "#ffffff" : "#14b8a6");
+    bg.addColorStop(1, e.flash > 0 ? "#c4b5fd" : "#115e59");
     ctx.fillStyle = bg;
     ctx.beginPath(); ctx.ellipse(0, 0, 12, 15, 0, 0, 6.283); ctx.fill();
     // Ears
-    ctx.fillStyle = e.flash > 0 ? "#ede9fe" : "#4c1d95";
+    ctx.fillStyle = e.flash > 0 ? "#ede9fe" : "#0d5c52";
     ctx.beginPath(); ctx.moveTo(-9, -10); ctx.lineTo(-12, -21); ctx.lineTo(-3, -14); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(9, -10); ctx.lineTo(12, -21); ctx.lineTo(3, -14); ctx.closePath(); ctx.fill();
     // Eyes and fangs
@@ -1399,7 +1897,7 @@
       var a = Math.atan2(b.vy, b.vx);
       ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(a);
       var g = ctx.createLinearGradient(-16, 0, 8, 0);
-      g.addColorStop(0, "rgba(34,211,238,0)"); g.addColorStop(1, "#a5f3fc");
+      g.addColorStop(0, "rgba(251,191,36,0)"); g.addColorStop(1, b.color || "#fde68a");
       ctx.fillStyle = g; rr(-16, -2.6, 24, 5.2, 2.6); ctx.fill();
       ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(6, 0, 3.4, 0, 6.283); ctx.fill();
       ctx.restore();
@@ -1415,6 +1913,7 @@
 
     enemies.forEach(function (e) { if (e.type === "bat") drawBat(e); else drawWasp(e); });
     drawPlayer();
+    drawSlashes();
 
     particles.forEach(function (p) {
       ctx.globalAlpha = clamp(p.life / p.maxLife, 0, 1);
@@ -1425,9 +1924,9 @@
 
     texts.forEach(function (t) {
       ctx.globalAlpha = clamp(t.life / .8, 0, 1);
-      ctx.font = "800 " + t.size + "px Oxanium, sans-serif";
+      ctx.font = "800 " + t.size + "px Cinzel, sans-serif";
       ctx.textAlign = "center";
-      ctx.lineWidth = 4; ctx.strokeStyle = "rgba(2,8,18,.85)";
+      ctx.lineWidth = 4; ctx.strokeStyle = "rgba(20,12,4,.88)";
       ctx.strokeText(t.str, t.x, t.y);
       ctx.fillStyle = t.color; ctx.fillText(t.str, t.x, t.y);
     });
@@ -1451,13 +1950,26 @@
     $("hp-fill").classList.toggle("low", pct <= 28);
     $("hp-num").textContent = Math.ceil(player.hp);
     $("shield-row").classList.toggle("on", player.shield > 0);
-    $("wave-label").textContent = "WAVE " + wave;
+    $("wave-label").textContent = "LEVEL " + wave;
+    $("territory-label").textContent = (phase === "sea" ? "⛵ Sailing to " : "⚑ ") + territoryName(wave);
     var left = enemies.length + portals.length + spawnQueue;
-    $("enemies-label").textContent = waveState === "intermission" ? "AREA CLEAR" : "ENEMIES: " + left;
+    $("enemies-label").textContent = waveState === "intermission" ? "TERRITORY CONQUERED!" : "ENEMIES: " + left;
     $("score").textContent = score.toLocaleString("en-US");
     var mult = 1 + Math.min(4, Math.floor(combo / 6));
     $("combo").textContent = combo >= 3 ? "COMBO ×" + mult + " · " + combo : "";
-    $("weapon-label").innerHTML = "WEAPON <b>Lv. " + player.weapon + "</b> · " + WEAPONS[player.weapon].name;
+    $("weapon-label").innerHTML = "RUNE-RIFLE <b>Lv. " + player.weapon + "</b> · " + WEAPONS[player.weapon].name;
+    var owned = swordsUnlocked.filter(Boolean).length;
+    var sl = $("sword-label");
+    sl.classList.toggle("on", owned > 0);
+    if (owned > 0 && currentSword >= 0) {
+      sl.textContent = "⚔ " + SWORDS[currentSword].name.toUpperCase() + (owned > 1 ? " ⇄" : "");
+      sl.style.color = SWORDS[currentSword].color;
+      sl.style.borderColor = SWORDS[currentSword].color;
+    }
+    $("sword-btn").classList.toggle("on", state === "playing" && owned > 0);
+    $("sail-btn").textContent = phase === "sea" ? "⚓" : "⛵";
+    $("sail-btn").setAttribute("aria-label", phase === "sea" ? "Make landfall" : "Sail the sea");
+    $("sail-btn").title = phase === "sea" ? "Make landfall" : "Sail the sea";
   }
 
   /* ================= Buttons ================= */
@@ -1466,9 +1978,15 @@
     $("mute-btn").textContent = muted ? "🔇" : "🔊";
     $("mute-btn").setAttribute("aria-label", muted ? "Unmute sound" : "Mute sound");
   }
-  $("play-btn").addEventListener("click", startGame);
-  $("retry-btn").addEventListener("click", startGame);
-  $("restart-btn").addEventListener("click", startGame);
+  $("play-btn").addEventListener("click", function () { startGame(false); });
+  $("sail-menu-btn").addEventListener("click", function () { startGame(true); });
+  $("retry-btn").addEventListener("click", function () { startGame(startAtSea); });
+  $("restart-btn").addEventListener("click", function () { startGame(startAtSea); });
+  $("sail-btn").addEventListener("click", togglePhase);
+  $("sword-label").addEventListener("click", function () { initAudio(); cycleSword(); });
+  $("sword-btn").addEventListener("pointerdown", function (e) {
+    e.preventDefault(); e.stopPropagation(); initAudio(); trySlash();
+  });
   $("resume-btn").addEventListener("click", resumeGame);
   $("quit-btn").addEventListener("click", toMenu);
   $("menu-btn").addEventListener("click", toMenu);
@@ -1495,7 +2013,11 @@
     if (state !== "paused") update(dt);
     else { // while paused only the background breathes
       time += dt * .25;
-      if (bannerTimer > 0) { bannerTimer -= dt; if (bannerTimer <= 0) $("banner").classList.remove("show"); }
+      if (bannerTimer > 0) { bannerTimer -= dt;
+        if (bannerTimer <= 0) {
+          if (bannerQueue.length) { var pb = bannerQueue.shift(); banner(pb.title, pb.sub, pb.dur); }
+          else $("banner").classList.remove("show");
+        } }
     }
     draw();
     if (state === "playing" && Math.floor(ts / 250) !== Math.floor((ts - dt * 1000) / 250)) updateHud();

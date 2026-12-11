@@ -245,6 +245,48 @@
     #sword-btn { right: calc(134px + env(safe-area-inset-right,0px)); bottom: calc(108px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); width: 62px; height: 62px; font-size: 9.5px; }
     .btn-sea { font-size: 16px; padding: 12px 24px; min-height: 52px; }
   }
+  /* ---------- Quest bar / shop / victory ---------- */
+  #quest-bar {
+    position:absolute; left:50%; transform:translateX(-50%); z-index:5; display:none;
+    top:calc(86px + env(safe-area-inset-top,0px)); gap:6px; flex-wrap:wrap; justify-content:center;
+    width:min(98vw,1060px); pointer-events:none;
+  }
+  #quest-bar.on { display:flex; }
+  .quest-pill {
+    display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px;
+    background:rgba(9,26,19,.72); border:1px solid rgba(217,164,65,.3); backdrop-filter:blur(6px);
+    font-size:11px; font-weight:800; letter-spacing:.07em; color:#eef3d8; white-space:nowrap;
+  }
+  .quest-pill b { color:#fde68a; font-variant-numeric:tabular-nums; }
+  .quest-pill .gem { color:#67e8f9; } .quest-pill .ally { color:#6ee7b7; }
+  .meter { width:52px; height:7px; border-radius:4px; background:rgba(255,255,255,.14); overflow:hidden; }
+  .meter i { display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,#0ea5a4,#34d399); transition:width .25s; }
+  .meter.army i { background:linear-gradient(90deg,#d97706,#fbbf24); }
+  .meter i.low { background:linear-gradient(90deg,#dc2626,#f97316); }
+  @media (max-width:560px){
+    #quest-bar{ top:calc(122px + env(safe-area-inset-top,0px)); gap:4px; }
+    .quest-pill{ font-size:9.5px; padding:3px 7px; gap:4px; }
+    .meter{ width:34px; }
+  }
+  .shop-panel { width:min(680px,100%); text-align:center; }
+  .shop-panel h2 { margin:0; font-family:Cinzel,serif; font-weight:800; letter-spacing:.1em;
+    font-size:clamp(28px,6vw,44px); color:#fff; text-shadow:0 0 28px rgba(251,191,36,.55); }
+  .shop-sub { color:#f3ead2; margin:6px auto 0; max-width:540px; font-size:14px; line-height:1.45; }
+  #shop-wallet { margin:14px auto 0; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .shop-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px auto 0; max-width:620px; text-align:left; }
+  @media (max-width:560px){ .shop-grid{ grid-template-columns:1fr; } }
+  .shop-item {
+    min-height:64px; padding:11px 14px; border-radius:14px; color:#eef3d8;
+    border:1px solid rgba(217,164,65,.4); background:rgba(10,28,20,.88);
+    display:flex; flex-direction:column; gap:2px; align-items:flex-start;
+  }
+  .shop-item b { font-family:Cinzel,serif; letter-spacing:.05em; font-size:15px; color:#fde68a; }
+  .shop-item span { font-size:12.5px; color:#c4d8b4; line-height:1.35; }
+  .shop-item .cost { color:#fbbf24; font-weight:800; font-size:12.5px; }
+  .shop-item:disabled { opacity:.42; cursor:not-allowed; }
+  .shop-item:not(:disabled):active { transform:scale(.98); }
+  #shop-msg { min-height:20px; margin:12px 0 0; color:#6ee7b7; font-weight:700; letter-spacing:.04em; font-size:13.5px; }
+  .victory-panel h2 { color:#fde68a; text-shadow:0 0 34px rgba(251,191,36,.65); }
   #dmg-flash { position:absolute; inset:0; z-index:3; pointer-events:none; opacity:0;
     background: radial-gradient(ellipse at center, transparent 52%, rgba(220,38,38,.55) 100%); }
 </style>
@@ -278,6 +320,15 @@
     </div>
   </div>
 
+  <div id="quest-bar" aria-label="Voyage status">
+    <span class="quest-pill">🪙 GOLD <b id="q-gold">0</b></span>
+    <span class="quest-pill"><span class="gem">◆</span> DIAMONDS <b id="q-diamonds">0</b></span>
+    <span class="quest-pill">🏆 HOMEWARD TREASURE <b id="q-treasure">0/600</b></span>
+    <span class="quest-pill"><span class="ally">🤝</span> ALLIES <b id="q-allies">0</b></span>
+    <span class="quest-pill">⛵ FLEET <span class="meter"><i id="q-fleet-bar" style="width:100%"></i></span><b id="q-fleet">100</b></span>
+    <span class="quest-pill">⚔ ARMY <span class="meter army"><i id="q-army-bar" style="width:100%"></i></span><b id="q-army">100</b></span>
+  </div>
+
   <div id="banner"><h2 id="banner-title">LEVEL 1</h2><p id="banner-sub">Get ready</p></div>
   <div id="hint">WASD move · Mouse aim and shoot · F sword slash · Q change sword · Shift dash · Esc pause</div>
 
@@ -292,9 +343,10 @@
       <p class="kicker">BEYOND THE KNOWN SEA · A VIKING LEGEND</p>
       <h1 class="title">VINLAND <span class="accent">VOYAGE</span></h1>
       <p class="subtitle">Inspired by the old Norse tales of sailors who crossed the western ocean
-        toward North America: a lone Viking explorer makes landfall on an exotic American coast —
-        jungle, stone ruins and torchlight — with his longship anchored in the surf.
-        Conquer each territory, earn legendary swords, and sail on.</p>
+        toward North America — and by the Popol Vuh: a Viking explorer makes landfall on an exotic
+        American coast of jungle, stone ruins and torchlight. Forge alliances with the Indigenous
+        peoples of these lands, gather gold, diamonds and legendary weapons, protect your fleet
+        and army, defeat the <b>Lords of the Underworld</b> — then sail home with your treasure.</p>
 
       <div class="menu-grid">
         <div class="card">
@@ -307,12 +359,12 @@
           </ul>
         </div>
         <div class="card">
-          <h3>CONQUEST &amp; REWARDS</h3>
+          <h3>ALLIANCES, TREASURE &amp; THE WAY HOME</h3>
           <ul>
-            <li><span class="dot green">⚑</span><span>Clear a level to <b>conquer its territory</b> — Dawn Shore, Sunstone Ruins, the Emerald Coast…</span></li>
-            <li><span class="dot cyan">⛵</span><span>Every third level you <b>sail the sea</b> aboard your longship. The ⛵ button also lets you set sail or make landfall anytime.</span></li>
-            <li><span class="dot amber">⚔</span><span>Earn the <b>Golden Sword</b> (Level 1), <b>Crystal Sword</b> (Level 3) and <b>Emerald Sword</b> (Level 5).</span></li>
-            <li><span class="dot purple">🦇</span><span>Beware <b>jungle bats</b> and <b>armored hornets</b> — on land and at sea.</span></li>
+            <li><span class="dot green">🤝</span><span>Conquer territories to <b>forge alliances</b> — allied warriors fight beside you, heal you and share their wealth.</span></li>
+            <li><span class="dot amber">🪙</span><span>Monsters drop <b>gold and diamonds</b>. Between levels, spend them in the <b>trading post</b> on weapons, repairs and your army.</span></li>
+            <li><span class="dot cyan">⛵</span><span>Guard your <b>fleet</b> at sea and your <b>army</b> on land — if the fleet is lost, there is no voyage home.</span></li>
+            <li><span class="dot purple">💀</span><span>Level 9: descend into the underworld and defeat the <b>Lords of the Underworld</b>. Earn the Golden, Crystal and Emerald Swords on the way (Levels 1, 3, 5).</span></li>
           </ul>
         </div>
       </div>
@@ -362,6 +414,54 @@
       </div>
     </div>
   </section>
+  <!-- TRADING POST (between levels) -->
+  <section class="overlay" id="shop-menu">
+    <div class="panel shop-panel">
+      <p class="kicker">🤝 ALLIED TRADING POST</p>
+      <h2>TRADE &amp; PREPARE</h2>
+      <p class="shop-sub" id="shop-sub">Spend gold and diamonds before the next level. Protect the fleet, feed the army, sharpen your weapons.</p>
+      <div id="shop-wallet">
+        <span class="quest-pill">🪙 GOLD <b id="shop-gold">0</b></span>
+        <span class="quest-pill"><span class="gem">◆</span> DIAMONDS <b id="shop-diamonds">0</b></span>
+        <span class="quest-pill">⛵ FLEET <b id="shop-fleet">100</b></span>
+        <span class="quest-pill">⚔ ARMY <b id="shop-army">100</b></span>
+      </div>
+      <div class="shop-grid">
+        <button class="shop-item" id="buy-weapon"><b>🔫 Upgrade Rune-Rifle</b><span id="buy-weapon-desc">More pellets, faster fire.</span><span class="cost" id="buy-weapon-cost"></span></button>
+        <button class="shop-item" id="buy-blades"><b>⚔ Sharpen Blades</b><span>+20% sword damage, forever. Stacks.</span><span class="cost">◆ 3 diamonds</span></button>
+        <button class="shop-item" id="buy-fleet"><b>⛵ Repair the Fleet</b><span>Restore 45 fleet integrity. No fleet, no voyage home.</span><span class="cost">🪙 30 gold</span></button>
+        <button class="shop-item" id="buy-army"><b>🛡 Strengthen the Army</b><span>Restore 45 army morale; allies fight harder.</span><span class="cost">🪙 30 gold</span></button>
+        <button class="shop-item" id="buy-heal"><b>🌿 Heal &amp; Rest</b><span>Restore 60 vigor before the next battle.</span><span class="cost">🪙 25 gold</span></button>
+        <button class="shop-item" id="buy-shield"><b>⬢ Shield Wall</b><span>Block the next hit completely.</span><span class="cost">◆ 2 diamonds</span></button>
+      </div>
+      <p id="shop-msg" role="status"></p>
+      <div class="actions">
+        <button class="btn-primary" id="shop-continue">⚑ &nbsp;<span id="shop-continue-label">NEXT LEVEL</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VICTORY -->
+  <section class="overlay" id="victory-menu">
+    <div class="panel small-panel victory-panel">
+      <p class="kicker">💀 THE UNDERWORLD IS SILENT 💀</p>
+      <h2>THE LORDS HAVE FALLEN!</h2>
+      <p id="victory-flavor">The Lords of the Underworld are defeated. Raise the sail — the fleet carries you, your army and your treasure home across the western sea.</p>
+      <div class="stats">
+        <div class="stat"><div class="v" id="vic-treasure">0</div><div class="l">TREASURE FOR HOME</div></div>
+        <div class="stat"><div class="v" id="vic-score">0</div><div class="l">POINTS</div></div>
+        <div class="stat"><div class="v" id="vic-allies">0</div><div class="l">ALLIANCES</div></div>
+        <div class="stat"><div class="v" id="vic-fleet">0</div><div class="l">FLEET REMAINING</div></div>
+        <div class="stat"><div class="v" id="vic-kills">0</div><div class="l">MONSTERS SLAIN</div></div>
+        <div class="stat"><div class="v" id="vic-time">0:00</div><div class="l">TIME</div></div>
+      </div>
+      <div id="vic-rating"></div>
+      <div class="actions">
+        <button class="btn-primary" id="vic-retry-btn">⛵ &nbsp;SAIL AGAIN</button>
+        <button class="btn-ghost" id="vic-menu-btn">⌂ &nbsp;Menu</button>
+      </div>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -383,6 +483,12 @@
   var hintTimer = 0;
 
   var player, bullets, ebullets, enemies, portals, pickups, particles, texts;
+  var allies = [];
+  var gold = 0, diamonds = 0, treasure = 0, fleetHp = 100, armyHp = 100, swordBonus = 0, lordsLeft = 0;
+  var TREASURE_GOAL = 600, FINAL_LEVEL = 9;
+  var ALLIANCES = { 2: "the River People", 4: "the Sunstone Keepers", 5: "the Emerald Coast Clans", 7: "the Mist Jungle Hunters" };
+  var ALLY_COLORS = ["#34d399", "#fbbf24", "#38bdf8", "#f472b6"];
+  var LORD_NAMES = ["Lord of Darkness", "Lord of Storms", "Lord of Bones"];
   var phase = "land"; // land | sea
   var startAtSea = false, conquered = 0, enemySeq = 0;
   var swordsUnlocked = [false, false, false], currentSword = -1, slashCd = 0, slashes = [];
@@ -394,8 +500,14 @@
     { name: "Crystal Sword", color: "#67e8f9", dmg: 42, range: 98,  arc: 1.05, cd: .34, shards: 3 },
     { name: "Emerald Sword", color: "#34d399", dmg: 80, range: 114, arc: 1.4,  cd: .8,  poison: 16 }
   ];
-  function territoryName(n) { return TERRITORIES[(n - 1) % TERRITORIES.length]; }
-  function phaseForLevel(n) { return (n % 3 === 0 || (n === 1 && startAtSea)) ? "sea" : "land"; }
+  function territoryName(n) {
+    if (n >= FINAL_LEVEL) return "the Underworld";
+    return TERRITORIES[(n - 1) % TERRITORIES.length];
+  }
+  function phaseForLevel(n) {
+    if (n >= FINAL_LEVEL) return "underworld";
+    return (n % 3 === 0 || (n === 1 && startAtSea)) ? "sea" : "land";
+  }
   var obstacles = [];
   var decor = [];
   for (var i = 0; i < 90; i++) decor.push({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, a: .12 + Math.random() * .3 });
@@ -406,6 +518,7 @@
     bullets = []; ebullets = []; enemies = []; portals = []; pickups = []; particles = []; texts = [];
     score = 0; kills = 0; wave = 1; elapsed = 0; combo = 0; comboTimer = 0; shake = 0; flashA = 0;
     conquered = 0; swordsUnlocked = [false, false, false]; currentSword = -1; slashCd = 0; slashes = []; bannerQueue = [];
+    allies = []; gold = 0; diamonds = 0; treasure = 0; fleetHp = 100; armyHp = 100; swordBonus = 0; lordsLeft = 0;
   }
   resetWorld();
 
@@ -599,7 +712,7 @@
 
   /* ================= Game flow ================= */
   function showOverlay(id) {
-    ["menu", "pause-menu", "gameover-menu"].forEach(function (o) {
+    ["menu", "pause-menu", "gameover-menu", "shop-menu", "victory-menu"].forEach(function (o) {
       $(o).classList.toggle("show", o === id);
     });
   }
@@ -611,6 +724,7 @@
     state = "playing";
     showOverlay(null);
     $("hud").classList.add("on");
+    $("quest-bar").classList.add("on");
     showSticks(true);
     hintTimer = 6; $("hint").classList.add("on");
     startWave(1);
@@ -621,7 +735,8 @@
     state = "paused";
     mouse.down = false;
     resetStick(sticks.left); resetStick(sticks.right);
-    $("pause-stats").textContent = "Level " + wave + " · " + territoryName(wave) + " · " + score.toLocaleString("en-US") + " points · " + kills + " kills";
+    $("pause-stats").textContent = "Level " + wave + " · " + territoryName(wave) + " · 🪙 " + gold + " · ◆ " + diamonds +
+      " · Allies " + allies.length + " · Fleet " + Math.ceil(fleetHp) + " · Army " + Math.ceil(armyHp);
     showOverlay("pause-menu");
   }
   function resumeGame() {
@@ -634,6 +749,7 @@
     state = "menu"; phase = "land"; startAtSea = false;
     resetWorld(); player.x = W / 2; player.y = H / 2;
     $("hud").classList.remove("on");
+    $("quest-bar").classList.remove("on");
     showSticks(false);
     $("hint").classList.remove("on");
     showOverlay("menu");
@@ -650,10 +766,12 @@
     $("final-wave").textContent = wave;
     $("final-kills").textContent = kills;
     $("final-time").textContent = fmtTime(elapsed);
-    $("final-flavor").textContent = "Territories conquered: " + conquered + " · The saga pauses here… this time.";
+    $("final-flavor").textContent = "Territories conquered: " + conquered + " · Alliances: " + allies.length +
+      " · Treasure gathered: " + treasure + " · The saga pauses here… this time.";
     $("best-line").textContent = isBest && score > 0 ? "★ New session best!" :
       (best > 0 ? "Session best: " + best.toLocaleString("en-US") + " points" : "");
     showSticks(false);
+    $("quest-bar").classList.remove("on");
     setTimeout(function () { if (state === "gameover") showOverlay("gameover-menu"); }, 900);
   }
   function fmtTime(s) {
@@ -668,7 +786,7 @@
   }
   function queueBanner(title, sub, dur) { bannerQueue.push({ title: title, sub: sub, dur: dur || 2.3 }); }
   function togglePhase() {
-    if (state !== "playing") return;
+    if (state !== "playing" || phase === "underworld") return;
     initAudio();
     phase = phase === "land" ? "sea" : "land";
     bannerQueue = [];
@@ -683,24 +801,33 @@
     wave = n;
     waveState = "fight";
     phase = phaseForLevel(n);
-    spawnQueue = 5 + n * 3;
+    spawnQueue = n >= FINAL_LEVEL ? 10 : 5 + n * 3;
     spawnTimer = .6;
     bannerQueue = [];
-    if (phase === "sea")
-      banner("LEVEL " + n + " — SET SAIL!", "Sail the sea to " + territoryName(n) + " · hold the longship!", 2.6);
-    else
+    if (phase === "underworld") {
+      lordsLeft = 3;
+      [[W * .2, 90], [W * .5, 70], [W * .8, 90]].forEach(function (pos, i) {
+        portals.push({ x: pos[0], y: pos[1], t: 1.1 + i * .5, type: "lord", lordIdx: i });
+      });
+      banner("FINAL LEVEL — THE UNDERWORLD", "Defeat the three Lords of the Underworld!", 3);
+    } else if (phase === "sea") {
+      fleetHp = Math.max(1, fleetHp - 3);
+      banner("LEVEL " + n + " — SET SAIL!", "Sail the sea to " + territoryName(n) + " · protect the fleet!", 2.6);
+    } else
       banner("LEVEL " + n, "Conquer " + territoryName(n) + (n % 5 === 0 ? " · they come in force!" : ""), 2.4);
     sfx.wave();
     updateHud();
   }
   function waveCleared() {
+    if (wave >= FINAL_LEVEL) { victory(); return; }
     waveState = "intermission";
     conquered++;
     var bonus = 200 + wave * 50;
     addScore(bonus, player.x, player.y - 44, "BONUS +" + bonus);
     var rewardIdx = wave === 1 ? 0 : (wave === 3 ? 1 : (wave === 5 ? 2 : -1));
     var earns = rewardIdx >= 0 && !swordsUnlocked[rewardIdx];
-    waveTimer = earns ? 5.0 : 3.4;
+    var allyName = ALLIANCES[wave];
+    waveTimer = 2.7 + (earns ? 2.5 : 0) + (allyName ? 2.6 : 0);
     banner("LEVEL COMPLETE!", "Territory conquered: " + territoryName(wave) + " · Bonus +" + bonus, 2.4);
     if (earns) {
       swordsUnlocked[rewardIdx] = true;
@@ -710,16 +837,80 @@
       explode(player.x, player.y, SWORDS[rewardIdx].color, 42, 300);
       addText(player.x, player.y - 62, "⚔ " + SWORDS[rewardIdx].name.toUpperCase(), SWORDS[rewardIdx].color, 19);
     }
-    queueBanner("NEXT LEVEL " + (wave + 1),
-                phaseForLevel(wave + 1) === "sea"
-                  ? "Prepare to sail the sea to " + territoryName(wave + 1)
-                  : "Advance into " + territoryName(wave + 1), 1.6);
-    // Guaranteed reward, alternating weapon / repair
+    if (allyName && allies.length < 4) {
+      allies.push({ x: player.x - 50, y: player.y + 40, vx: 0, vy: 0, cd: rand(.4, 1),
+                    color: ALLY_COLORS[allies.length % 4], name: allyName, phase: rand(0, 6.28) });
+      armyHp = Math.min(100, armyHp + 30);
+      player.hp = Math.min(player.maxHp, player.hp + 35);
+      gold += 40; diamonds += 2; treasure += 90;
+      queueBanner("🤝 ALLIANCE FORGED!", "You are now allied with " + allyName +
+                  " · +40 gold · +2 diamonds · healed", 2.6);
+      explode(player.x, player.y, "#34d399", 40, 280);
+    }
     dropPickup(player.x + rand(-70, 70), player.y + rand(-70, 70),
                (wave % 2 === 1 && player.weapon < 5) ? "weapon" : "health", true);
     sfx.pickup();
     updateHud();
   }
+  function victory() {
+    waveState = "intermission";
+    conquered++;
+    state = "victory";
+    banner("💀 THE LORDS OF THE UNDERWORLD ARE DEFEATED!", "Raise the sail — voyage home with fleet, army and treasure!", 3.4);
+    explode(player.x, player.y, "#fbbf24", 70, 360);
+    explode(player.x, player.y, "#5eead4", 50, 280);
+    sfx.wave(); setTimeout(function () { sfx.pickup(); }, 350);
+    var isBest = score > best; if (isBest) best = score;
+    $("vic-treasure").textContent = treasure.toLocaleString("en-US");
+    $("vic-score").textContent = score.toLocaleString("en-US");
+    $("vic-allies").textContent = allies.length;
+    $("vic-fleet").textContent = Math.ceil(fleetHp);
+    $("vic-kills").textContent = kills;
+    $("vic-time").textContent = fmtTime(elapsed);
+    $("vic-rating").textContent =
+      (treasure >= TREASURE_GOAL ? "★ A legendary haul — your people will sing of this voyage!" :
+       treasure >= TREASURE_GOAL / 2 ? "★ A rich return. Gather even more treasure next voyage!" :
+       "★ You return home alive — next time, fill the longship with gold and diamonds!") +
+      (isBest && score > 0 ? " New session best!" : "");
+    showSticks(false);
+    $("quest-bar").classList.remove("on");
+    setTimeout(function () { if (state === "victory") showOverlay("victory-menu"); }, 2600);
+    updateHud();
+  }
+  /* ---------- Trading post ---------- */
+  function weaponCost() { return 50 + player.weapon * 45; }
+  function openShop() {
+    state = "shop";
+    mouse.down = false;
+    resetStick(sticks.left); resetStick(sticks.right);
+    $("shop-msg").textContent = "";
+    var next = wave + 1;
+    $("shop-sub").textContent = next >= FINAL_LEVEL
+      ? "Beyond this shore lies the underworld. Sharpen every blade, repair the fleet, strengthen the army — then descend and face the Lords of the Underworld."
+      : "Territory conquered: " + territoryName(wave) + ". Spend gold and diamonds, then advance into " +
+        territoryName(next) + (phaseForLevel(next) === "sea" ? " by sea." : ".");
+    $("shop-continue-label").textContent = next >= FINAL_LEVEL ? "DESCEND TO THE UNDERWORLD" : "NEXT LEVEL " + next;
+    renderShop();
+    showOverlay("shop-menu");
+  }
+  function renderShop() {
+    $("shop-gold").textContent = gold;
+    $("shop-diamonds").textContent = diamonds;
+    $("shop-fleet").textContent = Math.ceil(fleetHp);
+    $("shop-army").textContent = Math.ceil(armyHp);
+    var maxed = player.weapon >= 5;
+    $("buy-weapon-desc").textContent = maxed ? "Rune-rifle is at maximum power (Lv. 5 · Saga Storm)."
+      : "Lv. " + player.weapon + " → Lv. " + (player.weapon + 1) + " · " + WEAPONS[player.weapon + 1].name + " — more pellets, faster fire.";
+    $("buy-weapon-cost").textContent = maxed ? "MAXED" : "🪙 " + weaponCost() + " gold";
+    $("buy-weapon").disabled = maxed || gold < weaponCost();
+    $("buy-blades").disabled = diamonds < 3;
+    $("buy-fleet").disabled = gold < 30 || fleetHp >= 100;
+    $("buy-army").disabled = gold < 30 || armyHp >= 100;
+    $("buy-heal").disabled = gold < 25 || player.hp >= player.maxHp;
+    $("buy-shield").disabled = diamonds < 2 || player.shield > 0;
+    updateHud();
+  }
+  function shopMsg(t) { $("shop-msg").textContent = t; renderShop(); sfx.pickup(); }
   function spawnPortal() {
     var edge = Math.floor(rand(0, 4)), x, y, m = 46;
     if (edge === 0) { x = rand(m, W - m); y = m; }
@@ -727,13 +918,22 @@
     else if (edge === 2) { x = m; y = rand(m, H - m); }
     else { x = W - m; y = rand(m, H - m); }
     if (Math.hypot(x - player.x, y - player.y) < 190) { x = W - x; y = H - y; }
-    var waspChance = Math.min(.42, .10 + wave * .035);
+    var waspChance = phase === "underworld" ? .5 : Math.min(.42, .10 + wave * .035);
     var type = Math.random() < waspChance ? "wasp" : "bat";
     portals.push({ x: x, y: y, t: .75, type: type });
   }
-  function spawnEnemy(type, x, y) {
+  function spawnEnemy(type, x, y, lordIdx) {
     var hard = difficulty === "hard";
-    if (type === "bat") {
+    if (type === "lord") {
+      var lhp = (620 + lordIdx * 140) * (hard ? 1.35 : 1);
+      enemies.push({ id: ++enemySeq, type: "lord", lordIdx: lordIdx, name: LORD_NAMES[lordIdx] || "Lord of the Underworld",
+        x: x, y: y, vx: 0, vy: 0, r: 40, hp: lhp, maxHp: lhp,
+        speed: 62 + lordIdx * 7, dmg: hard ? 26 : 20, score: 1500,
+        phase: rand(0, 6.28), touchCd: 0, flash: 0, seed: rand(0, 100),
+        mode: "chase", modeT: rand(2, 3), dashDx: 0, dashDy: 0, stingCd: rand(1.6, 2.4) });
+      banner("💀 " + (LORD_NAMES[lordIdx] || "LORD OF THE UNDERWORLD").toUpperCase() + " AWAKENS!",
+             "Lords remaining: " + lordsLeft, 1.8);
+    } else if (type === "bat") {
       enemies.push({ id: ++enemySeq, type: "bat", x: x, y: y, vx: 0, vy: 0, r: 17,
         hp: (26 + wave * 3) * (hard ? 1.35 : 1), maxHp: (26 + wave * 3) * (hard ? 1.35 : 1),
         speed: rand(118, 142) + wave * 3, dmg: hard ? 12 : 9, score: 100,
@@ -745,7 +945,7 @@
         phase: rand(0, 6.28), touchCd: 0, flash: 0, seed: rand(0, 100),
         mode: "chase", modeT: rand(1.6, 2.6), dashDx: 0, dashDy: 0, stingCd: rand(2.2, 3.4) });
     }
-    explode(x, y, type === "bat" ? "#2dd4bf" : "#fbbf24", 10, 130);
+    explode(x, y, type === "bat" ? "#2dd4bf" : (type === "lord" ? "#a78bfa" : "#fbbf24"), type === "lord" ? 34 : 10, 180);
   }
 
   /* ================= Combat ================= */
@@ -827,7 +1027,7 @@
       var dx = e.x - player.x, dy = e.y - player.y, d = Math.hypot(dx, dy);
       var da = Math.atan2(Math.sin(Math.atan2(dy, dx) - player.aim), Math.cos(Math.atan2(dy, dx) - player.aim));
       if (d < sw.range + e.r && Math.abs(da) < sw.arc) {
-        e.hp -= sw.dmg; e.flash = .12;
+        e.hp -= sw.dmg * (1 + swordBonus); e.flash = .12;
         e.vx += Math.cos(player.aim) * 320; e.vy += Math.sin(player.aim) * 320;
         if (sw.poison) { e.poisonT = 3; e.poisonDps = sw.poison; e.poisonAcc = 0; }
         explode(e.x, e.y, sw.color, 12, 220);
@@ -852,6 +1052,8 @@
       sfx.pickup(); updateHud(); return;
     }
     player.hp = Math.max(0, player.hp - dmg);
+    if (phase === "sea") fleetHp = Math.max(0, fleetHp - dmg * .55);
+    else armyHp = Math.max(0, armyHp - dmg * .45);
     player.invuln = .65;
     combo = 0; comboTimer = 0;
     flashA = .85; shake = Math.max(shake, 9);
@@ -861,6 +1063,15 @@
     sfx.hurt();
     if (navigator.vibrate) navigator.vibrate(60);
     updateHud();
+    if (phase === "sea" && fleetHp <= 0 && player.hp > 0) {
+      addText(player.x, player.y - 52, "THE FLEET IS LOST!", "#f87171", 20);
+      player.hp = 0; gameOver(); return;
+    }
+    if (armyHp <= 0 && allies.length) {
+      allies = []; armyHp = 25;
+      banner("THE ARMY IS ROUTED!", "Your allies scatter — forge new alliances and strengthen the army!", 2.4);
+      updateHud();
+    }
     if (player.hp <= 0) { player.hp = 0; gameOver(); }
   }
   function addScore(base, x, y, label) {
@@ -878,19 +1089,38 @@
     explode(e.x, e.y, "#f8fafc", 8, 160);
     shake = Math.max(shake, e.type === "wasp" ? 7 : 3.5);
     sfx.boom(e.type === "wasp");
-    if (Math.random() < .17) {
-      var kind = Math.random() < .42 && player.weapon < 5 ? "weapon"
-               : (Math.random() < .18 ? "shield" : "health");
-      dropPickup(e.x, e.y, kind, false);
+    if (e.type === "lord") {
+      lordsLeft = Math.max(0, lordsLeft - 1);
+      banner("💀 A LORD OF THE UNDERWORLD FALLS!",
+             lordsLeft > 0 ? lordsLeft + " lord" + (lordsLeft > 1 ? "s" : "") + " remain" + (lordsLeft > 1 ? "" : "s") + "!" : "The underworld is silent…", 2.2);
+      for (var li = 0; li < 4; li++) dropPickup(e.x + rand(-60, 60), e.y + rand(-60, 60), li < 2 ? "diamond" : "gold", true);
+      dropPickup(e.x, e.y, "health", true);
+      shake = Math.max(shake, 13);
+    } else {
+      var roll = Math.random();
+      if (roll < .10) dropPickup(e.x, e.y, "diamond", false);
+      else if (roll < .58) dropPickup(e.x, e.y, "gold", false);
+      if (Math.random() < .14) {
+        var kind = Math.random() < .42 && player.weapon < 5 ? "weapon"
+                 : (Math.random() < .18 ? "shield" : "health");
+        dropPickup(e.x + rand(-24, 24), e.y + rand(-24, 24), kind, false);
+      }
     }
     updateHud();
   }
   function dropPickup(x, y, kind, guaranteed) {
     pickups.push({ x: clamp(x, 44, W - 44), y: clamp(y, 44, H - 44), kind: kind,
-                   t: 0, life: guaranteed ? 16 : 11, vx: rand(-30, 30), vy: rand(-30, 30) });
+                   value: kind === "gold" ? Math.round(rand(8, 18)) : 1,
+                   t: 0, life: guaranteed ? 18 : 12, vx: rand(-30, 30), vy: rand(-30, 30) });
   }
   function collectPickup(p) {
-    if (p.kind === "health") {
+    if (p.kind === "gold") {
+      gold += p.value; treasure += p.value;
+      addText(player.x, player.y - 38, "🪙 +" + p.value + " GOLD", "#fbbf24", 16);
+    } else if (p.kind === "diamond") {
+      diamonds += 1; treasure += 25;
+      addText(player.x, player.y - 38, "◆ +1 DIAMOND", "#67e8f9", 17);
+    } else if (p.kind === "health") {
       var healed = Math.min(38, player.maxHp - player.hp);
       player.hp += healed;
       addText(player.x, player.y - 38, healed > 0 ? "+" + Math.round(healed) + " HP" : "HP FULL", "#34d399", 17);
@@ -904,7 +1134,7 @@
       player.shield = 1;
       addText(player.x, player.y - 38, "SHIELD WALL READY", "#5eead4", 17);
     }
-    explode(player.x, player.y, p.kind === "health" ? "#34d399" : (p.kind === "weapon" ? "#fbbf24" : "#5eead4"), 16, 170);
+    explode(player.x, player.y, p.kind === "health" ? "#34d399" : (p.kind === "diamond" ? "#67e8f9" : "#fbbf24"), 16, 170);
     sfx.pickup();
     updateHud();
   }
@@ -1033,11 +1263,11 @@
       if (spawnQueue === 0 && enemies.length === 0 && portals.length === 0) waveCleared();
     } else {
       waveTimer -= dt;
-      if (waveTimer <= 0) startWave(wave + 1);
+      if (waveTimer <= 0) openShop();
     }
     portals = portals.filter(function (p) {
       p.t -= dt;
-      if (p.t <= 0) { spawnEnemy(p.type, p.x, p.y); updateHud(); return false; }
+      if (p.t <= 0) { spawnEnemy(p.type, p.x, p.y, p.lordIdx); updateHud(); return false; }
       return true;
     });
 
@@ -1061,12 +1291,17 @@
         if (e.mode === "chase") {
           tx = ux * e.speed; ty = uy * e.speed;
           if (e.modeT <= 0 && d < 430 && d > 120) { e.mode = "telegraph"; e.modeT = .55; }
-          if (e.stingCd <= 0 && wave >= 2 && d > 210 && d < 620) {
-            e.stingCd = rand(2.6, 3.8);
+          if (e.stingCd <= 0 && wave >= 2 && d > 190 && d < 680) {
+            e.stingCd = e.type === "lord" ? rand(1.9, 2.6) : rand(2.6, 3.8);
             var lead = .45;
             var ax = player.x + player.vx * lead - e.x, ay = player.y + player.vy * lead - e.y;
-            var al = Math.hypot(ax, ay) || 1;
-            ebullets.push({ x: e.x, y: e.y, vx: ax / al * 330, vy: ay / al * 330, r: 6, dmg: difficulty === "hard" ? 14 : 10, life: 2.4 });
+            var al = Math.hypot(ax, ay) || 1, baseA = Math.atan2(ay, ax);
+            var shots = e.type === "lord" ? [-.24, 0, .24] : [0];
+            shots.forEach(function (off) {
+              ebullets.push({ x: e.x, y: e.y, vx: Math.cos(baseA + off) * (e.type === "lord" ? 300 : 330),
+                              vy: Math.sin(baseA + off) * (e.type === "lord" ? 300 : 330),
+                              r: e.type === "lord" ? 8 : 6, dmg: difficulty === "hard" ? 15 : 11, life: 2.6 });
+            });
             sfx.sting();
           }
         } else if (e.mode === "telegraph") {
@@ -1131,6 +1366,28 @@
         return false;
       }
       return true;
+    });
+
+    /* --- Allied warriors: follow and fight beside you --- */
+    allies.forEach(function (a, i) {
+      a.phase += dt * 9; a.cd -= dt;
+      var slotA = player.aim + Math.PI + (i - (allies.length - 1) / 2) * .85;
+      var txp = player.x + Math.cos(slotA) * 74, typ = player.y + Math.sin(slotA) * 74;
+      a.vx += (txp - a.x) * dt * 7; a.vy += (typ - a.y) * dt * 7;
+      a.vx *= Math.pow(.001, dt); a.vy *= Math.pow(.001, dt);
+      a.x = clamp(a.x + a.vx * dt, 24, W - 24); a.y = clamp(a.y + a.vy * dt, 24, H - 24);
+      if (a.cd <= 0 && enemies.length) {
+        var bestE = null, bestD = 460 * 460;
+        enemies.forEach(function (e) { var dd = dist2(a, e); if (dd < bestD) { bestD = dd; bestE = e; } });
+        if (bestE) {
+          a.cd = armyHp > 60 ? 1.05 : 1.5;
+          var aa = Math.atan2(bestE.y - a.y, bestE.x - a.x);
+          bullets.push({ x: a.x + Math.cos(aa) * 20, y: a.y + Math.sin(aa) * 20,
+                         vx: Math.cos(aa) * 560, vy: Math.sin(aa) * 560, r: 4,
+                         dmg: 11 + allies.length * 2, life: .95, color: a.color });
+          spawnParticle(a.x, a.y - 8, Math.cos(aa) * 60, Math.sin(aa) * 60, .2, a.color, 2.4);
+        } else a.cd = .3;
+      }
     });
 
     /* --- Power-ups --- */
@@ -1254,6 +1511,48 @@
     ctx.restore();
   }
   function drawFloor() {
+    if (phase === "underworld") {
+      var ug = ctx.createRadialGradient(W / 2, H / 2, 60, W / 2, H / 2, Math.max(W, H) * .75);
+      ug.addColorStop(0, "#2b1a33"); ug.addColorStop(.55, "#1a1024"); ug.addColorStop(1, "#0b0614");
+      ctx.fillStyle = ug; ctx.fillRect(0, 0, W, H);
+      // Obsidian shards and ember cracks
+      decor.forEach(function (d, i) {
+        var x = d.x * W, y = d.y * H;
+        if (i % 4 === 0) {
+          ctx.strokeStyle = "rgba(249,115,22," + (.25 + d.a + Math.sin(time * 3 + i) * .12) + ")";
+          ctx.lineWidth = 2; ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(x - 16, y);
+          ctx.lineTo(x - 4, y + 5); ctx.lineTo(x + 8, y - 3); ctx.lineTo(x + 18, y + 4); ctx.stroke();
+        } else {
+          ctx.fillStyle = "rgba(167,139,250," + (.10 + d.a * .6) + ")";
+          ctx.beginPath();
+          ctx.moveTo(x, y - 9 - d.r * 3); ctx.lineTo(x + 5, y + 6); ctx.lineTo(x - 5, y + 6);
+          ctx.closePath(); ctx.fill();
+        }
+      });
+      // Dark altar circle at the heart of the underworld
+      ctx.save(); ctx.translate(W / 2, H / 2);
+      ctx.fillStyle = "rgba(76,29,149,.22)";
+      ctx.beginPath(); ctx.arc(0, 0, 104, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "rgba(167,139,250,.65)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, 0, 94, 0, 6.283); ctx.stroke();
+      ctx.strokeStyle = "rgba(249,115,22,.7)"; ctx.lineWidth = 2.2;
+      for (var ui = 0; ui < 9; ui++) {
+        var ua = ui * Math.PI * 2 / 9 - time * .12;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ua) * 108, Math.sin(ua) * 108);
+        ctx.lineTo(Math.cos(ua) * 122, Math.sin(ua) * 122);
+        ctx.stroke();
+      }
+      ctx.restore();
+      drawTorch(60, 66); drawTorch(W - 60, 66); drawTorch(60, H - 40); drawTorch(W - 60, H - 40);
+      ctx.lineWidth = 9; ctx.strokeStyle = "#241133";
+      ctx.strokeRect(5, 5, W - 10, H - 10);
+      ctx.lineWidth = 3; ctx.strokeStyle = "rgba(167,139,250,.55)";
+      ctx.setLineDash([22, 16]); ctx.lineDashOffset = -time * 18;
+      ctx.strokeRect(12, 12, W - 24, H - 24); ctx.setLineDash([]);
+      return;
+    }
     if (phase === "sea") {
       var sg = ctx.createLinearGradient(0, 0, 0, H);
       sg.addColorStop(0, "#0e4a5a"); sg.addColorStop(.45, "#0a3d4d"); sg.addColorStop(1, "#062b38");
@@ -1430,7 +1729,7 @@
   function drawPortal(p) {
     var prog = 1 - p.t / .75;
     ctx.save(); ctx.translate(p.x, p.y);
-    ctx.strokeStyle = p.type === "bat" ? "rgba(45,212,191,.95)" : "rgba(251,191,36,.95)";
+    ctx.strokeStyle = p.type === "bat" ? "rgba(45,212,191,.95)" : (p.type === "lord" ? "rgba(167,139,250,.98)" : "rgba(251,191,36,.95)");
     ctx.lineWidth = 3;
     ctx.setLineDash([10, 8]); ctx.lineDashOffset = -time * 60;
     ctx.beginPath(); ctx.arc(0, 0, 14 + prog * 20, 0, 6.283); ctx.stroke();
@@ -1443,13 +1742,35 @@
   function drawPickup(p) {
     if (p.life < 2.5 && Math.floor(time * 8) % 2 === 0) return; // blink before expiring
     var bob = Math.sin(p.t * 4) * 4;
-    var colors = { health: "#34d399", weapon: "#fbbf24", shield: "#5eead4" };
+    var colors = { health: "#34d399", weapon: "#fbbf24", shield: "#5eead4", gold: "#f59e0b", diamond: "#67e8f9" };
     var c = colors[p.kind];
     ctx.save(); ctx.translate(p.x, p.y + bob);
     var rg = ctx.createRadialGradient(0, 0, 0, 0, 0, 42);
     rg.addColorStop(0, c + "55"); rg.addColorStop(1, c + "00");
     ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(0, 0, 42, 0, 6.283); ctx.fill();
     ctx.rotate(Math.sin(p.t * 2.2) * .14);
+    if (p.kind === "gold") {
+      var cg2 = ctx.createRadialGradient(-4, -5, 2, 0, 0, 15);
+      cg2.addColorStop(0, "#fef3c7"); cg2.addColorStop(.6, "#fbbf24"); cg2.addColorStop(1, "#b45309");
+      ctx.fillStyle = cg2; ctx.beginPath(); ctx.arc(0, 0, 13, 0, 6.283); ctx.fill();
+      ctx.strokeStyle = "#92400e"; ctx.lineWidth = 2.2; ctx.stroke();
+      ctx.strokeStyle = "rgba(146,64,14,.8)"; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(0, 0, 8.5, 0, 6.283); ctx.stroke();
+      ctx.fillStyle = "#92400e"; ctx.font = "800 11px Cinzel, serif";
+      ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("G", 0, 1);
+      ctx.restore(); return;
+    }
+    if (p.kind === "diamond") {
+      ctx.fillStyle = "#a5f3fc";
+      ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(11, -4); ctx.lineTo(0, 17); ctx.lineTo(-11, -4); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "#22d3ee";
+      ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(11, -4); ctx.lineTo(0, -1); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(255,255,255,.95)";
+      ctx.beginPath(); ctx.moveTo(-11, -4); ctx.lineTo(0, -16); ctx.lineTo(0, -1); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = "#ecfeff"; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(11, -4); ctx.lineTo(0, 17); ctx.lineTo(-11, -4); ctx.closePath(); ctx.stroke();
+      ctx.restore(); return;
+    }
     // Hexagonal crate
     ctx.beginPath();
     for (var i = 0; i < 6; i++) {
@@ -1875,9 +2196,133 @@
     ctx.restore();
     drawHpBar(e);
   }
+  function drawAlly(a) {
+    ctx.save(); ctx.translate(a.x, a.y + Math.sin(a.phase) * 1.6);
+    ctx.fillStyle = "rgba(0,0,0,.4)";
+    ctx.beginPath(); ctx.ellipse(0, 14, 17, 6.5, 0, 0, 6.283); ctx.fill();
+    var face = Math.atan2(player.y - a.y, player.x - a.x);
+    if (enemies.length) {
+      var ne = enemies[0], nd = 1e12;
+      enemies.forEach(function (e) { var dd = dist2(a, e); if (dd < nd) { nd = dd; ne = e; } });
+      face = Math.atan2(ne.y - a.y, ne.x - a.x);
+    }
+    ctx.rotate(face);
+    // Woven cloak in alliance colors
+    ctx.fillStyle = a.color;
+    ctx.beginPath();
+    ctx.moveTo(-4, -11); ctx.quadraticCurveTo(-20, -8, -23, 0);
+    ctx.quadraticCurveTo(-20, 8, -4, 11); ctx.quadraticCurveTo(-8, 0, -4, -11);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(0,0,0,.35)"; ctx.lineWidth = 1.6; ctx.stroke();
+    // Body with patterned sash
+    var bg3 = ctx.createRadialGradient(-3, -4, 2, 0, 0, 15);
+    bg3.addColorStop(0, "#a4713a"); bg3.addColorStop(1, "#6b421f");
+    ctx.fillStyle = bg3;
+    ctx.beginPath(); ctx.ellipse(0, 0, 12, 11, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = a.color; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-5, -9); ctx.lineTo(5, 9); ctx.stroke();
+    // Spear
+    ctx.strokeStyle = "#5b3a1e"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(2, 12); ctx.lineTo(26, 12); ctx.stroke();
+    ctx.fillStyle = "#e7e5e4";
+    ctx.beginPath(); ctx.moveTo(26, 8.6); ctx.lineTo(35, 12); ctx.lineTo(26, 15.4); ctx.closePath(); ctx.fill();
+    // Head with feather headdress
+    ctx.fillStyle = "#b07a4a";
+    ctx.beginPath(); ctx.arc(1, 0, 8, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(69,26,3,.6)"; ctx.lineWidth = 1.2; ctx.stroke();
+    for (var fi = -2; fi <= 2; fi++) {
+      ctx.strokeStyle = fi % 2 ? a.color : "#fbbf24"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(-4, fi * 3.4);
+      ctx.quadraticCurveTo(-13, fi * 5.4, -19, fi * 6.4 - 2); ctx.stroke();
+    }
+    ctx.fillStyle = "#1c1917";
+    ctx.beginPath(); ctx.arc(6.4, -2.6, 1.3, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(6.4, 2.6, 1.3, 0, 6.283); ctx.fill();
+    ctx.restore();
+  }
+  function drawLord(e) {
+    ctx.save(); ctx.translate(e.x, e.y);
+    ctx.fillStyle = "rgba(0,0,0,.55)";
+    ctx.beginPath(); ctx.ellipse(0, 30, 42, 13, 0, 0, 6.283); ctx.fill();
+    var aura = ctx.createRadialGradient(0, 0, 8, 0, 0, 66);
+    aura.addColorStop(0, "rgba(124,58,237,.4)"); aura.addColorStop(1, "rgba(124,58,237,0)");
+    ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, 66, 0, 6.283); ctx.fill();
+    if (e.mode === "telegraph") {
+      ctx.save(); ctx.rotate(Math.atan2(e.dashDy, e.dashDx));
+      ctx.fillStyle = "rgba(167,139,250," + (.16 + Math.sin(time * 26) * .09) + ")";
+      ctx.fillRect(34, -26, 220, 52);
+      ctx.strokeStyle = "rgba(167,139,250,.7)"; ctx.lineWidth = 2; ctx.setLineDash([9, 7]);
+      ctx.strokeRect(34, -26, 220, 52); ctx.setLineDash([]);
+      ctx.restore();
+    }
+    ctx.rotate((e.face || 0) + Math.PI / 2);
+    var sway = Math.sin(time * 2.4 + e.seed) * 4;
+    // Tattered underworld cloak
+    var cg3 = ctx.createLinearGradient(0, -20, 0, 46);
+    cg3.addColorStop(0, e.flash > 0 ? "#ddd6fe" : "#3b1d5e");
+    cg3.addColorStop(1, e.flash > 0 ? "#a78bfa" : "#170a2b");
+    ctx.fillStyle = cg3;
+    ctx.beginPath();
+    ctx.moveTo(-24, -12);
+    ctx.quadraticCurveTo(-38, 18, -30 + sway, 44);
+    ctx.lineTo(-16, 34); ctx.lineTo(-6 + sway, 47); ctx.lineTo(4, 35);
+    ctx.lineTo(15 + sway, 46); ctx.lineTo(24, 33);
+    ctx.quadraticCurveTo(37, 16, 24, -12);
+    ctx.quadraticCurveTo(0, -24, -24, -12);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(167,139,250,.8)"; ctx.lineWidth = 2.4; ctx.stroke();
+    // Obsidian chest plate with ember heart
+    ctx.fillStyle = e.flash > 0 ? "#f5f3ff" : "#241133";
+    ctx.beginPath(); ctx.ellipse(0, 4, 19, 22, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(251,191,36,.75)"; ctx.lineWidth = 2.2; ctx.stroke();
+    var heart = .7 + Math.sin(time * 5 + e.seed) * .3;
+    ctx.fillStyle = "rgba(249,115,22," + heart + ")";
+    ctx.beginPath(); ctx.arc(0, 2, 6.5, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#fde68a"; ctx.beginPath(); ctx.arc(0, 2, 2.8, 0, 6.283); ctx.fill();
+    // Clawed arms
+    ctx.strokeStyle = e.flash > 0 ? "#ddd6fe" : "#2b1a45"; ctx.lineWidth = 11; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(-18, -6); ctx.quadraticCurveTo(-34, 6, -31, 24); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(18, -6); ctx.quadraticCurveTo(34, 6, 31, 24); ctx.stroke();
+    ctx.strokeStyle = "#e7e5e4"; ctx.lineWidth = 3;
+    [-31, 31].forEach(function (hx) {
+      [-6, 0, 6].forEach(function (off) {
+        ctx.beginPath(); ctx.moveTo(hx + off * .6, 26); ctx.lineTo(hx + off, 36); ctx.stroke();
+      });
+    });
+    // Skull mask with crown of bone
+    ctx.fillStyle = e.flash > 0 ? "#ffffff" : "#e8e0cc";
+    ctx.beginPath(); ctx.ellipse(0, -18, 15, 17, 0, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(69,26,3,.65)"; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = "#170a2b";
+    ctx.beginPath(); ctx.ellipse(-6, -20, 4.4, 5.6, -.2, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(6, -20, 4.4, 5.6, .2, 0, 6.283); ctx.fill();
+    ctx.fillStyle = "#f97316";
+    ctx.beginPath(); ctx.arc(-6, -20, 2, 0, 6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(6, -20, 2, 0, 6.283); ctx.fill();
+    ctx.strokeStyle = "rgba(69,26,3,.8)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(-7, -6); ctx.lineTo(7, -6); ctx.stroke();
+    [-4.5, 0, 4.5].forEach(function (tx2) {
+      ctx.beginPath(); ctx.moveTo(tx2, -9); ctx.lineTo(tx2, -3); ctx.stroke();
+    });
+    ctx.fillStyle = "#d6c9a8";
+    for (var ci = -2; ci <= 2; ci++) {
+      ctx.beginPath();
+      ctx.moveTo(ci * 7 - 3.4, -31); ctx.lineTo(ci * 7, -46 - (2 - Math.abs(ci)) * 5); ctx.lineTo(ci * 7 + 3.4, -31);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.strokeStyle = "rgba(146,64,14,.7)"; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(-15, -31); ctx.lineTo(15, -31); ctx.stroke();
+    ctx.restore();
+    // Name + wide HP bar
+    ctx.font = "800 13px Cinzel, serif"; ctx.textAlign = "center";
+    ctx.lineWidth = 4; ctx.strokeStyle = "rgba(11,6,20,.9)";
+    ctx.strokeText((e.name || "").toUpperCase(), e.x, e.y - e.r - 26);
+    ctx.fillStyle = "#ddd6fe"; ctx.fillText((e.name || "").toUpperCase(), e.x, e.y - e.r - 26);
+    drawHpBar(e);
+  }
   function drawHpBar(e) {
     if (e.hp >= e.maxHp) return;
-    var w = e.type === "wasp" ? 52 : 38, pct = clamp(e.hp / e.maxHp, 0, 1);
+    var w = e.type === "lord" ? 96 : (e.type === "wasp" ? 52 : 38), pct = clamp(e.hp / e.maxHp, 0, 1);
     ctx.fillStyle = "rgba(2,8,18,.75)";
     rr(e.x - w / 2, e.y - e.r - 15, w, 6, 3); ctx.fill();
     ctx.fillStyle = pct > .45 ? "#34d399" : (pct > .22 ? "#fbbf24" : "#ef4444");
@@ -1911,7 +2356,12 @@
       ctx.restore();
     });
 
-    enemies.forEach(function (e) { if (e.type === "bat") drawBat(e); else drawWasp(e); });
+    allies.forEach(drawAlly);
+    enemies.forEach(function (e) {
+      if (e.type === "bat") drawBat(e);
+      else if (e.type === "lord") drawLord(e);
+      else drawWasp(e);
+    });
     drawPlayer();
     drawSlashes();
 
@@ -1950,10 +2400,22 @@
     $("hp-fill").classList.toggle("low", pct <= 28);
     $("hp-num").textContent = Math.ceil(player.hp);
     $("shield-row").classList.toggle("on", player.shield > 0);
-    $("wave-label").textContent = "LEVEL " + wave;
-    $("territory-label").textContent = (phase === "sea" ? "⛵ Sailing to " : "⚑ ") + territoryName(wave);
+    $("wave-label").textContent = wave >= FINAL_LEVEL ? "FINAL LEVEL" : "LEVEL " + wave;
+    $("territory-label").textContent = phase === "underworld" ? "💀 Lords of the Underworld: " + lordsLeft + " left"
+      : (phase === "sea" ? "⛵ Sailing to " : "⚑ ") + territoryName(wave);
+    $("q-gold").textContent = gold;
+    $("q-diamonds").textContent = diamonds;
+    $("q-treasure").textContent = treasure + "/" + TREASURE_GOAL;
+    $("q-allies").textContent = allies.length;
+    $("q-fleet").textContent = Math.ceil(fleetHp);
+    $("q-army").textContent = Math.ceil(armyHp);
+    $("q-fleet-bar").style.width = clamp(fleetHp, 0, 100) + "%";
+    $("q-army-bar").style.width = clamp(armyHp, 0, 100) + "%";
+    $("q-fleet-bar").classList.toggle("low", fleetHp <= 30);
+    $("q-army-bar").classList.toggle("low", armyHp <= 30);
     var left = enemies.length + portals.length + spawnQueue;
-    $("enemies-label").textContent = waveState === "intermission" ? "TERRITORY CONQUERED!" : "ENEMIES: " + left;
+    $("enemies-label").textContent = waveState === "intermission" ? "TERRITORY CONQUERED!"
+      : (phase === "underworld" ? "MONSTERS: " + left : "ENEMIES: " + left);
     $("score").textContent = score.toLocaleString("en-US");
     var mult = 1 + Math.min(4, Math.floor(combo / 6));
     $("combo").textContent = combo >= 3 ? "COMBO ×" + mult + " · " + combo : "";
@@ -2000,6 +2462,41 @@
     difficulty = "hard";
     $("diff-hard").classList.add("sel"); $("diff-normal").classList.remove("sel");
   });
+  $("shop-continue").addEventListener("click", function () {
+    initAudio(); state = "playing"; showOverlay(null); startWave(wave + 1);
+  });
+  $("buy-weapon").addEventListener("click", function () {
+    if (player.weapon >= 5 || gold < weaponCost()) return;
+    gold -= weaponCost(); player.weapon++;
+    shopMsg("🔫 Rune-rifle upgraded to Lv. " + player.weapon + " · " + WEAPONS[player.weapon].name + "!");
+  });
+  $("buy-blades").addEventListener("click", function () {
+    if (diamonds < 3) return;
+    diamonds -= 3; swordBonus += .2;
+    shopMsg("⚔ Blades sharpened — sword damage +" + Math.round(swordBonus * 100) + "% total.");
+  });
+  $("buy-fleet").addEventListener("click", function () {
+    if (gold < 30 || fleetHp >= 100) return;
+    gold -= 30; fleetHp = Math.min(100, fleetHp + 45);
+    shopMsg("⛵ The fleet is repaired and ready to sail home.");
+  });
+  $("buy-army").addEventListener("click", function () {
+    if (gold < 30 || armyHp >= 100) return;
+    gold -= 30; armyHp = Math.min(100, armyHp + 45);
+    shopMsg("🛡 The army is fed, armed and eager.");
+  });
+  $("buy-heal").addEventListener("click", function () {
+    if (gold < 25 || player.hp >= player.maxHp) return;
+    gold -= 25; player.hp = Math.min(player.maxHp, player.hp + 60);
+    shopMsg("🌿 Healed by allied healers. Vigor restored.");
+  });
+  $("buy-shield").addEventListener("click", function () {
+    if (diamonds < 2 || player.shield > 0) return;
+    diamonds -= 2; player.shield = 1;
+    shopMsg("⬢ Shield Wall ready — it will block the next hit.");
+  });
+  $("vic-retry-btn").addEventListener("click", function () { startGame(startAtSea); });
+  $("vic-menu-btn").addEventListener("click", toMenu);
   $("dash-btn").addEventListener("pointerdown", function (e) {
     e.preventDefault(); e.stopPropagation(); initAudio(); tryDash();
   });

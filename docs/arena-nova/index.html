@@ -65,22 +65,6 @@ button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 #combo{position:absolute;z-index:6;left:50%;top:calc(156px + env(safe-area-inset-top,0px));transform:translateX(-50%) scale(1);font-family:Cinzel,serif;font-weight:900;font-size:clamp(16px,3vw,24px);letter-spacing:.08em;color:#fde68a;text-shadow:0 0 22px rgba(245,158,11,.85),0 3px 0 rgba(69,26,3,.9);opacity:0;transition:opacity .18s;pointer-events:none;white-space:nowrap}
 #combo.on{opacity:1}
 #combo.pop{transform:translateX(-50%) scale(1.22)}
-/* Sticks */
-.stick{position:absolute;z-index:4;width:118px;height:118px;border-radius:50%;border:2px solid rgba(94,234,212,.38);background:radial-gradient(circle,rgba(13,51,42,.22),rgba(7,24,17,.52) 72%);pointer-events:none;opacity:0;transition:opacity .2s;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.stick.on{opacity:1}
-#stick-left{left:calc(16px + env(safe-area-inset-left,0px))}
-#stick-right{right:calc(96px + env(safe-area-inset-right,0px));border-color:rgba(251,191,36,.45)}
-.nub{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#a5f3fc,#0891b2 65%,#155e75);box-shadow:0 6px 18px rgba(0,0,0,.5)}
-#stick-right .nub{background:radial-gradient(circle at 35% 30%,#fff,#cbd5e1 55%,#64748b)}
-.tag{position:absolute;left:50%;top:-20px;transform:translateX(-50%);font-size:10px;letter-spacing:.22em;font-weight:900;color:rgba(167,243,208,.9);white-space:nowrap;text-shadow:0 2px 6px #000}
-#stick-right .tag{color:rgba(253,230,138,.95)}
-#slash-btn{position:absolute;z-index:5;width:66px;height:66px;border-radius:50%;right:calc(104px + env(safe-area-inset-right,0px));bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border:2px solid rgba(251,191,36,.75);color:#fde68a;font-weight:900;font-size:10px;background:radial-gradient(circle at 35% 30%,rgba(245,158,11,.55),rgba(69,26,3,.9) 72%);display:none;place-items:center;text-align:center;line-height:1.15}
-#slash-btn.on{display:grid}
-#slash-btn.cooling{opacity:.4}
-#dash-btn{position:absolute;z-index:5;width:60px;height:60px;border-radius:50%;right:calc(186px + env(safe-area-inset-right,0px));bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border:2px solid rgba(94,234,212,.8);color:#a5f3fc;font-weight:900;font-size:10px;background:radial-gradient(circle at 35% 30%,rgba(13,148,136,.6),rgba(4,47,46,.92) 72%);display:none;place-items:center;text-align:center;line-height:1.15}
-#dash-btn.on{display:grid}
-#dash-btn.cooling{opacity:.35}
-#hint{display:none}
 #dmg-flash{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(220,38,38,.55))}
 
 /* Overlays */
@@ -116,20 +100,16 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
 .pause-actions button{width:100%}
 
 @media(max-width:760px){
-  #dash-btn{right:calc(156px + env(safe-area-inset-right,0px));bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #reel{width:58px;right:6px;padding:9px 3px 8px}
   .isle{width:42px}.isle .land{width:36px;height:36px;font-size:16px}
   .reel-track{gap:12px}
   .isle{height:48px;flex-basis:48px}
-  #stick-right{right:calc(72px + env(safe-area-inset-right,0px))}
-  #slash-btn{right:calc(82px + env(safe-area-inset-right,0px));bottom:calc(138px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(max-width:560px){
   #hp-wrap{width:132px}
   .hud-box{padding:5px 8px}
   #level-label{font-size:12px}#hud-line{font-size:10.5px}
   .icon-btn{width:38px;height:38px}
-  .stick{width:106px;height:106px}
 }
 @media(max-height:560px) and (orientation:landscape){
   h1{font-size:42px}.subtitle{font-size:13.5px;margin-top:7px}
@@ -168,17 +148,13 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
   <div id="banner"><h2 id="banner-title">LEVEL 1</h2><p id="banner-sub">Get ready</p></div>
   <div id="combo"></div>
 
-  <div class="stick" id="stick-left"><div class="nub"></div><span class="tag">MOVE</span></div>
-  <div class="stick" id="stick-right"><div class="nub"></div><span class="tag">FIRE</span></div>
-  <button id="slash-btn" aria-label="Sword slash">⚔<br>SLASH</button>
-  <button id="dash-btn" aria-label="Dash">💨<br>DASH</button>
 
 
   <section class="overlay show" id="menu">
     <div class="panel">
       <h1>VINLAND <span class="accent">VOYAGE</span></h1>
       <p class="kicker" style="font-size:22px;letter-spacing:.1em;margin-top:8px">⛵ ↑ 🏝️ ↑ 👹 ↑ ∞</p>
-      <div class="controls">◀ left stick move · right stick fire ▶ · ⚔ slash · 💨 dash<br>PC: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + mouse · <kbd>F</kbd> slash · <kbd>Shift</kbd> dash</div>
+      <div class="controls">👆 DRAG anywhere to sail — auto-fire ⚔ at the nearest beast<br>Tap = sword slash · Double-tap = dash 💨 · PC: mouse / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
       <div class="actions"><button class="btn-primary" id="play-btn">▶ &nbsp;PLAY</button></div>
     </div>
   </section>
@@ -285,6 +261,7 @@ var level=1,score=0,gold=0,kills=0,elapsed=0,conqueredCount=0,reelKey="";
 var player,bullets=[],enemies=[],portals=[],pickups=[],particles=[],texts=[],slashes=[];
 var spawnLeft=0,spawnTimer=0,killedThisLevel=0,wave=1,waveKills=0,combo=0,comboTimer=0,bestCombo=0,dashCd=0,clearTimer=0,clearNext=null;
 var bannerTimer=0,hintTimer=0,slashCd=0,swordPower=1,sailProgress=0,sailCoins=[],rocks=[],sailSpawn=0;
+var seaScroll=0;
 var decor=[];
 for(var i=0;i<70;i++)decor.push({x:Math.random(),y:Math.random(),r:rand(1,3),a:rand(.1,.4)});
 
@@ -337,43 +314,37 @@ var sfx={
 
 /* Input */
 var keys={},mouse={x:W/2,y:H/3,down:false,active:false};
-var sticks={left:{id:null,ox:0,oy:0,dx:0,dy:0,mag:0,el:$("stick-left")},right:{id:null,ox:0,oy:0,dx:0,dy:0,mag:0,el:$("stick-right")}};
-var STICK_R=44;
+/* One-finger control: drag anywhere to steer the longship; auto-fire while touching. Quick tap = slash, double-tap = dash. */
+var touch={id:null,x:0,y:0,tx:0,ty:0,downAt:0,moved:0,lastTap:0,active:false};
 function stagePos(e){var r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
-function setStick(s){s.el.querySelector(".nub").style.transform="translate(calc(-50% + "+(s.dx*STICK_R)+"px), calc(-50% + "+(s.dy*STICK_R)+"px))"}
-function resetStick(s){s.id=null;s.dx=0;s.dy=0;s.mag=0;s.el.style.left="";s.el.style.right="";s.el.style.top="";s.el.style.bottom="";setStick(s)}
-function showControls(on){
- sticks.left.el.classList.toggle("on",on);sticks.right.el.classList.toggle("on",on);$("slash-btn").classList.toggle("on",on);$("dash-btn").classList.toggle("on",on);
- if(!on){resetStick(sticks.left);resetStick(sticks.right);mouse.down=false}
-}
+function showControls(on){if(!on){touch.active=false;touch.id=null;mouse.down=false}}
 stage.addEventListener("pointerdown",function(e){
  initAudio();
- if(state!=="playing"&&state!=="sailing")return;
+ if(state!=="playing"&&state!=="sailing"&&state!=="clear")return;
  if(e.target.closest("button")||e.target.closest(".overlay"))return;
  var p=stagePos(e);
- if(e.pointerType==="mouse"){mouse.down=true;mouse.active=true;mouse.x=p.x;mouse.y=p.y;return}
- var s=sticks[p.x<viewW/2?"left":"right"];
- if(s.id!==null)return;
- var half=59;s.id=e.pointerId;
- s.ox=clamp(p.x,half+4,viewW-half-4);s.oy=clamp(p.y,half+4,viewH-half-4);
- s.el.style.left=(s.ox-half)+"px";s.el.style.right="auto";s.el.style.top=(s.oy-half)+"px";s.el.style.bottom="auto";
- s.dx=0;s.dy=0;s.mag=0;setStick(s);
+ touch.id=e.pointerId;touch.x=p.x;touch.y=p.y;touch.tx=p.x;touch.ty=p.y-84;
+ touch.downAt=performance.now();touch.moved=0;touch.active=true;
+ mouse.x=p.x;mouse.y=p.y;mouse.active=true;mouse.down=true;
  try{stage.setPointerCapture(e.pointerId)}catch(err){}
  e.preventDefault();
 });
 stage.addEventListener("pointermove",function(e){
  var p=stagePos(e);
- if(e.pointerType==="mouse"){mouse.x=p.x;mouse.y=p.y;mouse.active=true;return}
- ["left","right"].forEach(function(k){
-  var s=sticks[k];if(s.id!==e.pointerId)return;
-  var dx=p.x-s.ox,dy=p.y-s.oy,len=Math.hypot(dx,dy),m=Math.min(1,len/STICK_R);
-  if(len>4){s.dx=dx/len*m;s.dy=dy/len*m;s.mag=m}else{s.dx=0;s.dy=0;s.mag=0}
-  setStick(s);
- });
+ if(e.pointerType==="mouse"&&touch.id===null){mouse.x=p.x;mouse.y=p.y-84;mouse.active=true;return}
+ if(touch.id!==e.pointerId)return;
+ touch.moved+=Math.hypot(p.x-touch.x,p.y-touch.y);
+ touch.x=p.x;touch.y=p.y;touch.tx=p.x;touch.ty=p.y-84;
+ mouse.x=p.x;mouse.y=p.y-84;
 });
 function endPointer(e){
- if(e.pointerType==="mouse"){mouse.down=false;return}
- ["left","right"].forEach(function(k){if(sticks[k].id===e.pointerId)resetStick(sticks[k])});
+ if(touch.id!==e.pointerId)return;
+ var dt=performance.now()-touch.downAt,now=performance.now();
+ touch.active=false;touch.id=null;mouse.down=false;
+ if(state==="playing"&&dt<260&&touch.moved<16){
+  if(now-touch.lastTap<340){tryDash();touch.lastTap=0}
+  else{trySlash();touch.lastTap=now}
+ }
 }
 stage.addEventListener("pointerup",endPointer);
 stage.addEventListener("pointercancel",endPointer);
@@ -457,7 +428,7 @@ function startGame(){
 }
 function startLevel(n){
  level=n;state="playing";wave=1;killedThisLevel=0;
- player.x=W/2;player.y=H*0.64;player.vx=0;player.vy=0;player.invuln=1;
+ player.x=W/2;player.y=H*0.7;player.vx=0;player.vy=0;player.invuln=1;
  bullets=[];enemies=[];portals=[];pickups=[];slashes=[];
  showControls(true);
  var L=getLevel(n);
@@ -485,7 +456,7 @@ function levelCleared(){
  var next=level+1;
  if(level===3)banner("⚔ GOLDEN SWORD EARNED!","🏝️ ↑ LEVEL 4 AWAITS · ∞",2.0);
  else banner("🏝️ ISLAND CONQUERED!",L.name+" ✓ · +"+L.rewardGold+" 🪙 · ↑ LEVEL "+next,1.8);
- clearNext=function(){startSailing(next)};
+ clearNext=function(){startLevel(next)};
 }
 function startSailing(next){
  level=next;state="sailing";sailProgress=0;sailSpawn=0;sailCoins=[];rocks=[];bullets=[];enemies=[];portals=[];
@@ -582,10 +553,11 @@ function hurtPlayer(dmg){
 }
 function spawnPortal(){
  var L=getLevel(level),type=L.types[Math.floor(Math.random()*L.types.length)];
- var edge=Math.floor(rand(0,4)),x,y,m=54;
- if(edge===0){x=rand(m,W-m);y=104}else if(edge===1){x=rand(m,W-m);y=H-m}
- else if(edge===2){x=m;y=rand(120,H-m)}else{x=Math.max(m,W-118);y=rand(120,H-m)}
- if(Math.hypot(x-player.x,y-player.y)<200){x=W-x;y=clamp(H-y,110,H-50)}
+ var x,y,roll=Math.random();
+ if(roll<.55){x=clamp(W/2+rand(-190,190),50,Math.max(80,W-130));y=rand(118,168)}
+ else if(roll<.78){x=44;y=rand(200,H-90)}
+ else{x=Math.max(60,W-128);y=rand(200,H-90)}
+ if(Math.hypot(x-player.x,y-player.y)<220)y=Math.max(120,y-260);
  portals.push({x:x,y:y,t:.45,type:type});
 }
 function spawnEnemy(p){
@@ -603,9 +575,18 @@ function moveInput(){
  if(keys["d"]||keys["arrowright"])mx+=1;
  if(keys["w"]||keys["arrowup"])my-=1;
  if(keys["s"]||keys["arrowdown"])my+=1;
- if(mx||my){var l=Math.hypot(mx,my);mx/=l;my/=l}
- else if(sticks.left.mag>.12){mx=sticks.left.dx;my=sticks.left.dy}
- return{x:mx,y:my};
+ if(mx||my){var l=Math.hypot(mx,my);return{x:mx/l,y:my/l,steer:false}}
+ var tx=null,ty=null;
+ if(touch.active){tx=touch.tx;ty=touch.ty}
+ else if(mouse.active&&state==="playing"){tx=mouse.x;ty=mouse.y}
+ if(tx!==null&&player){
+  var dx=tx-player.x,dy=ty-player.y,d=Math.hypot(dx,dy);
+  if(d>14){var m=Math.min(1,d/90);return{x:dx/d*m,y:dy/d*m,steer:true}}
+ }
+ return{x:0,y:0,steer:false};
+}
+function inputActive(){
+ return touch.active||mouse.down||(mouse.active&&state==="playing")||keys["w"]||keys["a"]||keys["s"]||keys["d"]||keys["arrowup"]||keys["arrowdown"]||keys["arrowleft"]||keys["arrowright"];
 }
 function update(dt){
  time+=dt;
@@ -617,17 +598,16 @@ function update(dt){
  texts=texts.filter(function(t){t.t-=dt;t.y-=34*dt;return t.t>0});
  slashes=slashes.filter(function(s){s.t-=dt;return s.t>0});
  if(slashCd>0)slashCd-=dt;
- $("slash-btn").classList.toggle("cooling",slashCd>0);
 
  if(state==="playing"||state==="sailing")elapsed+=dt;
  if(dashCd>0)dashCd-=dt;
- $("dash-btn").classList.toggle("cooling",dashCd>0);
  if(comboTimer>0){comboTimer-=dt;if(comboTimer<=0){combo=0;$("combo").classList.remove("on")}}
- if(state==="clear"){clearTimer-=dt;if(clearTimer<=0&&clearNext){var fn=clearNext;clearNext=null;fn()}return}
+ seaScroll+=dt*((state==="clear")?520:(state==="playing"||state==="sailing")?95:36);
+ if(state==="clear"){clearTimer-=dt;player.y=Math.max(H*.42,player.y-130*dt);if(clearTimer<=0&&clearNext){var fn=clearNext;clearNext=null;fn()}return}
  if(state==="sailing"){updateSailing(dt);return}
  if(state!=="playing")return;
 
- var mv=moveInput(),speed=292;
+ var mv=moveInput(),speed=360;
  if(player.dashT>0){
   player.dashT-=dt;player.vx=player.dashX*980;player.vy=player.dashY*980;
   particles.push({x:player.x,y:player.y,vx:rand(-30,30),vy:rand(-30,30),t:.32,max:.32,color:"#5eead4",r:rand(4,8)});
@@ -635,23 +615,23 @@ function update(dt){
   player.vx+=(mv.x*speed-player.vx)*Math.min(1,dt*12);
   player.vy+=(mv.y*speed-player.vy)*Math.min(1,dt*12);
  }
- player.x=clamp(player.x+player.vx*dt,30,Math.max(60,W-104));
- player.y=clamp(player.y+player.vy*dt,96,H-30);
- if(Math.hypot(player.vx,player.vy)>25){player.heading=Math.atan2(player.vy,player.vx);player.walk+=dt*11}
+ player.x=clamp(player.x+player.vx*dt,52,Math.max(90,W-118));
+ player.y=clamp(player.y+player.vy*dt,168,H-64);
+ player.heading=-Math.PI/2+clamp(player.vx/1100,-.4,.4);if(Math.hypot(player.vx,player.vy)>25)player.walk+=dt*11
  if(player.invuln>0)player.invuln-=dt;
  if(player.muzzle>0)player.muzzle-=dt;
  if(player.fireCd>0)player.fireCd-=dt;
 
- var firing=false;
- if(sticks.right.mag>.25){player.aim=Math.atan2(sticks.right.dy,sticks.right.dx);firing=true}
- else if(mouse.active){player.aim=Math.atan2(mouse.y-player.y,mouse.x-player.x);firing=mouse.down}
+ var firing=false,nearest=null,nd=1e9;
+ enemies.forEach(function(e){var d=Math.hypot(e.x-player.x,e.y-player.y);if(d<nd){nd=d;nearest=e}});
+ if(nearest){player.aim=Math.atan2(nearest.y-player.y,nearest.x-player.x);firing=inputActive()&&nd<620}
  else player.aim=player.heading;
 
  var L=getLevel(level);
  if(firing&&player.fireCd<=0){
   player.fireCd=L.fireRate;player.muzzle=.06;sfx.shoot();
   var spread=rand(-.035,.035),a=player.aim+spread;
-  bullets.push({x:player.x+Math.cos(player.aim)*30,y:player.y+Math.sin(player.aim)*30,
+  bullets.push({x:player.x+Math.cos(player.aim)*34,y:player.y-18+Math.sin(player.aim)*34,
    vx:Math.cos(a)*860,vy:Math.sin(a)*860,r:Math.min(9,5+Math.floor(level/3)),dmg:L.bulletDmg*swordPower,color:L.bullet,t:1.1});
  }
 
@@ -731,66 +711,63 @@ function updateSailing(dt){
 
 /* Drawing */
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawIsland(x,y,s,icon,seed){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ ctx.fillStyle="rgba(165,243,252,.35)";ctx.beginPath();ctx.ellipse(0,16,132,34,0,0,6.283);ctx.fill();
+ ctx.fillStyle="#fde68a";ctx.beginPath();ctx.ellipse(0,10,118,36,0,0,6.283);ctx.fill();
+ ctx.fillStyle="#16a34a";ctx.beginPath();ctx.ellipse(0,-4,94,40,0,0,6.283);ctx.fill();
+ ctx.fillStyle="#15803d";ctx.beginPath();ctx.ellipse(-24,-14,52,28,0,0,6.283);ctx.fill();
+ ctx.fillStyle="#22c55e";ctx.beginPath();ctx.ellipse(30,-16,46,24,0,0,6.283);ctx.fill();
+ // palms
+ [[-52,-18],[44,-24],[2,-34]].forEach(function(p,i){
+  ctx.strokeStyle="#854d0e";ctx.lineWidth=6;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(p[0],p[1]+22);ctx.quadraticCurveTo(p[0]+6,p[1]+2,p[0]+14,p[1]-16);ctx.stroke();
+  ctx.strokeStyle="#15803d";ctx.lineWidth=5;
+  for(var k=0;k<6;k++){var a=-2.8+k*.56+Math.sin(time*1.6+seed+i)*.06;
+   ctx.beginPath();ctx.moveTo(p[0]+14,p[1]-16);
+   ctx.quadraticCurveTo(p[0]+14+Math.cos(a)*26,p[1]-16+Math.sin(a)*18-10,p[0]+14+Math.cos(a)*44,p[1]-16+Math.sin(a)*30+12);ctx.stroke()}
+ });
+ if(icon){ctx.font="30px serif";ctx.textAlign="center";ctx.fillText(icon,0,2)}
+ ctx.restore();
+}
 function drawBackground(){
- var g;
- if(state==="sailing"){
-  g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#0e7490");g.addColorStop(.55,"#155e75");g.addColorStop(1,"#082f3a");
-  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  ctx.strokeStyle="rgba(165,243,252,.34)";ctx.lineWidth=2;
-  for(var y=-40;y<H+40;y+=46){
-   ctx.beginPath();
-   for(var x=0;x<=W;x+=28)ctx.lineTo(x,y+((time*90)%46)+Math.sin(x*.025+time*2+y)*5);
-   ctx.stroke();
-  }
-  // destination island at top, growing as you approach
-  var s=.55+sailProgress*.75,ix=W/2,iy=64;
-  ctx.save();ctx.translate(ix,iy);ctx.scale(s,s);
-  ctx.fillStyle="#fde68a";ctx.beginPath();ctx.ellipse(0,18,150,34,0,0,6.283);ctx.fill();
-  ctx.fillStyle="#15803d";ctx.beginPath();ctx.ellipse(0,2,118,42,0,0,6.283);ctx.fill();
-  ctx.font="34px serif";ctx.textAlign="center";ctx.fillText(isleIcon(level),0,8);
-  ctx.restore();
-  // progress bar
-  ctx.fillStyle="rgba(7,24,17,.72)";rr(W/2-130,104,260,16,8);ctx.fill();
-  ctx.fillStyle="#fbbf24";rr(W/2-126,108,252*clamp(sailProgress,0,1),8,4);ctx.fill();
-  ctx.fillStyle="#fff";ctx.font="800 11px Alegreya Sans";ctx.textAlign="center";
-  ctx.fillText("SAILING TO "+getLevel(level).name.toUpperCase(),W/2,140);
-  return;
- }
- var palettes=[
-  ["#f59e0b","#fef3c7","#65a30d","#166534"],
-  ["#0f766e","#a7f3d0","#15803d","#052e16"],
-  ["#581c87","#e9d5ff","#365314","#1a2e05"],
-  ["#9a3412","#ffedd5","#b45309","#431407"],
-  ["#155e75","#e0f2fe","#0e7490","#082f49"],
-  ["#831843","#fce7f3","#9d174d","#500724"]
- ][(level-1)%6];
- g=ctx.createRadialGradient(W/2,H*.42,80,W/2,H/2,Math.max(W,H)*.78);
- g.addColorStop(0,palettes[1]);g.addColorStop(.38,palettes[2]);g.addColorStop(1,palettes[3]);
+ var g=ctx.createLinearGradient(0,0,0,H);
+ g.addColorStop(0,"#0e7490");g.addColorStop(.5,"#0f5e73");g.addColorStop(1,"#062f3d");
  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
- // sea edge
- ctx.strokeStyle="rgba(34,211,238,.55)";ctx.lineWidth=18;ctx.strokeRect(4,4,W-8,H-8);
- ctx.strokeStyle="rgba(254,243,199,.75)";ctx.lineWidth=5;ctx.strokeRect(16,16,W-32,H-32);
+ // scrolling waves — the sea reels upward past the ship
+ ctx.strokeStyle="rgba(165,243,252,.30)";ctx.lineWidth=2;ctx.lineCap="round";
+ var gap=52,off=seaScroll%gap;
+ for(var y=-gap+off;y<H+gap;y+=gap){
+  ctx.beginPath();
+  for(var x=0;x<=W;x+=30)ctx.lineTo(x,y+Math.sin(x*.028+time*2+y*.05)*4);
+  ctx.stroke();
+ }
  decor.forEach(function(d){
+  var yy=(d.y*H+seaScroll*.7)%H;
   ctx.fillStyle="rgba(255,255,255,"+d.a+")";
-  ctx.beginPath();ctx.arc(d.x*W,d.y*H,d.r,0,6.283);ctx.fill();
+  ctx.beginPath();ctx.arc(d.x*W,yy,d.r,0,6.283);ctx.fill();
  });
- // ruins / palms / rocks (deterministic-ish positions)
- var spots=[[.12,.22],[.86,.2],[.14,.82],[.84,.8],[.5,.16],[.24,.5],[.74,.52]];
- spots.forEach(function(s,i){
-  var x=s[0]*W,y=s[1]*H;
-  ctx.save();ctx.translate(x,y);
-  if(i%3===0){ // stone ruin
-   ctx.fillStyle="rgba(87,83,78,.9)";rr(-24,-34,48,68,5);ctx.fill();
-   ctx.fillStyle="rgba(41,37,36,.9)";rr(-13,-18,26,36,12);ctx.fill();
-   ctx.strokeStyle="rgba(251,191,36,.55)";ctx.lineWidth=2;ctx.strokeRect(-24,-34,48,68);
-  }else{ // palm
-   ctx.strokeStyle="#854d0e";ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,30);ctx.quadraticCurveTo(8,0,18,-28);ctx.stroke();
-   ctx.strokeStyle="#16a34a";ctx.lineWidth=6;ctx.lineCap="round";
-   for(var k=0;k<6;k++){var a=-2.7+k*.55+Math.sin(time*1.4+i)*.05;
-    ctx.beginPath();ctx.moveTo(18,-28);ctx.quadraticCurveTo(18+Math.cos(a)*34,-28+Math.sin(a)*24-12,18+Math.cos(a)*58,-28+Math.sin(a)*38+14);ctx.stroke()}
-  }
-  ctx.restore();
- });
+ // passing islands in the sea — endless reel on both sides
+ var spacing=Math.max(340,H*.62),base=Math.floor(seaScroll/spacing);
+ for(var i=-1;i<4;i++){
+  var idx=base+i,yy2=(idx*spacing-seaScroll)+spacing*.5;
+  var side=(idx%2===0)?0.13:0.82;
+  var xx=W*side+Math.sin(idx*2.7)*26;
+  if(yy2>-130&&yy2<H+130)drawIsland(xx,yy2,.52+((idx*37)%10)/38,null,idx);
+ }
+ // the island being conquered, ahead at the top
+ if(state!=="menu"){
+  var iy=104+Math.sin(time*1.3)*4;
+  drawIsland(W/2,iy,Math.min(1.25,Math.max(.8,W/760)),isleIcon(level),level*3);
+  ctx.font="900 12px Alegreya Sans";ctx.textAlign="center";ctx.fillStyle="#fef3c7";
+  ctx.shadowColor="#000";ctx.shadowBlur=6;
+  ctx.fillText(isleIcon(level)+" "+getLevel(level).name.toUpperCase()+" · LEVEL "+level,W/2,iy+64);
+  ctx.shadowBlur=0;
+ }else{
+  drawIsland(W/2,H*.24,1.05,"🏝️",1);
+  drawIsland(W*.16,H*.72,.6,null,5);
+  drawIsland(W*.86,H*.62,.55,null,8);
+ }
 }
 function drawShip(x,y,scaleShip){
  ctx.save();ctx.translate(x,y);ctx.rotate(player.heading+Math.PI/2);ctx.scale(scaleShip,scaleShip);
@@ -906,9 +883,6 @@ function drawEnemy(e){
  ctx.fillStyle="#dc2626";ctx.beginPath();ctx.arc(e.r*.78,-e.r*.28,2.6,0,6.283);ctx.arc(e.r*.78,e.r*.28,2.6,0,6.283);ctx.fill();
  ctx.restore();
  // name + hp
- ctx.textAlign="center";ctx.font="800 10px Alegreya Sans";ctx.fillStyle="rgba(255,255,255,.92)";
- ctx.shadowColor="#000";ctx.shadowBlur=4;
- ctx.fillText(cfg.label.toUpperCase(),e.x,e.y-e.r-18);ctx.shadowBlur=0;
  ctx.fillStyle="rgba(0,0,0,.55)";rr(e.x-26,e.y-e.r-14,52,7,4);ctx.fill();
  ctx.fillStyle=e.hp/e.maxHp>.35?"#4ade80":"#f87171";
  rr(e.x-24,e.y-e.r-12,48*clamp(e.hp/e.maxHp,0,1),3,2);ctx.fill();
@@ -933,26 +907,24 @@ function draw(){
   ctx.shadowColor=p.type==="health"?"#22c55e":"#fbbf24";ctx.shadowBlur=16;
   ctx.fillText(p.type==="health"?"❤️":"🪙",p.x,p.y+bobY);ctx.shadowBlur=0;
  });
- if(state==="sailing"){
-  sailCoins.forEach(function(c){ctx.font="28px serif";ctx.textAlign="center";ctx.shadowColor="#fbbf24";ctx.shadowBlur=16;ctx.fillText("🪙",c.x,c.y);ctx.shadowBlur=0});
-  rocks.forEach(function(r){
-   ctx.fillStyle="#57534e";ctx.beginPath();
-   for(var i=0;i<7;i++){var a=i/7*6.283,rad=r.r*(i%2?.78:1);var x=r.x+Math.cos(a)*rad,y=r.y+Math.sin(a)*rad*.8;i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
-   ctx.closePath();ctx.fill();ctx.strokeStyle="rgba(255,255,255,.5)";ctx.lineWidth=2;ctx.stroke();
-  });
-  drawShip(player.x,player.y,1);
- }else{
-  // beached longship at bottom-left as home base
-  if(state!=="menu"){ctx.save();ctx.globalAlpha=.92;var oldHeading=player.heading;player.heading=-Math.PI/2;drawShip(92,H-72,.72);player.heading=oldHeading;ctx.restore()}
-  enemies.forEach(drawEnemy);
-  slashes.forEach(function(s){
-   ctx.save();ctx.translate(player.x,player.y);ctx.rotate(s.a);
-   ctx.globalAlpha=clamp(s.t/.18,0,1);ctx.strokeStyle=s.color;ctx.lineWidth=13;ctx.lineCap="round";
-   ctx.shadowColor=s.color;ctx.shadowBlur=20;
-   ctx.beginPath();ctx.arc(0,0,82,-1.05,1.05);ctx.stroke();ctx.restore();
-  });
-  if(state!=="gameover")drawViking(player.x,player.y,1);
+ // wake under the longship
+ if(state!=="menu"&&state!=="gameover"){
+  ctx.strokeStyle="rgba(224,242,254,.5)";ctx.lineWidth=3;
+  for(var wi=0;wi<3;wi++){ctx.beginPath();ctx.ellipse(player.x,player.y+34+wi*14,34+wi*16+Math.sin(time*6+wi)*4,10+wi*4,0,0,6.283);ctx.stroke()}
  }
+ enemies.forEach(function(e){
+  ctx.strokeStyle="rgba(224,242,254,.4)";ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.ellipse(e.x,e.y+e.r*.7,e.r*1.15,e.r*.36,0,0,6.283);ctx.stroke();
+  drawEnemy(e);
+ });
+ slashes.forEach(function(s){
+  ctx.save();ctx.translate(player.x,player.y-14);ctx.rotate(s.a);
+  ctx.globalAlpha=clamp(s.t/.18,0,1);ctx.strokeStyle=s.color;ctx.lineWidth=13;ctx.lineCap="round";
+  ctx.shadowColor=s.color;ctx.shadowBlur=20;
+  ctx.beginPath();ctx.arc(0,0,88,-1.05,1.05);ctx.stroke();ctx.restore();
+ });
+ if(state==="menu"){player.heading=-Math.PI/2;drawShip(W/2,H*.78,.95)}
+ else if(state!=="gameover")drawShip(player.x,player.y,.92);
  bullets.forEach(function(b){
   ctx.save();ctx.strokeStyle=b.color;ctx.lineWidth=5;ctx.lineCap="round";
   ctx.shadowColor=b.color;ctx.shadowBlur=16;
@@ -985,8 +957,6 @@ $("quit-btn").addEventListener("click",toMenu);
 $("resume-btn").addEventListener("click",resumeGame);
 $("pause-btn").addEventListener("click",function(){initAudio();if(state==="playing"||state==="sailing")pauseGame();else if(state==="paused")resumeGame()});
 $("mute-btn").addEventListener("click",toggleMute);
-$("slash-btn").addEventListener("pointerdown",function(e){e.preventDefault();initAudio();trySlash()});
-$("dash-btn").addEventListener("pointerdown",function(e){e.preventDefault();initAudio();tryDash()});
 updateHud();
 })();
 </script>

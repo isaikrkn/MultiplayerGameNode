@@ -18,64 +18,51 @@ button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 #stage{position:fixed;inset:0;height:100dvh;overflow:hidden;background:linear-gradient(180deg,#0d3b3a,#071510);touch-action:none;user-select:none;-webkit-user-select:none}
 #game{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 
-/* HUD */
-#hud{position:absolute;top:0;left:0;right:0;z-index:6;display:none;gap:8px;align-items:flex-start;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;pointer-events:none}
+/* HUD — small, top-left corner only */
+#hud{position:absolute;top:0;left:0;z-index:6;display:none;align-items:flex-start;gap:6px;padding:calc(8px + env(safe-area-inset-top,0px)) 0 0 calc(10px + env(safe-area-inset-left,0px));pointer-events:none}
 #hud.on{display:flex}
-.hud-box{background:rgba(7,24,17,.78);border:1px solid rgba(251,191,36,.32);border-radius:13px;padding:7px 12px;backdrop-filter:blur(7px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
-#hp-wrap{min-width:170px}
-.hud-label{font-size:10px;letter-spacing:.18em;font-weight:800;color:#b9cda9;display:flex;justify-content:space-between;gap:10px}
+.hud-box{background:rgba(7,24,17,.68);border:1px solid rgba(251,191,36,.3);border-radius:12px;padding:6px 10px;backdrop-filter:blur(6px)}
+#hp-wrap{width:158px}
+.hud-label{font-size:10px;letter-spacing:.14em;font-weight:800;color:#b9cda9;display:flex;justify-content:space-between;gap:8px}
 .hud-label b{color:#fff;font-size:12px;letter-spacing:0}
-#hp-bar{height:12px;margin-top:5px;border-radius:7px;background:rgba(255,255,255,.13);overflow:hidden}
-#hp-fill{height:100%;width:100%;border-radius:7px;background:linear-gradient(90deg,#14b8a6,#4ade80);transition:width .18s}
+#level-label{font-family:Cinzel,serif;font-weight:900;font-size:14px;letter-spacing:.06em;color:#fde68a}
+#hp-bar{height:9px;margin:4px 0 5px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}
+#hp-fill{height:100%;width:100%;border-radius:6px;background:linear-gradient(90deg,#14b8a6,#4ade80);transition:width .18s}
 #hp-fill.low{background:linear-gradient(90deg,#dc2626,#f97316)}
-#hud-center{margin:0 auto;text-align:center;min-width:170px}
-#level-label{font-family:Cinzel,serif;font-weight:900;font-size:18px;letter-spacing:.08em;line-height:1.05}
-#island-label{color:#fcd34d;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-#enemies-label{color:#d8e6c8;font-size:11px;font-weight:700;letter-spacing:.1em}
-#score-wrap{text-align:right;min-width:172px}
-#score{font-family:Cinzel,serif;font-size:21px;font-weight:900;color:#fde68a;line-height:1.05;font-variant-numeric:tabular-nums}
-#gold-line{font-size:12px;font-weight:800;color:#fbbf24;letter-spacing:.06em}
-#sword-line{font-size:11px;font-weight:800;letter-spacing:.08em;color:#e0f2fe;text-transform:uppercase}
-.icon-btn{pointer-events:auto;width:46px;height:46px;border-radius:12px;border:1px solid rgba(251,191,36,.4);background:rgba(7,24,17,.82);color:#fff;font-size:18px;display:grid;place-items:center}
+#hud-line{font-size:11.5px;font-weight:800;color:#fde68a;letter-spacing:.03em;white-space:nowrap}
+#hud-line .gold{color:#fbbf24}
+#sword-line{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#e0f2fe;text-transform:uppercase;white-space:nowrap}
+#enemies-label{font-size:10px;font-weight:800;letter-spacing:.1em;color:#a7f3d0}
+.hud-btns{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:calc(10px + env(safe-area-inset-right,0px));z-index:6;display:none;gap:6px}
+#hud.on + .hud-btns{display:flex}
+.icon-btn{pointer-events:auto;width:40px;height:40px;border-radius:11px;border:1px solid rgba(251,191,36,.35);background:rgba(7,24,17,.68);color:#fff;font-size:16px;display:grid;place-items:center}
 .icon-btn:active{transform:scale(.95)}
 
 /* Vertical island reel */
-#reel{position:absolute;z-index:5;right:calc(10px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:none;width:74px;padding:12px 6px 10px;border-radius:18px;background:rgba(7,24,17,.66);border:1px solid rgba(251,191,36,.28);backdrop-filter:blur(7px);text-align:center}
+#reel{position:absolute;z-index:5;right:calc(10px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:none;width:62px;padding:10px 4px 8px;border-radius:18px;background:rgba(7,24,17,.5);border:1px solid rgba(251,191,36,.28);backdrop-filter:blur(7px);text-align:center}
 #reel.on{display:block}
-#reel h3{margin:0 0 8px;font-size:9px;letter-spacing:.2em;color:#b9cda9}
+#reel h3{margin:0 0 6px;font-size:14px}
 .reel-track{position:relative;display:flex;flex-direction:column;align-items:center;gap:26px;padding:4px 0}
 .reel-track:before{content:"";position:absolute;top:18px;bottom:18px;left:50%;width:3px;transform:translateX(-50%);border-radius:3px;background:repeating-linear-gradient(180deg,rgba(125,211,252,.75) 0 6px,transparent 6px 12px)}
 .isle{position:relative;z-index:1;width:48px}
 .isle .land{width:42px;height:42px;margin:auto;border-radius:48% 52% 55% 45%;display:grid;place-items:center;font-size:19px;background:radial-gradient(circle at 45% 35%,#86efac,#15803d 58%,#854d0e 72%);border:2px solid rgba(254,243,199,.55);box-shadow:0 5px 14px rgba(0,0,0,.4);filter:grayscale(.55) brightness(.72)}
-.isle span{display:block;margin-top:3px;font-size:9px;font-weight:900;letter-spacing:.08em;color:#cbd5b5;line-height:1.1}
+.isle span{display:block;margin-top:2px;font-size:11px;font-weight:900;letter-spacing:.08em;color:#cbd5b5;line-height:1.1}
 .isle.current .land{filter:none;border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.25),0 0 22px rgba(251,191,36,.55)}
 .isle.current span{color:#fde68a}
 .isle.done .land{filter:none}
 .isle.done:after{content:"✓";position:absolute;right:0;top:-5px;width:18px;height:18px;border-radius:50%;background:#f59e0b;color:#231303;font-size:12px;font-weight:900;display:grid;place-items:center;border:2px solid #fef3c7}
 #reel-ship{position:absolute;z-index:2;left:2px;font-size:17px;transition:top .8s ease;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
 
-/* Banner */
-#banner{position:absolute;left:50%;top:25%;transform:translate(-50%,-50%) scale(.94);z-index:7;width:min(92vw,700px);text-align:center;pointer-events:none;opacity:0;transition:opacity .25s,transform .25s}
-#banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#banner h2{margin:0;font-family:Cinzel,serif;font-weight:900;letter-spacing:.1em;font-size:clamp(29px,6vw,54px);color:#fff;text-shadow:0 0 28px rgba(45,212,191,.75),0 4px 0 rgba(69,26,3,.9)}
-#banner p{margin:5px 0 0;color:#fde68a;font-weight:800;letter-spacing:.12em;font-size:clamp(11px,2vw,15px);text-transform:uppercase;text-shadow:0 2px 10px #000}
+/* Banner — brief, small, at the top */
+#banner{position:absolute;left:50%;top:calc(104px + env(safe-area-inset-top,0px));transform:translate(-50%,0) scale(.96);z-index:7;width:min(92vw,560px);text-align:center;pointer-events:none;opacity:0;transition:opacity .22s,transform .22s}
+#banner.show{opacity:1;transform:translate(-50%,0) scale(1)}
+#banner h2{margin:0;font-family:Cinzel,serif;font-weight:900;letter-spacing:.08em;font-size:clamp(19px,3.6vw,30px);color:#fff;text-shadow:0 0 20px rgba(45,212,191,.8),0 3px 0 rgba(69,26,3,.9)}
+#banner p{margin:2px 0 0;color:#fde68a;font-weight:800;letter-spacing:.1em;font-size:clamp(10px,1.8vw,13px);text-transform:uppercase;text-shadow:0 2px 8px #000}
 
-/* Dialogue / chat panel */
-#dialogue{position:absolute;z-index:8;left:50%;transform:translateX(-50%);bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(620px,calc(100vw - 300px));display:none;background:rgba(8,27,19,.92);border:1px solid rgba(251,191,36,.48);border-radius:18px;padding:11px 14px 12px;box-shadow:0 16px 42px rgba(0,0,0,.5);backdrop-filter:blur(9px)}
-#dialogue.on{display:block}
-#dialogue.choice{width:min(660px,calc(100vw - 24px));bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-color:#fbbf24}
-.chat-head{display:flex;align-items:center;gap:9px}
-.avatar{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:radial-gradient(circle at 35% 30%,#fde68a,#b45309);border:2px solid #fef3c7}
-#speaker{font-family:Cinzel,serif;font-weight:900;letter-spacing:.1em;font-size:12px;color:#fcd34d}
-#objective{margin-left:auto;font-size:10px;font-weight:900;letter-spacing:.14em;color:#5eead4;text-transform:uppercase;text-align:right}
-#chat-text{margin:6px 0 0;font-size:15.5px;line-height:1.42;color:#fff7dd}
-#choices{display:none;gap:8px;margin-top:11px}
-#dialogue.choice #choices{display:grid;grid-template-columns:repeat(3,1fr)}
-.choice-btn{min-height:58px;border-radius:13px;border:1px solid rgba(94,234,212,.5);background:linear-gradient(180deg,rgba(20,83,45,.95),rgba(8,47,34,.95));color:#ecfdf5;padding:8px 10px;text-align:left;font-size:13.5px;font-weight:700;line-height:1.25}
-.choice-btn b{display:inline-grid;place-items:center;width:23px;height:23px;margin-right:6px;border-radius:50%;background:#f59e0b;color:#231303;font-family:Cinzel,serif}
-.choice-btn small{display:block;margin-top:3px;color:#a7f3d0;font-weight:600}
-.choice-btn:active{transform:scale(.98)}
-
+/* Combo */
+#combo{position:absolute;z-index:6;left:50%;top:calc(156px + env(safe-area-inset-top,0px));transform:translateX(-50%) scale(1);font-family:Cinzel,serif;font-weight:900;font-size:clamp(16px,3vw,24px);letter-spacing:.08em;color:#fde68a;text-shadow:0 0 22px rgba(245,158,11,.85),0 3px 0 rgba(69,26,3,.9);opacity:0;transition:opacity .18s;pointer-events:none;white-space:nowrap}
+#combo.on{opacity:1}
+#combo.pop{transform:translateX(-50%) scale(1.22)}
 /* Sticks */
 .stick{position:absolute;z-index:4;width:118px;height:118px;border-radius:50%;border:2px solid rgba(94,234,212,.38);background:radial-gradient(circle,rgba(13,51,42,.22),rgba(7,24,17,.52) 72%);pointer-events:none;opacity:0;transition:opacity .2s;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .stick.on{opacity:1}
@@ -88,14 +75,16 @@ button:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
 #slash-btn{position:absolute;z-index:5;width:66px;height:66px;border-radius:50%;right:calc(104px + env(safe-area-inset-right,0px));bottom:calc(146px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border:2px solid rgba(251,191,36,.75);color:#fde68a;font-weight:900;font-size:10px;background:radial-gradient(circle at 35% 30%,rgba(245,158,11,.55),rgba(69,26,3,.9) 72%);display:none;place-items:center;text-align:center;line-height:1.15}
 #slash-btn.on{display:grid}
 #slash-btn.cooling{opacity:.4}
-#hint{position:absolute;z-index:4;left:50%;top:calc(88px + env(safe-area-inset-top,0px));transform:translateX(-50%);padding:5px 13px;border-radius:999px;background:rgba(7,24,17,.58);border:1px solid rgba(251,191,36,.22);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:rgba(254,243,199,.85);white-space:nowrap;opacity:0;transition:opacity .4s;pointer-events:none}
-#hint.on{opacity:1}
+#dash-btn{position:absolute;z-index:5;width:60px;height:60px;border-radius:50%;right:calc(186px + env(safe-area-inset-right,0px));bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border:2px solid rgba(94,234,212,.8);color:#a5f3fc;font-weight:900;font-size:10px;background:radial-gradient(circle at 35% 30%,rgba(13,148,136,.6),rgba(4,47,46,.92) 72%);display:none;place-items:center;text-align:center;line-height:1.15}
+#dash-btn.on{display:grid}
+#dash-btn.cooling{opacity:.35}
+#hint{display:none}
 #dmg-flash{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,transparent 52%,rgba(220,38,38,.55))}
 
 /* Overlays */
 .overlay{position:absolute;inset:0;z-index:10;display:none;align-items:center;justify-content:center;overflow-y:auto;padding:18px 14px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,rgba(67,20,7,.28),rgba(4,18,13,.58) 58%,rgba(3,12,9,.82));backdrop-filter:blur(3px)}
 .overlay.show{display:flex}
-.panel{width:min(820px,100%);margin:auto;text-align:center}
+.panel{width:min(620px,100%);margin:auto;text-align:center}
 .kicker{letter-spacing:.32em;font-size:11px;font-weight:900;color:#fcd34d;margin:0 0 6px;text-shadow:0 2px 10px #000}
 h1{margin:0;font-family:Cinzel,serif;font-weight:900;font-size:clamp(40px,8.5vw,76px);line-height:.98;letter-spacing:.04em;color:#fff;text-shadow:0 0 34px rgba(251,146,60,.55),0 5px 0 rgba(69,26,3,.95)}
 h1 .accent{color:#fbbf24}
@@ -125,11 +114,7 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
 .pause-actions button{width:100%}
 
 @media(max-width:760px){
-  #dialogue{width:calc(100vw - 24px);bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:9px 12px}
-  #dialogue.choice{bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #chat-text{font-size:14px}
-  #dialogue.choice #choices{grid-template-columns:1fr}
-  .choice-btn{min-height:48px}
+  #dash-btn{right:calc(156px + env(safe-area-inset-right,0px));bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   #reel{width:58px;right:6px;padding:9px 3px 8px}
   .isle{width:42px}.isle .land{width:36px;height:36px;font-size:16px}
   .reel-track{gap:20px}
@@ -137,25 +122,17 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
   #slash-btn{right:calc(82px + env(safe-area-inset-right,0px));bottom:calc(138px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 }
 @media(max-width:560px){
-  #hud{gap:5px;padding-left:7px;padding-right:7px}
-  .hud-box{padding:6px 8px}
-  #hp-wrap{min-width:104px}#hud-center{min-width:112px}#score-wrap{min-width:104px}
-  #level-label{font-size:13px}#score{font-size:17px}#sword-line{font-size:9px}
-  .icon-btn{width:42px;height:42px}
-  .hud-btns{position:absolute;right:7px;top:calc(82px + env(safe-area-inset-top,0px));display:flex;gap:6px}
-  #hint{display:none}
+  #hp-wrap{width:132px}
+  .hud-box{padding:5px 8px}
+  #level-label{font-size:12px}#hud-line{font-size:10.5px}
+  .icon-btn{width:38px;height:38px}
   .stick{width:106px;height:106px}
-  .journey{flex-direction:column}.arrow{transform:rotate(90deg)}
-  .step{padding:10px}
 }
 @media(max-height:560px) and (orientation:landscape){
   h1{font-size:42px}.subtitle{font-size:13.5px;margin-top:7px}
   .journey{margin-top:12px}.step{padding:9px}.step .icon{font-size:21px}
   .controls{margin-top:9px;padding:7px 11px}.actions{margin-top:12px}
   .btn-primary{min-height:50px;font-size:16px;padding:10px 34px}
-  #dialogue{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #dialogue.choice{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  #dialogue.choice #choices{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -166,69 +143,42 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
 
   <div id="hud">
     <div class="hud-box" id="hp-wrap">
-      <div class="hud-label"><span>HEALTH</span><b id="hp-num">100</b></div>
+      <div class="hud-label"><span id="level-label">LEVEL 1</span><b id="hp-num">100</b></div>
       <div id="hp-bar"><div id="hp-fill"></div></div>
-    </div>
-    <div class="hud-box" id="hud-center">
-      <div id="level-label">LEVEL 1</div>
-      <div id="island-label">Crystal Shore</div>
-      <div id="enemies-label">BEASTS LEFT: 0</div>
-    </div>
-    <div class="hud-box" id="score-wrap">
-      <div id="score">0 PTS</div>
-      <div id="gold-line">🪙 0 GOLD</div>
+      <div id="hud-line"><span id="score">0 PTS</span> · <span class="gold" id="gold-line">🪙 0</span></div>
       <div id="sword-line">⚔ Crystal Sword</div>
+      <div id="enemies-label">WAVE 1 · 0 LEFT</div>
     </div>
-    <div class="hud-btns">
-      <button class="icon-btn" id="mute-btn" aria-label="Mute sound" title="Sound (M)">🔊</button>
-      <button class="icon-btn" id="pause-btn" aria-label="Pause game" title="Pause (Esc)">⏸</button>
-    </div>
+  </div>
+  <div class="hud-btns">
+    <button class="icon-btn" id="mute-btn" aria-label="Mute sound" title="Sound (M)">🔊</button>
+    <button class="icon-btn" id="pause-btn" aria-label="Pause game" title="Pause (Esc)">⏸</button>
   </div>
 
   <aside id="reel" aria-label="Island journey">
-    <h3>JOURNEY</h3>
+    <h3>⛵</h3>
     <div class="reel-track">
       <div id="reel-ship">⛵</div>
-      <div class="isle" id="isle-3"><div class="land">👹</div><span>LEVEL 3<br>Monster Isle</span></div>
-      <div class="isle" id="isle-2"><div class="land">🌴</div><span>LEVEL 2<br>Silver Jungle</span></div>
-      <div class="isle" id="isle-1"><div class="land">🏝️</div><span>LEVEL 1<br>Crystal Shore</span></div>
+      <div class="isle" id="isle-3"><div class="land">👹</div><span>3</span></div>
+      <div class="isle" id="isle-2"><div class="land">🌴</div><span>2</span></div>
+      <div class="isle" id="isle-1"><div class="land">🏝️</div><span>1</span></div>
     </div>
   </aside>
 
   <div id="banner"><h2 id="banner-title">LEVEL 1</h2><p id="banner-sub">Get ready</p></div>
-  <div id="hint">Left stick move · Right stick fire white bullets · ⚔ slash · WASD + mouse on PC</div>
+  <div id="combo"></div>
 
   <div class="stick" id="stick-left"><div class="nub"></div><span class="tag">MOVE</span></div>
   <div class="stick" id="stick-right"><div class="nub"></div><span class="tag">FIRE</span></div>
   <button id="slash-btn" aria-label="Sword slash">⚔<br>SLASH</button>
+  <button id="dash-btn" aria-label="Dash">💨<br>DASH</button>
 
-  <section id="dialogue" aria-live="polite">
-    <div class="chat-head">
-      <div class="avatar" id="avatar">🧔</div>
-      <div id="speaker">THE VIKING</div>
-      <div id="objective">Objective</div>
-    </div>
-    <p id="chat-text">Welcome, explorer.</p>
-    <div id="choices"></div>
-  </section>
 
   <section class="overlay show" id="menu">
     <div class="panel">
-      <p class="kicker">ONE HERO · ONE LONGSHIP · THREE ISLANDS</p>
       <h1>VINLAND <span class="accent">VOYAGE</span></h1>
-      <p class="subtitle">A lone Viking explorer sails to exotic American lands. Read the dialogue,
-        choose <b>A</b>, <b>B</b> or <b>C</b>, conquer each island, collect gold and points,
-        and earn stronger swords.</p>
-      <div class="journey">
-        <div class="step"><div class="icon">🏝️</div><b>LEVEL 1 · CRYSTAL SHORE</b><span>Exotic beasts want to devour you. Your secret Crystal Sword fires white bullets.</span></div>
-        <div class="arrow">➜</div>
-        <div class="step"><div class="icon">🌴</div><b>LEVEL 2 · SILVER JUNGLE</b><span>Sail north, earn the Silver Sword and face tougher animals.</span></div>
-        <div class="arrow">➜</div>
-        <div class="step"><div class="icon">👹</div><b>LEVEL 3 · MONSTER ISLE</b><span>Defeat the bigger monsters. Win all three islands to earn the Golden Sword.</span></div>
-      </div>
-      <div class="controls"><b>How to play:</b> left stick moves, right stick aims and fires, ⚔ button slashes.
-        On PC use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>, mouse to aim and fire, <kbd>F</kbd> to slash.</div>
-      <div class="actions"><button class="btn-primary" id="play-btn">⚑ &nbsp;START LEVEL 1</button></div>
+      <div class="controls">◀ left stick move · right stick fire ▶ · ⚔ slash · 💨 dash<br>PC: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + mouse · <kbd>F</kbd> slash · <kbd>Shift</kbd> dash</div>
+      <div class="actions"><button class="btn-primary" id="play-btn">▶ &nbsp;PLAY</button></div>
     </div>
   </section>
 
@@ -247,7 +197,7 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
   <section class="overlay" id="gameover-menu">
     <div class="panel small-panel">
       <h2 class="danger">THE VOYAGE ENDS</h2>
-      <p id="final-flavor">The beasts were too strong this time. Read the dialogue, choose wisely, and try again.</p>
+      <p id="final-flavor">The beasts win this time. ⚔ Go again — faster.</p>
       <div class="stats">
         <div class="stat"><div class="v" id="final-score">0</div><div class="l">POINTS</div></div>
         <div class="stat"><div class="v" id="final-level">1</div><div class="l">LEVEL REACHED</div></div>
@@ -265,8 +215,7 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
     <div class="panel small-panel">
       <p class="kicker">🏆 ALL THREE ISLANDS CONQUERED 🏆</p>
       <h2 class="gold">⚔ GOLDEN SWORD EARNED!</h2>
-      <p>You defeated the monsters of the third island. The Golden Sword is yours.
-        Load the gold onto your longship and sail home a legend.</p>
+      <p>👹 Monsters defeated. ⛵ Sail home a legend.</p>
       <div class="stats">
         <div class="stat"><div class="v" id="vic-score">0</div><div class="l">POINTS</div></div>
         <div class="stat"><div class="v" id="vic-gold">0</div><div class="l">GOLD COLLECTED</div></div>
@@ -291,9 +240,9 @@ function rand(a,b){return a+Math.random()*(b-a)}
 function fmtTime(s){s=Math.floor(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
 
 var LEVELS=[
- {name:"Crystal Shore",sword:"Crystal Sword",swordColor:"#e0f2fe",bullet:"#ffffff",bulletDmg:26,fireRate:.20,total:8,types:["jaguar","parrot","jaguar","serpent"],hpMul:1,speedMul:1,rewardGold:60,rewardPts:300},
- {name:"Silver Jungle",sword:"Silver Sword",swordColor:"#e2e8f0",bullet:"#f8fafc",bulletDmg:36,fireRate:.17,total:11,types:["jaguar","serpent","boar","parrot","jaguar"],hpMul:1.45,speedMul:1.12,rewardGold:90,rewardPts:500},
- {name:"Monster Isle",sword:"Silver Sword",swordColor:"#e2e8f0",bullet:"#fef9c3",bulletDmg:44,fireRate:.15,total:8,types:["monster","boar","serpent","monster","jaguar","monster"],hpMul:2.15,speedMul:1.05,rewardGold:150,rewardPts:900}
+ {name:"Crystal Shore",sword:"Crystal Sword",swordColor:"#e0f2fe",bullet:"#ffffff",bulletDmg:26,fireRate:.13,waves:3,perWave:7,cap:7,spawnGap:.42,types:["jaguar","parrot","jaguar","serpent","parrot"],hpMul:1,speedMul:1.18,rewardGold:60,rewardPts:300},
+ {name:"Silver Jungle",sword:"Silver Sword",swordColor:"#e2e8f0",bullet:"#f8fafc",bulletDmg:38,fireRate:.11,waves:3,perWave:9,cap:8,spawnGap:.36,types:["jaguar","serpent","boar","parrot","jaguar","serpent"],hpMul:1.35,speedMul:1.28,rewardGold:90,rewardPts:500},
+ {name:"Monster Isle",sword:"Silver Sword",swordColor:"#e2e8f0",bullet:"#fef9c3",bulletDmg:48,fireRate:.10,waves:3,perWave:7,cap:7,spawnGap:.4,types:["monster","boar","serpent","monster","jaguar","monster"],hpMul:1.9,speedMul:1.16,rewardGold:150,rewardPts:900}
 ];
 var ENEMY={
  jaguar:{hp:52,speed:112,r:24,dmg:11,pts:100,gold:8,body:"#d97706",dark:"#92400e",label:"Jaguar"},
@@ -304,20 +253,20 @@ var ENEMY={
 };
 
 var W=960,H=540,viewW=960,viewH=540,time=0,lastTs=0,shake=0,flashA=0;
-var state="menu"; // menu playing choice sailing paused gameover victory
+var state="menu"; // menu playing sailing clear paused gameover victory
 var pausedFrom="playing";
 var level=1,score=0,gold=0,kills=0,elapsed=0,conquered=[false,false,false];
 var player,bullets=[],enemies=[],portals=[],pickups=[],particles=[],texts=[],slashes=[];
-var spawnLeft=0,spawnTimer=0,killedThisLevel=0,midChoiceDone=false,lowChoiceDone=false;
+var spawnLeft=0,spawnTimer=0,killedThisLevel=0,wave=1,waveKills=0,combo=0,comboTimer=0,bestCombo=0,dashCd=0,clearTimer=0,clearNext=null;
 var bannerTimer=0,hintTimer=0,slashCd=0,swordPower=1,sailProgress=0,sailCoins=[],rocks=[],sailSpawn=0;
 var decor=[];
 for(var i=0;i<70;i++)decor.push({x:Math.random(),y:Math.random(),r:rand(1,3),a:rand(.1,.4)});
 
 function resetPlayer(){
- player={x:W/2,y:H*0.62,vx:0,vy:0,r:20,hp:100,maxHp:100,aim:-Math.PI/2,heading:-Math.PI/2,fireCd:0,invuln:0,muzzle:0,walk:0};
+ player={x:W/2,y:H*0.62,vx:0,vy:0,r:20,hp:100,maxHp:100,aim:-Math.PI/2,heading:-Math.PI/2,fireCd:0,invuln:0,muzzle:0,walk:0,dashT:0,dashX:0,dashY:-1};
 }
 function resetRun(){
- level=1;score=0;gold=0;kills=0;elapsed=0;conquered=[false,false,false];swordPower=1;
+ level=1;score=0;gold=0;kills=0;elapsed=0;conquered=[false,false,false];swordPower=1;combo=0;comboTimer=0;bestCombo=0;wave=1;dashCd=0;
  bullets=[];enemies=[];portals=[];pickups=[];particles=[];texts=[];slashes=[];sailCoins=[];rocks=[];
  resetPlayer();
 }
@@ -368,13 +317,13 @@ function stagePos(e){var r=stage.getBoundingClientRect();return{x:e.clientX-r.le
 function setStick(s){s.el.querySelector(".nub").style.transform="translate(calc(-50% + "+(s.dx*STICK_R)+"px), calc(-50% + "+(s.dy*STICK_R)+"px))"}
 function resetStick(s){s.id=null;s.dx=0;s.dy=0;s.mag=0;s.el.style.left="";s.el.style.right="";s.el.style.top="";s.el.style.bottom="";setStick(s)}
 function showControls(on){
- sticks.left.el.classList.toggle("on",on);sticks.right.el.classList.toggle("on",on);$("slash-btn").classList.toggle("on",on);
+ sticks.left.el.classList.toggle("on",on);sticks.right.el.classList.toggle("on",on);$("slash-btn").classList.toggle("on",on);$("dash-btn").classList.toggle("on",on);
  if(!on){resetStick(sticks.left);resetStick(sticks.right);mouse.down=false}
 }
 stage.addEventListener("pointerdown",function(e){
  initAudio();
  if(state!=="playing"&&state!=="sailing")return;
- if(e.target.closest("button")||e.target.closest(".overlay")||e.target.closest("#dialogue"))return;
+ if(e.target.closest("button")||e.target.closest(".overlay"))return;
  var p=stagePos(e);
  if(e.pointerType==="mouse"){mouse.down=true;mouse.active=true;mouse.x=p.x;mouse.y=p.y;return}
  var s=sticks[p.x<viewW/2?"left":"right"];
@@ -412,37 +361,12 @@ window.addEventListener("keydown",function(e){
   else if(state==="paused")resumeGame();
  }
  if(k==="m")toggleMute();
- if((k==="f"||k===" ")&&state==="playing")trySlash();
+ if(k==="f"&&state==="playing")trySlash();
+ if((k==="shift"||k===" ")&&state==="playing")tryDash();
  if(k==="enter"&&(state==="menu"||state==="gameover"||state==="victory"))startGame();
 });
 window.addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=false});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&(state==="playing"||state==="sailing"))pauseGame()});
-
-/* Dialogue */
-function say(speaker,objective,text,avatar){
- $("speaker").textContent=speaker;$("objective").textContent=objective;$("chat-text").textContent=text;
- $("avatar").textContent=avatar||"🧔";
- $("dialogue").classList.add("on");$("dialogue").classList.remove("choice");$("choices").innerHTML="";
-}
-function ask(speaker,objective,text,choices,avatar){
- state="choice";showControls(false);
- say(speaker,objective,text,avatar);
- var box=$("choices");box.innerHTML="";
- choices.forEach(function(c,i){
-  var b=document.createElement("button");b.className="choice-btn";
-  b.innerHTML="<b>"+"ABC"[i]+"</b>"+c.label+(c.detail?"<small>"+c.detail+"</small>":"");
-  b.addEventListener("click",function(){initAudio();sfx.coin();c.action()});
-  box.appendChild(b);
- });
- $("dialogue").classList.add("choice");
-}
-function objectiveText(){
- var L=LEVELS[level-1];
- if(state==="sailing")return "Sail north to "+L.name+". Steer with the left stick or WASD. Collect gold coins and avoid the rocks!";
- if(level===1)return "Objective: defeat the exotic beasts. Move with the left stick, fire white bullets with the right stick, slash up close with ⚔.";
- if(level===2)return "Objective: conquer Silver Jungle. Your Silver Sword bullets are stronger. Watch for serpents and giant boars!";
- return "Objective: defeat the bigger monsters of Monster Isle. Win this island to earn the Golden Sword!";
-}
 
 /* HUD / reel */
 function updateHud(){
@@ -451,13 +375,12 @@ function updateHud(){
  var fill=$("hp-fill");fill.style.width=clamp(player.hp/player.maxHp*100,0,100)+"%";
  fill.classList.toggle("low",player.hp<=30);
  $("level-label").textContent=state==="sailing"?"SAILING NORTH":"LEVEL "+level+" / 3";
- $("island-label").textContent=L.name;
  var left=spawnLeft+portals.length+enemies.length;
- $("enemies-label").textContent=state==="sailing"?"NEXT ISLAND AHEAD":("BEASTS LEFT: "+left);
+ $("enemies-label").textContent=state==="sailing"?"⛵ NEXT ISLAND":("WAVE "+wave+" / "+L.waves+" · "+left+" LEFT");
  $("score").textContent=score.toLocaleString("en-US")+" PTS";
- $("gold-line").textContent="🪙 "+gold+" GOLD";
+ $("gold-line").textContent="🪙 "+gold;
  var sword=(level===3&&conquered[2])?"Golden Sword":L.sword;
- $("sword-line").textContent="⚔ "+sword;
+ $("sword-line").textContent="⚔ "+sword.replace(" Sword","").toUpperCase();
  $("sword-line").style.color=sword==="Golden Sword"?"#fbbf24":L.swordColor;
  for(var i=1;i<=3;i++){
   var el=$("isle-"+i);
@@ -490,93 +413,52 @@ function heal(amount){
  addText(player.x,player.y-46,"+"+amount+" HEALTH","#6ee7b7",17);updateHud();
 }
 
-/* Flow */
+/* Flow — no reading: fight, conquer, sail, repeat */
 function showOverlay(id){
  ["menu","pause-menu","gameover-menu","victory-menu"].forEach(function(o){$(o).classList.toggle("show",o===id)});
 }
 function startGame(){
  initAudio();resetRun();showOverlay(null);
  $("hud").classList.add("on");$("reel").classList.add("on");
- hintTimer=7;$("hint").classList.add("on");
- introChoice(1);
- updateHud();
+ startLevel(1);
 }
-function introChoice(n){
- level=n;state="choice";
- player.x=W/2;player.y=H*0.64;player.vx=0;player.vy=0;
+function startLevel(n){
+ level=n;state="playing";wave=1;killedThisLevel=0;
+ player.x=W/2;player.y=H*0.64;player.vx=0;player.vy=0;player.invuln=1;
  bullets=[];enemies=[];portals=[];pickups=[];slashes=[];
+ showControls(true);
  var L=LEVELS[n-1];
- banner("LEVEL "+n+" — "+L.name.toUpperCase(),n===1?"Your Crystal Sword fires white bullets":n===2?"⚔ Silver Sword earned! Stronger bullets":"Bigger monsters ahead — win the Golden Sword",2.6);
- if(n===1){
-  ask("THE VIKING","Choose A, B or C",
-   "I have reached Crystal Shore. Exotic beasts are coming to devour me! My secret Crystal Sword can fire white bullets. What should I do first?",
-   [
-    {label:"Fight now",detail:"+100 points for courage",action:function(){addScore(100,player.x,player.y-50,"COURAGE +100 PTS");beginLevel()}},
-    {label:"Sharpen the Crystal Sword",detail:"Sword power +25% this voyage",action:function(){swordPower+=.25;say("THE VIKING","Sword sharpened","The crystal edge glows white. Now defeat every beast on this island!");beginLevel()}},
-    {label:"Search the shore",detail:"Find +30 gold before the fight",action:function(){addGold(30,player.x,player.y-50);beginLevel()}}
-   ]);
- }else if(n===2){
-  ask("THE VIKING","Silver Sword earned",
-   "Silver Jungle! The animals here are tougher, but my new Silver Sword fires stronger bullets. How do I enter the jungle?",
-   [
-    {label:"Charge in",detail:"+150 points",action:function(){addScore(150,player.x,player.y-50,"BRAVERY +150 PTS");beginLevel()}},
-    {label:"Rest by the longship",detail:"Heal +45 health",action:function(){heal(45);beginLevel()}},
-    {label:"Trade gold for power",detail:"Pay 40 gold · sword power +25%",action:function(){
-      if(gold>=40){gold-=40;swordPower+=.25;addText(player.x,player.y-50,"SWORD POWER UP!","#e2e8f0",18)}
-      else addText(player.x,player.y-50,"NOT ENOUGH GOLD","#fca5a5",16);
-      updateHud();beginLevel()}}
-   ]);
- }else{
-  ask("THE VIKING","Final island",
-   "Monster Isle. I can hear huge monsters in the ruins. If I win here, the Golden Sword is mine. What is my plan?",
-   [
-    {label:"Face the monsters",detail:"+250 points",action:function(){addScore(250,player.x,player.y-50,"HERO +250 PTS");beginLevel()}},
-    {label:"Rest and heal",detail:"Heal +60 health",action:function(){heal(60);beginLevel()}},
-    {label:"Polish the Silver Sword",detail:"Sword power +35%",action:function(){swordPower+=.35;addText(player.x,player.y-50,"SILVER SWORD READY!","#e2e8f0",18);beginLevel()}}
-   ],"👹");
- }
+ banner("LEVEL "+n+" — "+L.name.toUpperCase(),
+   n===1?"⚔ CRYSTAL SWORD · WHITE BULLETS":n===2?"⚔ SILVER SWORD EARNED!":"👹 BIG MONSTERS · WIN THE GOLDEN SWORD",1.6);
+ sfx.fanfare();
+ startWave();
  updateHud();
 }
-function beginLevel(){
+function startWave(){
  var L=LEVELS[level-1];
- state="playing";showControls(true);
- spawnLeft=L.total;killedThisLevel=0;spawnTimer=.7;midChoiceDone=false;lowChoiceDone=false;
- say("THE VIKING","Level "+level+" objective",objectiveText());
- banner("LEVEL "+level,"Conquer "+L.name+" · "+L.total+" beasts",2.0);
- sfx.fanfare();updateHud();
+ spawnLeft=L.perWave;waveKills=0;spawnTimer=.35;
+ if(wave>1){banner("WAVE "+wave+" / "+L.waves,"⚔ "+L.name,1.4);sfx.fanfare()}
+ updateHud();
 }
 function levelCleared(){
  var L=LEVELS[level-1];
- conquered[level-1]=true;
- addScore(L.rewardPts,player.x,player.y-64,"ISLAND BONUS +"+L.rewardPts+" PTS");
+ conquered[level-1]=true;state="clear";clearTimer=2.2;
+ addScore(L.rewardPts,player.x,player.y-64,"+"+L.rewardPts+" PTS");
  addGold(L.rewardGold,player.x,player.y-38);
- explode(player.x,player.y,"#fbbf24",48,320);explode(player.x,player.y,"#5eead4",34,240);
- sfx.fanfare();updateHud();
- if(level===3){victoryChoice();return}
- banner("🏝️ TERRITORY CONQUERED!",L.name+" is yours · +"+L.rewardGold+" gold · +"+L.rewardPts+" points",2.8);
- var next=level+1;
- ask("THE VIKING","Island conquered!",
-  "Victory! "+L.name+" is conquered. I earned "+L.rewardGold+" gold and "+L.rewardPts+" points. "+
-  (next===2?"The Silver Sword waits on the next island.":"Bigger monsters wait on Monster Isle.")+" What next?",
-  [
-   {label:"Sail to Level "+next,detail:"Board the longship now",action:function(){startSailing(next)}},
-   {label:"Rest on the beach",detail:"Heal +50, then sail",action:function(){heal(50);startSailing(next)}},
-   {label:"Search for treasure",detail:"+45 gold, then sail",action:function(){addGold(45,player.x,player.y-50);startSailing(next)}}
-  ]);
-}
-function victoryChoice(){
- banner("⚔ GOLDEN SWORD EARNED!","All three islands conquered",3.2);
- ask("THE VIKING","You win!",
-  "The last monster falls! I conquered all three islands and earned the Golden Sword. My longship is full of gold. What should I do?",
-  [
-   {label:"Sail home a legend",detail:"See your final score",action:showVictory},
-   {label:"Celebrate on the island",detail:"+300 points, then sail home",action:function(){addScore(300,player.x,player.y-50,"CELEBRATION +300 PTS");showVictory()}},
-   {label:"Play the voyage again",detail:"Restart from Level 1",action:startGame}
-  ],"🏆");
- updateHud();
+ heal(35);
+ explode(player.x,player.y,"#fbbf24",60,380);explode(player.x,player.y,"#5eead4",40,280);
+ shake=Math.max(shake,6);sfx.fanfare();updateHud();
+ if(level===3){
+  banner("⚔ GOLDEN SWORD EARNED!","🏆 ALL 3 ISLANDS CONQUERED",2.0);
+  clearNext=showVictory;
+ }else{
+  banner("🏝️ ISLAND CONQUERED!",L.name+" ✓ · +"+L.rewardGold+" 🪙",1.8);
+  var next=level+1;
+  clearNext=function(){startSailing(next)};
+ }
 }
 function showVictory(){
- state="victory";showControls(false);$("dialogue").classList.remove("on");
+ state="victory";showControls(false);$("combo").classList.remove("on");
  $("vic-score").textContent=score.toLocaleString("en-US");
  $("vic-gold").textContent=gold;$("vic-kills").textContent=kills;$("vic-time").textContent=fmtTime(elapsed);
  showOverlay("victory-menu");sfx.fanfare();
@@ -585,51 +467,17 @@ function startSailing(next){
  level=next;state="sailing";sailProgress=0;sailSpawn=0;sailCoins=[];rocks=[];bullets=[];enemies=[];portals=[];
  player.x=W/2;player.y=H*0.72;player.vx=0;player.vy=0;
  showControls(true);
- banner("⛵ SAIL NORTH!","Steer the longship to "+LEVELS[next-1].name,2.4);
- say("THE VIKING","Sailing objective",objectiveText(),"⛵");
+ banner("⛵ SAIL NORTH!","🏝️ "+LEVELS[next-1].name,1.8);
  updateHud();
 }
 function arriveIsland(){
- state="choice";showControls(false);
- banner("🏝️ LANDFALL!",LEVELS[level-1].name+" reached",2.2);
  sfx.fanfare();
- setTimeout(function(){if(state==="choice")introChoice(level)},650);
- say("THE VIKING","New island","Land ahead! "+LEVELS[level-1].name+" — prepare to choose how we begin.","⛵");
- updateHud();
-}
-function midChoice(){
- midChoiceDone=true;
- ask("THE VIKING","Decision time",
-  "Half the beasts are defeated, but more are coming. I need a quick decision!",
-  [
-   {label:"Keep fighting",detail:"+100 points",action:function(){addScore(100,player.x,player.y-50,"+100 PTS");resumeFight()}},
-   {label:"Crystal blast!",detail:"Damage every beast on screen",action:function(){
-      explode(player.x,player.y,LEVELS[level-1].bullet,55,380);shake=Math.max(shake,8);sfx.boom(true);
-      enemies.slice().forEach(function(e){damageEnemy(e,70*swordPower)});resumeFight()}},
-   {label:"Drink a healing potion",detail:"Heal +40 health",action:function(){heal(40);resumeFight()}}
-  ]);
-}
-function lowHpChoice(){
- lowChoiceDone=true;
- ask("THE VIKING","Danger!",
-  "I am badly hurt! The beasts smell weakness. What should I do?",
-  [
-   {label:"Heal now",detail:"+55 health",action:function(){heal(55);resumeFight()}},
-   {label:"Fight like a Viking",detail:"+200 points, no healing",action:function(){addScore(200,player.x,player.y-50,"VIKING SPIRIT +200");resumeFight()}},
-   {label:"Sword blast",detail:"Push beasts back + damage",action:function(){
-      enemies.forEach(function(e){var a=Math.atan2(e.y-player.y,e.x-player.x);e.x+=Math.cos(a)*90;e.y+=Math.sin(a)*90;damageEnemy(e,45*swordPower)});
-      explode(player.x,player.y,"#ffffff",40,320);resumeFight()}}
-  ]);
-}
-function resumeFight(){
- state="playing";showControls(true);
- say("THE VIKING","Level "+level+" objective",objectiveText());
- updateHud();
+ startLevel(level);
 }
 function pauseGame(){
  if(state!=="playing"&&state!=="sailing")return;
  pausedFrom=state;state="paused";showControls(false);
- $("pause-stats").textContent="Level "+level+" · "+LEVELS[level-1].name+" · "+score+" points · 🪙 "+gold+" gold · ⚔ "+LEVELS[level-1].sword;
+ $("pause-stats").textContent="Level "+level+" · "+LEVELS[level-1].name+" · "+score+" pts · 🪙 "+gold+" · ⚔ "+LEVELS[level-1].sword;
  showOverlay("pause-menu");
 }
 function resumeGame(){
@@ -638,20 +486,28 @@ function resumeGame(){
 }
 function toMenu(){
  state="menu";resetRun();showControls(false);
- $("hud").classList.remove("on");$("reel").classList.remove("on");$("dialogue").classList.remove("on");$("hint").classList.remove("on");
+ $("hud").classList.remove("on");$("reel").classList.remove("on");$("combo").classList.remove("on");
  showOverlay("menu");
 }
 function gameOver(){
- state="gameover";showControls(false);sfx.boom(true);shake=14;
- explode(player.x,player.y,"#5eead4",46,320);explode(player.x,player.y,"#fbbf24",30,220);
+ state="gameover";showControls(false);sfx.boom(true);shake=16;combo=0;$("combo").classList.remove("on");
+ explode(player.x,player.y,"#5eead4",55,360);explode(player.x,player.y,"#fbbf24",36,260);
  $("final-score").textContent=score.toLocaleString("en-US");
  $("final-level").textContent=level;$("final-gold").textContent=gold;$("final-kills").textContent=kills;
- $("dialogue").classList.remove("on");
- setTimeout(function(){if(state==="gameover")showOverlay("gameover-menu")},850);
+ setTimeout(function(){if(state==="gameover")showOverlay("gameover-menu")},800);
 }
 function toggleMute(){
  muted=!muted;$("mute-btn").textContent=muted?"🔇":"🔊";
  if(!muted)initAudio();
+}
+function tryDash(){
+ if(state!=="playing"||dashCd>0)return;
+ var mv=moveInput(),dx=mv.x,dy=mv.y;
+ if(!dx&&!dy){dx=Math.cos(player.heading);dy=Math.sin(player.heading)}
+ var l=Math.hypot(dx,dy)||1;
+ player.dashX=dx/l;player.dashY=dy/l;player.dashT=.16;
+ player.invuln=Math.max(player.invuln,.28);dashCd=1.1;
+ explode(player.x,player.y,"#5eead4",14,200);noise(.12,.07,1800);
 }
 
 /* Combat */
@@ -670,12 +526,17 @@ function damageEnemy(e,dmg,bySlash){
  e.hp-=dmg;e.flash=.12;sfx.hit();
  addText(e.x,e.y-e.r-8,Math.round(dmg),bySlash?"#fde68a":"#ffffff",14);
  if(e.hp<=0&&enemies.indexOf(e)>=0){
-  enemies.splice(enemies.indexOf(e),1);kills++;killedThisLevel++;
+  enemies.splice(enemies.indexOf(e),1);kills++;killedThisLevel++;waveKills++;
   var cfg=ENEMY[e.type];
-  addScore(cfg.pts,e.x,e.y-34,"+"+cfg.pts+" PTS");
+  combo++;comboTimer=2.6;bestCombo=Math.max(bestCombo,combo);
+  var mult=1+Math.floor(combo/5)*.5,pts=Math.round(cfg.pts*mult);
+  addScore(pts,e.x,e.y-34,"+"+pts+" PTS");
+  var cb=$("combo");
+  if(combo>=3){cb.textContent="🔥 x"+combo+" COMBO";cb.classList.add("on");cb.classList.add("pop");
+   setTimeout(function(){cb.classList.remove("pop")},110)}
   addGold(cfg.gold,e.x,e.y-14);
   explode(e.x,e.y,cfg.body,e.type==="monster"?46:24,e.type==="monster"?330:240);
-  sfx.boom(e.type==="monster");shake=Math.max(shake,e.type==="monster"?9:3);
+  sfx.boom(e.type==="monster");shake=Math.max(shake,e.type==="monster"?11:4.5);
   if(Math.random()<.22)pickups.push({x:e.x,y:e.y,type:Math.random()<.6?"health":"gold",t:9});
   updateHud();
   checkProgress();
@@ -683,18 +544,17 @@ function damageEnemy(e,dmg,bySlash){
 }
 function checkProgress(){
  if(state!=="playing")return;
- var total=LEVELS[level-1].total;
- if(killedThisLevel>=total&&enemies.length===0&&portals.length===0&&spawnLeft===0){levelCleared();return}
- if(!midChoiceDone&&killedThisLevel>=Math.ceil(total/2)&&enemies.length+spawnLeft>0){
-  setTimeout(function(){if(state==="playing"&&!midChoiceDone)midChoice()},350);
+ var L=LEVELS[level-1];
+ if(waveKills>=L.perWave&&enemies.length===0&&portals.length===0&&spawnLeft===0){
+  if(wave<L.waves){wave++;addScore(150*wave,player.x,player.y-56,"WAVE BONUS +"+(150*wave));heal(12);startWave()}
+  else levelCleared();
  }
 }
 function hurtPlayer(dmg){
  if(player.invuln>0||state!=="playing")return;
- player.hp-=dmg;player.invuln=.55;flashA=.75;shake=Math.max(shake,7);sfx.hurt();
+ player.hp-=dmg;player.invuln=.55;flashA=.75;shake=Math.max(shake,8);sfx.hurt();combo=0;comboTimer=0;$("combo").classList.remove("on");
  addText(player.x,player.y-42,"-"+Math.round(dmg),"#fca5a5",16);updateHud();
  if(player.hp<=0){player.hp=0;updateHud();gameOver();return}
- if(player.hp<=32&&!lowChoiceDone)setTimeout(function(){if(state==="playing"&&!lowChoiceDone)lowHpChoice()},300);
 }
 function spawnPortal(){
  var L=LEVELS[level-1],type=L.types[Math.floor(Math.random()*L.types.length)];
@@ -702,7 +562,7 @@ function spawnPortal(){
  if(edge===0){x=rand(m,W-m);y=104}else if(edge===1){x=rand(m,W-m);y=H-m}
  else if(edge===2){x=m;y=rand(120,H-m)}else{x=Math.max(m,W-118);y=rand(120,H-m)}
  if(Math.hypot(x-player.x,y-player.y)<200){x=W-x;y=clamp(H-y,110,H-50)}
- portals.push({x:x,y:y,t:.75,type:type});
+ portals.push({x:x,y:y,t:.45,type:type});
 }
 function spawnEnemy(p){
  var cfg=ENEMY[p.type],L=LEVELS[level-1],hp=cfg.hp*L.hpMul;
@@ -725,7 +585,6 @@ function moveInput(){
 function update(dt){
  time+=dt;
  if(bannerTimer>0){bannerTimer-=dt;if(bannerTimer<=0)$("banner").classList.remove("show")}
- if(hintTimer>0){hintTimer-=dt;if(hintTimer<=0)$("hint").classList.remove("on")}
  if(flashA>0)flashA=Math.max(0,flashA-dt*2.2);
  $("dmg-flash").style.opacity=flashA;
  shake=Math.max(0,shake-dt*34);
@@ -736,12 +595,21 @@ function update(dt){
  $("slash-btn").classList.toggle("cooling",slashCd>0);
 
  if(state==="playing"||state==="sailing")elapsed+=dt;
+ if(dashCd>0)dashCd-=dt;
+ $("dash-btn").classList.toggle("cooling",dashCd>0);
+ if(comboTimer>0){comboTimer-=dt;if(comboTimer<=0){combo=0;$("combo").classList.remove("on")}}
+ if(state==="clear"){clearTimer-=dt;if(clearTimer<=0&&clearNext){var fn=clearNext;clearNext=null;fn()}return}
  if(state==="sailing"){updateSailing(dt);return}
  if(state!=="playing")return;
 
- var mv=moveInput(),speed=252;
- player.vx+=(mv.x*speed-player.vx)*Math.min(1,dt*10);
- player.vy+=(mv.y*speed-player.vy)*Math.min(1,dt*10);
+ var mv=moveInput(),speed=292;
+ if(player.dashT>0){
+  player.dashT-=dt;player.vx=player.dashX*980;player.vy=player.dashY*980;
+  particles.push({x:player.x,y:player.y,vx:rand(-30,30),vy:rand(-30,30),t:.32,max:.32,color:"#5eead4",r:rand(4,8)});
+ }else{
+  player.vx+=(mv.x*speed-player.vx)*Math.min(1,dt*12);
+  player.vy+=(mv.y*speed-player.vy)*Math.min(1,dt*12);
+ }
  player.x=clamp(player.x+player.vx*dt,30,Math.max(60,W-104));
  player.y=clamp(player.y+player.vy*dt,96,H-30);
  if(Math.hypot(player.vx,player.vy)>25){player.heading=Math.atan2(player.vy,player.vx);player.walk+=dt*11}
@@ -759,14 +627,13 @@ function update(dt){
   player.fireCd=L.fireRate;player.muzzle=.06;sfx.shoot();
   var spread=rand(-.035,.035),a=player.aim+spread;
   bullets.push({x:player.x+Math.cos(player.aim)*30,y:player.y+Math.sin(player.aim)*30,
-   vx:Math.cos(a)*690,vy:Math.sin(a)*690,r:level===1?5:6,dmg:L.bulletDmg*swordPower,color:L.bullet,t:1.1});
+   vx:Math.cos(a)*860,vy:Math.sin(a)*860,r:level===1?5:6,dmg:L.bulletDmg*swordPower,color:L.bullet,t:1.1});
  }
 
  if(spawnLeft>0){
   spawnTimer-=dt;
-  var aliveCap=level===3?4:5;
-  if(spawnTimer<=0&&enemies.length+portals.length<aliveCap){
-   spawnPortal();spawnLeft--;spawnTimer=rand(.55,1.05);updateHud();
+  if(spawnTimer<=0&&enemies.length+portals.length<L.cap){
+   spawnPortal();spawnLeft--;spawnTimer=L.spawnGap*rand(.7,1.25);updateHud();
   }
  }
  portals=portals.filter(function(p){p.t-=dt;if(p.t<=0){spawnEnemy(p);return false}return true});
@@ -776,7 +643,7 @@ function update(dt){
   if(b.t<=0||b.x<-20||b.x>W+20||b.y<70||b.y>H+20)return false;
   for(var i=0;i<enemies.length;i++){
    var e=enemies[i];
-   if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+b.r){damageEnemy(e,b.dmg);return false}
+   if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+b.r){e.vx+=b.vx*.09;e.vy+=b.vy*.09;explode(b.x,b.y,"#ffffff",5,170);damageEnemy(e,b.dmg);return false}
   }
   return true;
  });
@@ -813,7 +680,7 @@ function updateSailing(dt){
  player.x=clamp(player.x+player.vx*dt,56,Math.max(90,W-130));
  player.y=clamp(player.y+player.vy*dt,H*.34,H-120);
  player.heading=-Math.PI/2+player.vx/900;
- sailProgress+=dt/11;
+ sailProgress+=dt/6.5;
  sailSpawn-=dt;
  if(sailSpawn<=0){
   sailSpawn=rand(.7,1.25);
@@ -821,12 +688,12 @@ function updateSailing(dt){
   else rocks.push({x:rand(60,Math.max(100,W-140)),y:-40,r:rand(22,36),t:8,hit:false});
  }
  sailCoins=sailCoins.filter(function(c){
-  c.y+=150*dt;c.t-=dt;
+  c.y+=210*dt;c.t-=dt;
   if(Math.hypot(c.x-player.x,c.y-player.y)<58){addGold(10,c.x,c.y-24);addScore(25,c.x,c.y-44,"+25 PTS");sfx.coin();return false}
   return c.t>0&&c.y<H+40;
  });
  rocks=rocks.filter(function(r){
-  r.y+=132*dt;r.t-=dt;
+  r.y+=185*dt;r.t-=dt;
   if(!r.hit&&Math.hypot(r.x-player.x,r.y-player.y)<r.r+34){
    r.hit=true;player.hp=Math.max(1,player.hp-8);flashA=.55;shake=8;sfx.hurt();
    addText(player.x,player.y-58,"ROCK! -8 HEALTH","#fca5a5",16);updateHud();
@@ -1093,6 +960,7 @@ $("resume-btn").addEventListener("click",resumeGame);
 $("pause-btn").addEventListener("click",function(){initAudio();if(state==="playing"||state==="sailing")pauseGame();else if(state==="paused")resumeGame()});
 $("mute-btn").addEventListener("click",toggleMute);
 $("slash-btn").addEventListener("pointerdown",function(e){e.preventDefault();initAudio();trySlash()});
+$("dash-btn").addEventListener("pointerdown",function(e){e.preventDefault();initAudio();tryDash()});
 updateHud();
 })();
 </script>

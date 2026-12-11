@@ -168,7 +168,7 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
     <div class="panel">
       <h1>VINLAND <span class="accent">VOYAGE</span></h1>
       <p class="kicker" style="font-size:22px;letter-spacing:.1em;margin-top:8px">⛵ ↑ 🏝️ ↑ 👹 ↑ 🐉</p>
-      <div class="controls">👆 DRAG anywhere to sail — auto-fire ⚔ at the nearest beast<br>Tap = sword slash · Double-tap = dash 💨<br>🐉 LEVEL 4 — SLAY THE DRAGON! · PC: mouse / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
+      <div class="controls">👆 DRAG TOWARD ENEMIES TO MOVE &amp; FIRE ⚡ LIGHTNING ⚔<br>Release = stop · Tap = sword slash · Double-tap = dash 💨<br>⚔ CRYSTAL → 🥇 GOLDEN → 💚 EMERALD · 🐉 LEVEL 4 — SLAY THE DRAGON!<br>PC: hold mouse / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
       <div class="actions"><button class="btn-primary" id="play-btn">▶ &nbsp;PLAY</button></div>
     </div>
   </section>
@@ -210,7 +210,7 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
       <div class="stats">
         <div class="stat"><div class="v" id="win-score">0</div><div class="l">POINTS</div></div>
         <div class="stat"><div class="v" id="win-gold">0</div><div class="l">GOLD 🪙</div></div>
-        <div class="stat"><div class="v" id="win-sword" style="font-size:19px;padding-top:5px">⚔ GOLDEN</div><div class="l">FINAL SWORD</div></div>
+        <div class="stat"><div class="v" id="win-sword" style="font-size:19px;padding-top:5px">⚔ EMERALD</div><div class="l">FINAL SWORD</div></div>
         <div class="stat"><div class="v" id="win-kills">0</div><div class="l">BEASTS + DRAGON</div></div>
       </div>
       <div class="actions">
@@ -231,27 +231,22 @@ function clamp(v,a,b){return v<a?a:(v>b?b:v)}
 function rand(a,b){return a+Math.random()*(b-a)}
 function fmtTime(s){s=Math.floor(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2)}
 
+/* Sword progression: L1 Crystal (white lightning) -> L2 Golden (gold
+   lightning) -> L3 Emerald (green lightning), kept for the L4 dragon. */
 var SWORD_TIERS=[
- {name:"Crystal Sword",color:"#e0f2fe",bullet:"#ffffff"},
- {name:"Silver Sword",color:"#e2e8f0",bullet:"#f8fafc"},
- {name:"Golden Sword",color:"#fbbf24",bullet:"#fde68a"},
- {name:"Emerald Sword",color:"#34d399",bullet:"#a7f3d0"},
- {name:"Obsidian Sword",color:"#a78bfa",bullet:"#ddd6fe"},
- {name:"Diamond Sword",color:"#67e8f9",bullet:"#cffafe"},
- {name:"Ruby Sword",color:"#fb7185",bullet:"#fecdd3"},
- {name:"Dragon Sword",color:"#fb923c",bullet:"#fed7aa"}
+ {name:"Crystal Sword",color:"#e0f2fe",bullet:"#ffffff",glow:"#bae6fd",gem:"#e0f2fe",bolt:"WHITE LIGHTNING"},
+ {name:"Golden Sword",color:"#fbbf24",bullet:"#fde68a",glow:"#f59e0b",gem:"#f59e0b",bolt:"GOLD LIGHTNING"},
+ {name:"Emerald Sword",color:"#34d399",bullet:"#6ee7b7",glow:"#10b981",gem:"#059669",bolt:"EMERALD LIGHTNING"}
 ];
 function swordFor(n){
- if(n===1)return SWORD_TIERS[0];
- if(n<=3)return SWORD_TIERS[1]; /* Golden Sword is earned by conquering Level 3 */
- var tier=2+Math.floor((n-4)/3),cycle=Math.floor(tier/SWORD_TIERS.length),base=SWORD_TIERS[tier%SWORD_TIERS.length];
- if(!cycle)return base;
- return{name:base.name+" "+"I".repeat(Math.min(5,cycle+1)),color:base.color,bullet:base.bullet};
+ if(n<=1)return SWORD_TIERS[0];
+ if(n===2)return SWORD_TIERS[1];
+ return SWORD_TIERS[2];
 }
 var ISLE_A=["Ember","Storm","Frost","Serpent","Gold","Thorn","Mist","Coral","Ash","Jade","Raven","Sun","Moon","Iron","Pearl","Viper","Wolf","Stone","Wave","Flame"];
 var ISLE_B=["Reef","Isle","Shore","Jungle","Peak","Cove","Ruins","Lagoon","Cliffs","Haven","Wilds","Atoll","Summit","Depths","Thicket"];
 function isleName(n){
- if(n===1)return "Crystal Shore";if(n===2)return "Silver Jungle";if(n===3)return "Monster Isle";if(n===4)return "Dragon Isle";
+ if(n===1)return "Crystal Shore";if(n===2)return "Golden Jungle";if(n===3)return "Emerald Isle";if(n===4)return "Dragon Isle";
  var a=ISLE_A[(n*7+3)%ISLE_A.length],b=ISLE_B[(n*11+5)%ISLE_B.length];
  return a+" "+b;
 }
@@ -267,7 +262,7 @@ function getLevel(n){
   ["monster","monster","boar","serpent","monster","jaguar"]
  ];
  var cfg={
-  name:isleName(n),sword:sword.name,swordColor:sword.color,bullet:sword.bullet,
+  name:isleName(n),sword:sword.name,swordColor:sword.color,bullet:sword.bullet,glow:sword.glow,gem:sword.gem,bolt:sword.bolt,
   bulletDmg:Math.round(26*Math.pow(1.24,t)),
   fireRate:Math.max(.065,.13-t*.006),
   waves:3,perWave:Math.min(16,7+Math.floor(t*1.1)),cap:Math.min(11,7+Math.floor(t/2)),
@@ -296,12 +291,15 @@ var level=1,score=0,gold=0,kills=0,elapsed=0,conqueredCount=0,reelKey="";
 var player,bullets=[],enemies=[],portals=[],pickups=[],particles=[],texts=[],slashes=[],fireballs=[],dragon=null;
 var spawnLeft=0,spawnTimer=0,killedThisLevel=0,wave=1,waveKills=0,combo=0,comboTimer=0,bestCombo=0,dashCd=0,clearTimer=0,clearNext=null;
 var bannerTimer=0,hintTimer=0,slashCd=0,swordPower=1,sailProgress=0,sailCoins=[],rocks=[],sailSpawn=0;
+var aimAngle=-Math.PI/2; /* last direction the finger dragged toward — firing follows the finger, not auto-aim */
+function angleDiff(a,b){return Math.abs(((a-b+Math.PI*3)%(Math.PI*2))-Math.PI)}
 var seaScroll=0;
 var decor=[];
 for(var i=0;i<70;i++)decor.push({x:Math.random(),y:Math.random(),r:rand(1,3),a:rand(.1,.4)});
 
 function resetPlayer(){
  player={x:W/2,y:H*0.62,vx:0,vy:0,r:20,hp:100,maxHp:100,aim:-Math.PI/2,heading:-Math.PI/2,fireCd:0,invuln:0,muzzle:0,walk:0,dashT:0,dashX:0,dashY:-1};
+ aimAngle=-Math.PI/2;
 }
 function resetRun(){
  reelKey="";level=1;score=0;gold=0;kills=0;elapsed=0;conqueredCount=0;swordPower=1;combo=0;comboTimer=0;bestCombo=0;wave=1;dashCd=0;
@@ -338,7 +336,7 @@ function noise(d,v,low){
  var g=AC.createGain();g.gain.value=v;s.connect(f);f.connect(g);g.connect(master);s.start();
 }
 var sfx={
- shoot:function(){var n=performance.now();if(n-lastShot<55)return;lastShot=n;tone(rand(760,880),.06,"square",.035,260)},
+ shoot:function(){var n=performance.now();if(n-lastShot<55)return;lastShot=n;tone(rand(1250,1650),.09,"sawtooth",.028,180);noise(.05,.02,4200)}, /* electric zap */
  hit:function(){tone(rand(300,380),.05,"triangle",.05,160)},
  boom:function(big){noise(big?.35:.2,big?.28:.16,big?500:800);tone(big?90:140,.28,"sine",.2,40)},
  hurt:function(){tone(180,.16,"sawtooth",.12,70);noise(.13,.1,600)},
@@ -350,8 +348,9 @@ var sfx={
 
 /* Input */
 var keys={},mouse={x:W/2,y:H/3,down:false,active:false};
-/* One-finger control: drag anywhere to steer the longship; auto-fire while touching. Quick tap = slash, double-tap = dash. */
-var touch={id:null,x:0,y:0,tx:0,ty:0,downAt:0,moved:0,lastTap:0,active:false};
+/* One-finger control: drag toward the enemies to steer and fire in that direction;
+   release stops both. Quick tap = slash, double-tap = dash. */
+var touch={id:null,x:0,y:0,tx:0,ty:0,downAt:0,moved:0,lastTap:0,active:false,vx:0,vy:0,lastMoveT:0};
 function stagePos(e){var r=stage.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function showControls(on){if(!on){touch.active=false;touch.id=null;mouse.down=false}}
 stage.addEventListener("pointerdown",function(e){
@@ -361,6 +360,12 @@ stage.addEventListener("pointerdown",function(e){
  var p=stagePos(e);
  touch.id=e.pointerId;touch.x=p.x;touch.y=p.y;touch.tx=p.x;touch.ty=p.y-84;
  touch.downAt=performance.now();touch.moved=0;touch.active=true;
+ touch.vx=0;touch.vy=0;touch.lastMoveT=performance.now();
+ /* First touch: aim from the ship toward where the finger landed (above the finger).
+    A thumb resting below the ship keeps the last aim; dragging down aims down. */
+ if(player&&touch.ty<=player.y+10&&Math.hypot(touch.tx-player.x,touch.ty-player.y)>30){
+  aimAngle=Math.atan2(touch.ty-player.y,touch.tx-player.x);player.aim=aimAngle;
+ }
  mouse.x=p.x;mouse.y=p.y;mouse.active=true;mouse.down=true;
  try{stage.setPointerCapture(e.pointerId)}catch(err){}
  e.preventDefault();
@@ -370,6 +375,14 @@ stage.addEventListener("pointermove",function(e){
  if(e.pointerType==="mouse"&&touch.id===null){mouse.x=p.x;mouse.y=p.y-84;mouse.active=true;return}
  if(touch.id!==e.pointerId)return;
  touch.moved+=Math.hypot(p.x-touch.x,p.y-touch.y);
+ /* The direction the finger is dragged is the firing direction. */
+ var nowMs=performance.now(),dtMs=(nowMs-touch.lastMoveT)/1000;
+ if(dtMs>0.008){
+  touch.vx=touch.vx*.45+((p.x-touch.x)/dtMs)*.55;
+  touch.vy=touch.vy*.45+((p.y-touch.y)/dtMs)*.55;
+  touch.lastMoveT=nowMs;
+  if(Math.hypot(touch.vx,touch.vy)>70)aimAngle=Math.atan2(touch.vy,touch.vx);
+ }
  touch.x=p.x;touch.y=p.y;touch.tx=p.x;touch.ty=p.y-84;
  mouse.x=p.x;mouse.y=p.y-84;
 });
@@ -400,6 +413,7 @@ window.addEventListener("keydown",function(e){
 });
 window.addEventListener("keyup",function(e){keys[e.key.toLowerCase()]=false});
 document.addEventListener("visibilitychange",function(){if(document.hidden&&(state==="playing"||state==="sailing"))pauseGame()});
+window.addEventListener("blur",function(){keys={};showControls(false)});
 
 /* HUD / reel */
 function updateHud(){
@@ -476,13 +490,13 @@ function startLevel(n){
  var L=getLevel(n);
  fireballs=[];
  if(n===4){
-  banner("🐉 THE DRAGON AWAKENS","LEVEL 4 — DRAGON ISLE · ⚔ GOLDEN SWORD · SLAY IT!",2.4,"dragon");
+  banner("🐉 THE DRAGON AWAKENS","LEVEL 4 — DRAGON ISLE · ⚔ EMERALD SWORD · SLAY IT!",2.4,"dragon");
   sfx.roar();shake=Math.max(shake,10);spawnDragon();
  }else{
   dragon=null;updateBossBar();
   var newSword=n>1&&swordFor(n).name!==swordFor(n-1).name;
   banner(isleIcon(n)+" LEVEL "+n+" — "+L.name.toUpperCase(),
-    n===1?"⚔ CRYSTAL SWORD · WHITE BULLETS":newSword?"⚔ "+L.sword.toUpperCase()+" EARNED!":n===3?"👹 BIG MONSTERS · WIN THE GOLDEN SWORD":"⚔ "+L.sword.toUpperCase()+" · ↑ CONQUER!",1.6);
+    n===1?"⚔ CRYSTAL SWORD · ⚡ WHITE LIGHTNING":newSword?"⚔ "+L.sword.toUpperCase()+" EARNED! · ⚡ "+L.bolt:"⚔ "+L.sword.toUpperCase()+" · ⚡ "+L.bolt+" · ↑ CONQUER!",1.8);
   sfx.fanfare();
  }
  startWave();
@@ -503,9 +517,9 @@ function levelCleared(){
  heal(35);
  explode(player.x,player.y,"#fbbf24",60,380);explode(player.x,player.y,"#5eead4",40,280);
  shake=Math.max(shake,6);sfx.fanfare();updateHud();
- var next=level+1;
- if(level===3)banner("⚔ GOLDEN SWORD EARNED!","🐉 ↑ LEVEL 4 — THE DRAGON AWAITS!",2.0,"dragon");
- else banner("🏝️ ISLAND CONQUERED!",L.name+" ✓ · +"+L.rewardGold+" 🪙 · ↑ LEVEL "+next,1.8);
+ var next=level+1,nextSword=swordFor(next);
+ if(level===3)banner("🏝️ EMERALD ISLE CONQUERED!","🐉 ↑ LEVEL 4 — THE DRAGON AWAITS · ⚔ EMERALD SWORD!",2.0,"dragon");
+ else banner("⚔ "+nextSword.name.toUpperCase()+" EARNED!","⚡ "+nextSword.bolt+" · "+L.name+" ✓ · +"+L.rewardGold+" 🪙 · ↑ LEVEL "+next,2.0);
  clearNext=function(){startLevel(next)};
 }
 function startSailing(next){
@@ -580,7 +594,7 @@ function trySlash(){
   var d=Math.hypot(e.x-player.x,e.y-player.y);
   var ang=Math.atan2(e.y-player.y,e.x-player.x);
   var diff=Math.abs(((ang-player.aim+Math.PI*3)%(Math.PI*2))-Math.PI);
-  if(d<118+e.r&&diff<1.15)damageEnemy(e,58*swordPower,true);
+  if(d<150+e.r&&diff<1.15)damageEnemy(e,58*swordPower,true);
  });
 }
 function damageEnemy(e,dmg,bySlash){
@@ -715,7 +729,7 @@ function moveInput(){
  if(mx||my){var l=Math.hypot(mx,my);return{x:mx/l,y:my/l,steer:false}}
  var tx=null,ty=null;
  if(touch.active){tx=touch.tx;ty=touch.ty}
- else if(mouse.active&&state==="playing"){tx=mouse.x;ty=mouse.y}
+ else if(mouse.down){tx=mouse.x;ty=mouse.y}
  if(tx!==null&&player){
   var dx=tx-player.x,dy=ty-player.y,d=Math.hypot(dx,dy);
   if(d>14){var m=Math.min(1,d/90);return{x:dx/d*m,y:dy/d*m,steer:true}}
@@ -723,7 +737,8 @@ function moveInput(){
  return{x:0,y:0,steer:false};
 }
 function inputActive(){
- return touch.active||mouse.down||(mouse.active&&state==="playing")||keys["w"]||keys["a"]||keys["s"]||keys["d"]||keys["arrowup"]||keys["arrowdown"]||keys["arrowleft"]||keys["arrowright"];
+ /* Fire only while the player is actively holding: finger/mouse down, or a move key held. Hover or a released finger never fires. */
+ return touch.active||mouse.down||keys["w"]||keys["a"]||keys["s"]||keys["d"]||keys["arrowup"]||keys["arrowdown"]||keys["arrowleft"]||keys["arrowright"];
 }
 function update(dt){
  time+=dt;
@@ -759,17 +774,44 @@ function update(dt){
  if(player.muzzle>0)player.muzzle-=dt;
  if(player.fireCd>0)player.fireCd-=dt;
 
- var firing=false,nearest=null,nd=1e9;
- enemies.forEach(function(e){var d=Math.hypot(e.x-player.x,e.y-player.y);if(d<nd){nd=d;nearest=e}});
- if(nearest){player.aim=Math.atan2(nearest.y-player.y,nearest.x-player.x);firing=inputActive()&&nd<620}
- else player.aim=player.heading;
+ /* Firing follows the finger: only while holding, in the direction the player
+    drags toward the enemies. Held still = keep firing in the last drag direction.
+    Release = stop moving and shooting. Keyboard aims along the move direction. */
+ var firing=false;
+ if(inputActive()){
+  if(!touch.active&&!mouse.down&&(mv.x||mv.y))aimAngle=Math.atan2(mv.y,mv.x);
+  firing=true;
+  /* Slight aim assist: nearest enemy inside the finger's cone gets led —
+     bullets aim where the monster is heading, so they intercept its path. */
+  var target=null,bestScore=1e9;
+  enemies.forEach(function(e){
+   var d=Math.hypot(e.x-player.x,e.y-player.y);
+   var diff=angleDiff(Math.atan2(e.y-player.y,e.x-player.x),aimAngle);
+   if(diff<1.05&&d<760){var s=diff*420+d*.35;if(s<bestScore){bestScore=s;target=e}}
+  });
+  if(target){
+   var dist=Math.hypot(target.x-player.x,target.y-player.y);
+   var leadT=Math.min(.85,dist/860);
+   var px=target.x+target.vx*leadT,py=target.y+target.vy*leadT;
+   leadT=Math.min(.85,Math.hypot(px-player.x,py-player.y)/860);
+   px=target.x+target.vx*leadT;py=target.y+target.vy*leadT;
+   player.aim=Math.atan2(py-player.y,px-player.x);
+  }else player.aim=aimAngle;
+ }else player.aim=player.heading;
 
  var L=getLevel(level);
  if(firing&&player.fireCd<=0){
-  player.fireCd=L.fireRate;player.muzzle=.06;sfx.shoot();
-  var spread=rand(-.035,.035),a=player.aim+spread;
-  bullets.push({x:player.x+Math.cos(player.aim)*34,y:player.y-18+Math.sin(player.aim)*34,
-   vx:Math.cos(a)*860,vy:Math.sin(a)*860,r:Math.min(9,5+Math.floor(level/3)),dmg:L.bulletDmg*swordPower,color:L.bullet,t:1.1});
+  player.fireCd=L.fireRate;player.muzzle=.09;sfx.shoot();
+  var spread=rand(-.03,.03),a=player.aim+spread;
+  /* Lightning bolts fly from the big sword's tip. They grow thicker,
+     longer and stronger with each level and as kills/combo build up. */
+  var boltPower=1+(level-1)*.45+Math.min(combo,24)*.035+Math.min(killedThisLevel,30)*.012;
+  var tipX=player.x+Math.cos(player.aim)*100,tipY=player.y-6+Math.sin(player.aim)*100;
+  bullets.push({x:tipX,y:tipY,
+   vx:Math.cos(a)*920,vy:Math.sin(a)*920,r:Math.min(13,6+boltPower*2.2),
+   dmg:L.bulletDmg*swordPower*(1+Math.min(.45,killedThisLevel*.015)+Math.min(combo,20)*.01),
+   color:L.bullet,glow:L.glow,power:boltPower,seed:rand(0,100),t:1.1});
+  for(var sp=0;sp<3;sp++)particles.push({x:tipX,y:tipY,vx:rand(-130,130),vy:rand(-130,130),t:rand(.12,.3),max:.3,color:L.bullet,r:rand(1.5,3.5)});
  }
 
  if(spawnLeft>0){
@@ -782,10 +824,14 @@ function update(dt){
 
  bullets=bullets.filter(function(b){
   b.t-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
-  if(b.t<=0||b.x<-20||b.x>W+20||b.y<70||b.y>H+20)return false;
+  /* crackling electric trail left behind the bolt */
+  particles.push({x:b.x+rand(-7,7),y:b.y+rand(-7,7),vx:rand(-46,46)-b.vx*.06,vy:rand(-46,46)-b.vy*.06,
+   t:rand(.14,.34),max:.34,color:b.color,r:rand(1.4,2.6+b.power)});
+  if(b.t<=0||b.x<-30||b.x>W+30||b.y<40||b.y>H+30)return false;
   for(var i=0;i<enemies.length;i++){
    var e=enemies[i];
-   if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+b.r){e.vx+=b.vx*.09;e.vy+=b.vy*.09;explode(b.x,b.y,"#ffffff",5,170);damageEnemy(e,b.dmg);return false}
+   if(Math.hypot(e.x-b.x,e.y-b.y)<e.r+b.r){e.vx+=b.vx*.09;e.vy+=b.vy*.09;
+    explode(b.x,b.y,b.color,9,260);explode(b.x,b.y,"#ffffff",5,180);damageEnemy(e,b.dmg);return false}
   }
   return true;
  });
@@ -963,14 +1009,66 @@ function drawViking(x,y,s){
  ctx.strokeStyle="#fef3c7";ctx.lineWidth=6;ctx.lineCap="round";
  ctx.beginPath();ctx.moveTo(-14,-34);ctx.quadraticCurveTo(-28,-42,-30,-54);ctx.moveTo(14,-34);ctx.quadraticCurveTo(28,-42,30,-54);ctx.stroke();
  ctx.fillStyle="#1c1917";ctx.beginPath();ctx.arc(-5,-27,2,0,6.283);ctx.arc(5,-27,2,0,6.283);ctx.fill();
- // sword arm toward aim (in world space approximation: rotate sword)
+ /* BIG glowing sword in hand, pointing exactly where the finger aims/fires.
+    Blade is ~3x the old one, with a pulsing aura and crackling arcs. */
  ctx.save();ctx.rotate(player.aim);
- ctx.strokeStyle="#f2c49b";ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(24,0);ctx.stroke();
- ctx.strokeStyle="#78350f";ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(22,0);ctx.lineTo(31,0);ctx.stroke();
- ctx.strokeStyle=swordColor;ctx.lineWidth=7;ctx.shadowColor=swordColor;ctx.shadowBlur=level===1?16:10;
- ctx.beginPath();ctx.moveTo(31,0);ctx.lineTo(58,0);ctx.stroke();
- ctx.shadowBlur=0;ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(58,-4);ctx.lineTo(68,0);ctx.lineTo(58,4);ctx.closePath();ctx.fill();
- if(player.muzzle>0){ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(72,0,10,0,6.283);ctx.fill()}
+ var pulse=1+Math.sin(time*7)*.06+(player.muzzle>0?.35:0);
+ var glowCol=L.glow;
+ // arm reaching out to the grip
+ ctx.strokeStyle="#f2c49b";ctx.lineWidth=10;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(6,-2);ctx.lineTo(30,0);ctx.stroke();
+ ctx.fillStyle="#f2c49b";ctx.beginPath();ctx.arc(33,0,7,0,6.283);ctx.fill(); // hand
+ // aura halo behind the whole blade
+ ctx.save();ctx.globalAlpha=.34*pulse;ctx.strokeStyle=glowCol;ctx.lineCap="round";
+ ctx.shadowColor=glowCol;ctx.shadowBlur=34;
+ ctx.lineWidth=30*pulse;ctx.beginPath();ctx.moveTo(48,0);ctx.lineTo(132,0);ctx.stroke();
+ ctx.globalAlpha=.5;ctx.lineWidth=17*pulse;
+ ctx.beginPath();ctx.moveTo(48,0);ctx.lineTo(136,0);ctx.stroke();ctx.restore();
+ // grip + pommel gem
+ ctx.strokeStyle="#451a03";ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(24,0);ctx.lineTo(42,0);ctx.stroke();
+ ctx.strokeStyle="#92400e";ctx.lineWidth=3;
+ [29,35,41].forEach(function(gx){ctx.beginPath();ctx.moveTo(gx,-5);ctx.lineTo(gx,5);ctx.stroke()});
+ ctx.fillStyle=L.gem;ctx.shadowColor=glowCol;ctx.shadowBlur=18;
+ ctx.beginPath();ctx.arc(20,0,8,0,6.283);ctx.fill();ctx.shadowBlur=0;
+ ctx.fillStyle="rgba(255,255,255,.85)";ctx.beginPath();ctx.arc(17,-3,2.6,0,6.283);ctx.fill();
+ // golden crossguard
+ ctx.strokeStyle="#b45309";ctx.lineWidth=10;ctx.lineCap="round";
+ ctx.beginPath();ctx.moveTo(46,-21);ctx.lineTo(46,21);ctx.stroke();
+ ctx.strokeStyle="#fbbf24";ctx.lineWidth=5;
+ ctx.beginPath();ctx.moveTo(46,-21);ctx.lineTo(46,21);ctx.stroke();
+ ctx.fillStyle="#fde68a";
+ ctx.beginPath();ctx.arc(46,-23,5,0,6.283);ctx.arc(46,23,5,0,6.283);ctx.fill();
+ // huge tapered blade
+ var bladeGrad=ctx.createLinearGradient(50,-11,50,11);
+ bladeGrad.addColorStop(0,"#ffffff");bladeGrad.addColorStop(.38,swordColor);
+ bladeGrad.addColorStop(.62,L.bullet);bladeGrad.addColorStop(1,glowCol);
+ ctx.fillStyle=bladeGrad;ctx.shadowColor=glowCol;ctx.shadowBlur=26*pulse;
+ ctx.beginPath();
+ ctx.moveTo(50,-11);ctx.lineTo(118,-6.5);ctx.lineTo(148,0);ctx.lineTo(118,6.5);ctx.lineTo(50,11);
+ ctx.closePath();ctx.fill();
+ ctx.shadowBlur=0;
+ ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=2;ctx.stroke();
+ // bright fuller down the middle
+ ctx.strokeStyle="#ffffff";ctx.lineWidth=3.4;ctx.lineCap="round";
+ ctx.shadowColor="#fff";ctx.shadowBlur=10;
+ ctx.beginPath();ctx.moveTo(56,0);ctx.lineTo(136,0);ctx.stroke();ctx.shadowBlur=0;
+ // electric arcs crackling along the blade (stronger while firing / combo)
+ var arcN=player.muzzle>0?5:3,arcAmp=(player.muzzle>0?13:8)+Math.min(combo,16)*.35;
+ ctx.strokeStyle=L.bullet;ctx.lineWidth=2.2;ctx.shadowColor=glowCol;ctx.shadowBlur=12;
+ for(var ai=0;ai<arcN;ai++){
+  var ax=58+ai*(76/Math.max(1,arcN-1||1))+rand(-5,5),side=ai%2?1:-1;
+  ctx.beginPath();ctx.moveTo(ax,0);
+  ctx.lineTo(ax+rand(4,11),side*arcAmp*rand(.5,.85));
+  ctx.lineTo(ax+rand(9,18),side*arcAmp*rand(.15,.45));
+  ctx.lineTo(ax+rand(15,26),side*arcAmp*rand(.7,1.15));
+  ctx.stroke();
+ }
+ ctx.shadowBlur=0;
+ // blazing tip where the lightning is born
+ var tipR=(player.muzzle>0?17:10)*pulse;
+ var tipGrad=ctx.createRadialGradient(148,0,1,148,0,tipR+8);
+ tipGrad.addColorStop(0,"#ffffff");tipGrad.addColorStop(.45,L.bullet);tipGrad.addColorStop(1,"rgba(255,255,255,0)");
+ ctx.fillStyle=tipGrad;ctx.beginPath();ctx.arc(148,0,tipR+8,0,6.283);ctx.fill();
  ctx.restore();
  ctx.restore();
 }
@@ -1148,18 +1246,69 @@ function draw(){
   drawEnemy(e);
  });
  slashes.forEach(function(s){
-  ctx.save();ctx.translate(player.x,player.y-14);ctx.rotate(s.a);
-  ctx.globalAlpha=clamp(s.t/.18,0,1);ctx.strokeStyle=s.color;ctx.lineWidth=13;ctx.lineCap="round";
-  ctx.shadowColor=s.color;ctx.shadowBlur=20;
-  ctx.beginPath();ctx.arc(0,0,88,-1.05,1.05);ctx.stroke();ctx.restore();
+  ctx.save();ctx.translate(player.x,player.y-6);ctx.rotate(s.a);
+  ctx.globalAlpha=clamp(s.t/.18,0,1);ctx.strokeStyle=s.color;ctx.lineWidth=20;ctx.lineCap="round";
+  ctx.shadowColor=s.color;ctx.shadowBlur=30;
+  ctx.beginPath();ctx.arc(0,0,126,-1.05,1.05);ctx.stroke();
+  ctx.strokeStyle="#ffffff";ctx.lineWidth=6;
+  ctx.beginPath();ctx.arc(0,0,126,-.9,.9);ctx.stroke();ctx.restore();
  });
+ /* Aim guide while holding: shows the finger's firing direction. */
+ if(state==="playing"&&inputActive()){
+  ctx.save();ctx.strokeStyle=getLevel(level).swordColor;ctx.globalAlpha=.55;
+  ctx.lineWidth=3;ctx.lineCap="round";ctx.setLineDash([2,11]);
+  ctx.beginPath();
+  ctx.moveTo(player.x+Math.cos(player.aim)*132,player.y-6+Math.sin(player.aim)*132);
+  ctx.lineTo(player.x+Math.cos(player.aim)*204,player.y-6+Math.sin(player.aim)*204);
+  ctx.stroke();ctx.setLineDash([]);
+  var gx=player.x+Math.cos(player.aim)*214,gy=player.y-6+Math.sin(player.aim)*214;
+  ctx.globalAlpha=.8;ctx.fillStyle=getLevel(level).swordColor;
+  ctx.beginPath();
+  ctx.moveTo(gx+Math.cos(player.aim)*11,gy+Math.sin(player.aim)*11);
+  ctx.lineTo(gx+Math.cos(player.aim+2.5)*9,gy+Math.sin(player.aim+2.5)*9);
+  ctx.lineTo(gx+Math.cos(player.aim-2.5)*9,gy+Math.sin(player.aim-2.5)*9);
+  ctx.closePath();ctx.fill();ctx.restore();
+ }
  if(state==="menu"){player.heading=-Math.PI/2;drawShip(W/2,H*.78,.95)}
  else if(state!=="gameover")drawShip(player.x,player.y,.92);
+ /* Lightning bolts: jagged electric arcs with forked branches and a
+    glowing core — thicker and longer as level/kills/combo grow. */
  bullets.forEach(function(b){
-  ctx.save();ctx.strokeStyle=b.color;ctx.lineWidth=5;ctx.lineCap="round";
-  ctx.shadowColor=b.color;ctx.shadowBlur=16;
-  ctx.beginPath();ctx.moveTo(b.x-b.vx*.028,b.y-b.vy*.028);ctx.lineTo(b.x,b.y);ctx.stroke();
-  ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.283);ctx.fill();ctx.restore();
+  var sp=Math.hypot(b.vx,b.vy)||1,ux=b.vx/sp,uy=b.vy/sp,px=-uy,py=ux;
+  var len=52+b.power*30,segs=7,amp=6+b.power*4.5;
+  var pts=[];
+  for(var si=0;si<=segs;si++){
+   var f=si/segs,jit=(si===0||si===segs)?0:rand(-amp,amp);
+   pts.push({x:b.x-ux*len*(1-f)+px*jit,y:b.y-uy*len*(1-f)+py*jit});
+  }
+  function boltPath(width,style,alpha,blur){
+   ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=style;ctx.lineWidth=width;
+   ctx.lineCap="round";ctx.lineJoin="round";ctx.shadowColor=b.glow||b.color;ctx.shadowBlur=blur;
+   ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);
+   for(var pi=1;pi<pts.length;pi++)ctx.lineTo(pts[pi].x,pts[pi].y);
+   ctx.stroke();ctx.restore();
+  }
+  boltPath(11+b.power*6,b.glow||b.color,.30,26);       // outer electric glow
+  boltPath(5.5+b.power*3,b.color,.92,18);              // coloured arc
+  boltPath(2.2+b.power*1.1,"#ffffff",1,10);            // white-hot core
+  // forked branches splitting off the main arc
+  ctx.save();ctx.strokeStyle=b.color;ctx.lineCap="round";ctx.lineJoin="round";
+  ctx.shadowColor=b.glow||b.color;ctx.shadowBlur=12;ctx.globalAlpha=.85;
+  [2,4,5].forEach(function(bi){
+   if(bi>=pts.length)return;
+   var bp=pts[bi],dirn=(bi%2?1:-1),bl=15+b.power*9;
+   ctx.lineWidth=1.6+b.power*.9;ctx.beginPath();ctx.moveTo(bp.x,bp.y);
+   ctx.lineTo(bp.x-ux*bl*.45+px*dirn*bl*.55,bp.y-uy*bl*.45+py*dirn*bl*.55);
+   ctx.lineTo(bp.x-ux*bl*.8+px*dirn*bl*.35,bp.y-uy*bl*.8+py*dirn*bl*.35);
+   ctx.lineTo(bp.x-ux*bl*1.15+px*dirn*bl*.75,bp.y-uy*bl*1.15+py*dirn*bl*.75);
+   ctx.stroke();
+  });
+  ctx.restore();
+  // blazing head
+  ctx.save();ctx.shadowColor=b.glow||b.color;ctx.shadowBlur=24;
+  var hg=ctx.createRadialGradient(b.x,b.y,1,b.x,b.y,b.r+7);
+  hg.addColorStop(0,"#ffffff");hg.addColorStop(.5,b.color);hg.addColorStop(1,"rgba(255,255,255,0)");
+  ctx.fillStyle=hg;ctx.beginPath();ctx.arc(b.x,b.y,b.r+7,0,6.283);ctx.fill();ctx.restore();
  });
  fireballs.forEach(function(f){
   ctx.save();ctx.shadowColor="#f97316";ctx.shadowBlur=24;

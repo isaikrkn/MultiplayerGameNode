@@ -106,6 +106,18 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
 .stat{background:rgba(8,27,19,.88);border:1px solid rgba(251,191,36,.28);border-radius:14px;padding:12px 8px}
 .stat .v{font-family:Cinzel,serif;font-weight:900;font-size:26px;color:#fde68a}
 .stat .l{font-size:10px;letter-spacing:.2em;font-weight:900;color:#b9cda9;margin-top:2px}
+.btn-stats{min-height:44px;align-self:center;padding:10px 20px;border-radius:12px;border:1px solid rgba(251,191,36,.45);background:rgba(8,27,19,.88);color:#fde68a;font-family:Cinzel,serif;font-weight:800;font-size:14px;letter-spacing:.09em}
+.btn-stats:active{transform:translateY(2px)}
+.stats-panel{margin:16px auto 0;max-width:620px;background:rgba(8,27,19,.86);border:1px solid rgba(251,191,36,.3);border-radius:16px;padding:14px 12px 12px}
+.stats-panel[hidden]{display:none}
+.stats-panel h3{margin:0 0 10px;font-family:Cinzel,serif;font-size:15px;letter-spacing:.14em;color:#fde68a}
+.end-stats{margin-top:12px}
+.lifetime-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lifetime-grid .stat{padding:9px 4px;border-radius:11px}
+.lifetime-grid .stat .v{font-size:18px;white-space:nowrap}
+.lifetime-grid .stat .l{font-size:8.5px;letter-spacing:.12em;line-height:1.35}
+.stats-note{margin:10px 0 2px;font-size:13px;color:#e7ecd2}
+@media(max-width:560px){.lifetime-grid{gap:6px}.lifetime-grid .stat .v{font-size:14px}.lifetime-grid .stat .l{font-size:7.5px;letter-spacing:.08em}}
 .pause-actions{display:grid;gap:10px;margin-top:18px}
 .pause-actions button{width:100%}
 
@@ -170,7 +182,12 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
       <h1>VINLAND <span class="accent">VOYAGE</span></h1>
       <p class="kicker" style="font-size:22px;letter-spacing:.1em;margin-top:8px">⛵ ↑ 🏝️ ↑ 👹 ↑ 🪶🐍</p>
       <div class="controls">👆 DRAG TOWARD ENEMIES TO MOVE &amp; FIRE ⚡ LIGHTNING ⚔<br>Release = stop · Tap = sword slash · Double-tap = dash 💨<br>⚔ CRYSTAL → 🥇 GOLDEN → 💚 EMERALD · 🪶🐍 LEVEL 4 — KUKULKAN AWAITS!<br>🦇 BAT DRAINS YOU — TAP TO SHAKE IT OFF! · 🐝 BEE STING = POISON · 🕷️ WEB SLOWS · 🐆 JAGUAR LEAPS!<br>PC: hold mouse / <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div>
-      <div class="actions"><button class="btn-primary" id="play-btn">▶ &nbsp;PLAY</button></div>
+      <div class="actions"><button class="btn-primary" id="play-btn">▶ &nbsp;PLAY</button><button class="btn-stats" id="stats-btn" aria-expanded="false" aria-controls="menu-stats">📊 &nbsp;STATS</button></div>
+      <div class="stats-panel" id="menu-stats" hidden>
+        <h3>🏆 LIFETIME STATS</h3>
+        <div class="lifetime-grid"></div>
+        <p class="stats-note" id="menu-stats-note" hidden>No voyages yet — press PLAY to set your first record!</p>
+      </div>
     </div>
   </section>
 
@@ -195,7 +212,10 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
         <div class="stat"><div class="v" id="final-level">0</div><div class="l">ISLANDS CONQUERED ↑</div></div>
         <div class="stat"><div class="v" id="final-gold">0</div><div class="l">GOLD</div></div>
         <div class="stat"><div class="v" id="final-kills">0</div><div class="l">BEASTS DEFEATED</div></div>
+        <div class="stat"><div class="v" id="final-time">0s</div><div class="l">RUN TIME</div></div>
+        <div class="stat"><div class="v" id="final-best">0</div><div class="l" id="final-best-label">BEST SCORE</div></div>
       </div>
+      <div class="stats-panel end-stats"><h3>🏆 LIFETIME STATS</h3><div class="lifetime-grid"></div></div>
       <div class="actions">
         <button class="btn-primary" id="retry-btn">↻ &nbsp;PLAY AGAIN</button>
         <button class="btn-ghost" id="menu-btn">⌂ &nbsp;Menu</button>
@@ -213,7 +233,10 @@ kbd{font-family:Cinzel,serif;font-size:11px;font-weight:800;background:#1d3325;b
         <div class="stat"><div class="v" id="win-gold">0</div><div class="l">GOLD 🪙</div></div>
         <div class="stat"><div class="v" id="win-sword" style="font-size:19px;padding-top:5px">⚔ EMERALD</div><div class="l">FINAL SWORD</div></div>
         <div class="stat"><div class="v" id="win-kills">0</div><div class="l">BEASTS + KUKULKAN</div></div>
+        <div class="stat"><div class="v" id="win-time">0s</div><div class="l">RUN TIME</div></div>
+        <div class="stat"><div class="v" id="win-best">0</div><div class="l" id="win-best-label">BEST SCORE</div></div>
       </div>
+      <div class="stats-panel end-stats"><h3>🏆 LIFETIME STATS</h3><div class="lifetime-grid"></div></div>
       <div class="actions">
         <button class="btn-primary" id="victory-retry-btn">↻ &nbsp;PLAY AGAIN</button>
         <button class="btn-ghost" id="victory-menu-btn">⌂ &nbsp;Menu</button>
@@ -486,17 +509,83 @@ function heal(amount){
  addText(player.x,player.y-46,"+"+amount+" HEALTH","#6ee7b7",17);updateHud();
 }
 
+/* Lifetime statistics — stored only in this browser via localStorage.
+   No accounts, no analytics, nothing leaves the device. Per-run numbers
+   (score/gold/kills/elapsed/level) are banked into the lifetime totals
+   exactly once, when a run ends, is abandoned, or the page closes. */
+var STATS_KEY="vinlandVoyageStats.v1";
+function blankStats(){return{gamesPlayed:0,bestScore:0,totalKills:0,highestLevel:0,kukulkanDefeats:0,totalGold:0,playTimeSec:0}}
+function cleanStat(v){v=Math.floor(Number(v));return isFinite(v)&&v>0?v:0}
+function loadStats(){
+ var s=blankStats();
+ try{
+  var raw=window.localStorage.getItem(STATS_KEY);
+  if(raw){var parsed=JSON.parse(raw);for(var k in s)s[k]=cleanStat(parsed&&parsed[k])}
+ }catch(e){/* storage unavailable: stats simply live for this session */}
+ return s;
+}
+var lifetime=loadStats();
+var runActive=false,runCommitted=true,runPrevBest=0;
+function saveStats(){try{window.localStorage.setItem(STATS_KEY,JSON.stringify(lifetime))}catch(e){}}
+function fmtDuration(sec){
+ sec=Math.max(0,Math.floor(sec));
+ if(sec<60)return sec+"s";
+ if(sec<3600)return Math.floor(sec/60)+"m "+("0"+(sec%60)).slice(-2)+"s";
+ return Math.floor(sec/3600)+"h "+("0"+Math.floor(sec%3600/60)).slice(-2)+"m";
+}
+function renderStats(){
+ var items=[
+  [lifetime.gamesPlayed.toLocaleString("en-US"),"GAMES PLAYED"],
+  [lifetime.bestScore.toLocaleString("en-US"),"BEST SCORE"],
+  [lifetime.totalKills.toLocaleString("en-US"),"TOTAL KILLS"],
+  [lifetime.highestLevel?("LV "+lifetime.highestLevel):"—","HIGHEST LEVEL"],
+  [lifetime.kukulkanDefeats.toLocaleString("en-US"),"KUKULKAN DEFEATS"],
+  ["🪙 "+lifetime.totalGold.toLocaleString("en-US"),"TOTAL GOLD"],
+  [fmtDuration(lifetime.playTimeSec),"PLAY TIME"]
+ ];
+ var html=items.map(function(it){return '<div class="stat"><div class="v">'+it[0]+'</div><div class="l">'+it[1]+'</div></div>'}).join("");
+ var grids=document.querySelectorAll(".lifetime-grid");
+ for(var i=0;i<grids.length;i++)grids[i].innerHTML=html;
+ var note=$("menu-stats-note");if(note)note.hidden=lifetime.gamesPlayed>0;
+}
+function finalizeRun(won){
+ if(!runActive||runCommitted)return;
+ runCommitted=true;
+ lifetime.totalKills+=kills;
+ lifetime.totalGold+=gold;
+ lifetime.playTimeSec+=Math.floor(elapsed);
+ if(score>lifetime.bestScore)lifetime.bestScore=score;
+ if(level>lifetime.highestLevel)lifetime.highestLevel=level;
+ if(won)lifetime.kukulkanDefeats++;
+ saveStats();renderStats();
+}
+function beginRunStats(){
+ finalizeRun(false); /* restarting mid-run still banks the abandoned voyage */
+ lifetime.gamesPlayed++;
+ runActive=true;runCommitted=false;runPrevBest=lifetime.bestScore;
+ saveStats();renderStats();
+}
+function noteLevelReached(n){
+ if(n>lifetime.highestLevel){lifetime.highestLevel=n;saveStats();renderStats()}
+}
+function fillRunStats(prefix){
+ $(prefix+"-time").textContent=fmtDuration(elapsed);
+ $(prefix+"-best").textContent=lifetime.bestScore.toLocaleString("en-US");
+ $(prefix+"-best-label").textContent=(score>runPrevBest&&score>0)?"★ NEW BEST SCORE!":"BEST SCORE";
+}
+window.addEventListener("pagehide",function(e){if(!e.persisted)finalizeRun(false)});
+
 /* Flow — no reading: fight, conquer, sail, repeat */
 function showOverlay(id){
  ["menu","pause-menu","gameover-menu","victory-menu"].forEach(function(o){$(o).classList.toggle("show",o===id)});
 }
 function startGame(){
- initAudio();resetRun();showOverlay(null);
+ initAudio();beginRunStats();resetRun();showOverlay(null);
  $("hud").classList.add("on");$("reel").classList.add("on");
  startLevel(1);
 }
 function startLevel(n){
- level=n;state="playing";wave=1;killedThisLevel=0;
+ level=n;state="playing";wave=1;killedThisLevel=0;noteLevelReached(n);
  player.x=W/2;player.y=H*0.7;player.vx=0;player.vy=0;player.invuln=1;
  bullets=[];enemies=[];portals=[];pickups=[];slashes=[];webs=[];
  showControls(true);
@@ -557,22 +646,25 @@ function resumeGame(){
  state=pausedFrom;showOverlay(null);showControls(true);initAudio();
 }
 function toMenu(){
- state="menu";resetRun();showControls(false);updateBossBar();
+ finalizeRun(false); /* quitting mid-voyage banks that run; no-op after game over/victory */
+ state="menu";resetRun();showControls(false);updateBossBar();renderStats();
  $("hud").classList.remove("on");$("reel").classList.remove("on");$("combo").classList.remove("on");
  showOverlay("menu");
 }
 function gameOver(){
- state="gameover";showControls(false);fireballs=[];updateBossBar();
+ if(state==="gameover")return;
+ state="gameover";finalizeRun(false);showControls(false);fireballs=[];updateBossBar();
  $("final-flavor").textContent=level===4?"🪶🐍 Kukulkan wins this time. ⚔ Go again — faster.":"The beasts win this time. ⚔ Go again — faster.";sfx.boom(true);shake=16;combo=0;$("combo").classList.remove("on");
  explode(player.x,player.y,"#5eead4",55,360);explode(player.x,player.y,"#fbbf24",36,260);
  $("final-score").textContent=score.toLocaleString("en-US");
  $("final-level").textContent=conqueredCount+" · LV "+level;$("final-gold").textContent=gold;$("final-kills").textContent=kills;
+ fillRunStats("final");
  setTimeout(function(){if(state==="gameover")showOverlay("gameover-menu")},800);
 }
 function victory(){
  if(state==="victory")return;
  state="victory";showControls(false);fireballs=[];portals=[];enemies=[];combo=0;$("combo").classList.remove("on");
- conqueredCount=4;score+=2000;gold+=500;
+ conqueredCount=4;score+=2000;gold+=500;finalizeRun(true);
  var dx=dragon?dragon.x:W/2,dy=dragon?dragon.y:H*.35;dragon=null;updateBossBar();
  explode(dx,dy,"#10b981",80,460);explode(dx,dy,"#fbbf24",60,360);explode(dx,dy,"#2dd4bf",50,300);
  shake=18;sfx.boom(true);sfx.roar();setTimeout(function(){sfx.fanfare()},450);
@@ -581,6 +673,7 @@ function victory(){
  $("win-gold").textContent=gold;
  $("win-sword").textContent="⚔ "+getLevel(4).sword.replace(" Sword","").toUpperCase();
  $("win-kills").textContent=kills;
+ fillRunStats("win");
  updateHud();
  setTimeout(function(){if(state==="victory")showOverlay("victory-menu")},1150);
 }
@@ -1813,6 +1906,12 @@ $("quit-btn").addEventListener("click",toMenu);
 $("resume-btn").addEventListener("click",resumeGame);
 $("pause-btn").addEventListener("click",function(){initAudio();if(state==="playing"||state==="sailing")pauseGame();else if(state==="paused")resumeGame()});
 $("mute-btn").addEventListener("click",toggleMute);
+$("stats-btn").addEventListener("click",function(){
+ var panel=$("menu-stats"),open=panel.hidden;
+ panel.hidden=!open;this.setAttribute("aria-expanded",open?"true":"false");
+ if(open)renderStats();
+});
+renderStats();
 updateHud();
 })();
 </script>
